@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oiov 博客写作"
+  short_description: "为 Oiov 博客研究选题、写自然有主张的中文文章，处理 SEO、内链和 API 配图"
+  default_prompt: "使用 $oiov-blog-content，结合本站已有文章的语气，查证资料后完成一篇博客文章、SEO 元信息与配图。"
