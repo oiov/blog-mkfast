@@ -11,7 +11,7 @@ export function message(key: keyof typeof m, locale: AppLocale): string {
 }
 
 export function localizedPath(locale: AppLocale, hash = '') {
-  return `${locale === 'zh' ? '/zh' : '/'}${hash}`;
+  return `${locale === 'en' ? '/en' : '/'}${hash}`;
 }
 
 export const localeMeta = {

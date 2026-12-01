@@ -1,0 +1,68 @@
+[
+  {
+    "name": "18.wr.do",
+    "url": "https://18.wr.do",
+    "description": "情侣升温小游戏。飞行棋、姿势大全等。",
+    "icon": "/media/9eea952917e1c3e441c6.png"
+  },
+  {
+    "name": "OiChat",
+    "url": "https://oi.sorapi.dev",
+    "description": "免费使用最先进的 AI 模型，包括 GPT-4、Claude 3.5、Gemini Pro、llama3 等，让你的创意无限发挥。",
+    "icon": "/media/fa6cbaf76e4d290e3134.png"
+  },
+  {
+    "name": "Inke",
+    "url": "https://inke.wr.do",
+    "description": "一个所见即所得的Markdown笔记本，支持AI辅助写作和多人协作，支持自部署，使用IndexedDB存储笔记。",
+    "icon": "/media/8918425004afdd1416c0.png"
+  },
+  {
+    "name": "Iconce",
+    "url": "https://iconce.com",
+    "description": "在线 SVG 图标生成器",
+    "icon": "/media/c657bbef610e5614f192.png"
+  },
+  {
+    "name": "Vmail",
+    "url": "https://vmail.dev",
+    "description": "开源的虚拟临时邮箱",
+    "icon": "/media/bff7c29ab874e473053b.png"
+  },
+  {
+    "name": "Solomon 后台管理系统",
+    "url": "https://wr.do/solo",
+    "description": "基于 React、Ant Design Pro、Umi 开发的员工管理系统。包含工作台、组织管理、岗位管理、组织架构、个人信息、用户管理、菜单管理、角色管理、国际化、操作日志等模块。",
+    "icon": "/media/0941b002f4672f0a2e80.png"
+  },
+  {
+    "name": "Remover",
+    "url": "https://remover.wr.do",
+    "description": "免费的 AI 移除图片背景工具",
+    "icon": "/media/4773dc87390c48277002.png"
+  },
+  {
+    "name": "Github buibuibui Telegram",
+    "url": "https://github.com/oiov/github-buibuibui-telegram",
+    "description": "使用 Github Webhooks、Vercel、Telegram Bot，向 Telegram 推送 Github 仓库消息",
+    "icon": "/media/ef6bbf618fef0d9530ee.png"
+  },
+  {
+    "name": "WR.DO",
+    "url": "https://wr.do",
+    "description": "带统计的短链系统",
+    "icon": "/media/f83a959d33e6f5cb7130.png"
+  },
+  {
+    "name": "U2B",
+    "url": "https://github.com/oiov/u2b",
+    "description": "好耶！是哔哩哔哩投稿姬，只需一行命令搬运YouTube视频到B站～",
+    "icon": "/media/a1d884499bb4a2166daa.jpg"
+  },
+  {
+    "name": "Moise",
+    "url": "https://moise.oiov.dev",
+    "description": "一个白噪音网站，自由组合大自然的声音！",
+    "icon": "/media/a4978e84d96cdcb09f46.png"
+  }
+]

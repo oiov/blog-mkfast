@@ -1,6 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.3.12/schema.json",
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -40,7 +46,9 @@
       "!project.inlang/README.md",
       "!src/routeTree.gen.ts",
       "!src/locale/paraglide",
-      "!worker-configuration.d.ts"
+      "!worker-configuration.d.ts",
+      "!.migration-private",
+      "!src/generated"
     ]
   }
 }

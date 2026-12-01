@@ -50,10 +50,10 @@ export function Header({ locale }: { locale: AppLocale }) {
             {websiteConfig.navigation.map((item) => (
               <a
                 key={item.id}
-                href={localizedPath(locale, `#${item.id}`)}
+                href={item.href}
                 className="rounded-md px-3 py-2 text-sm font-bold no-underline hover:bg-yellow hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus"
               >
-                {message(item.labelKey as 'nav_stack', locale)}
+                {message(item.labelKey, locale)}
               </a>
             ))}
           </div>
@@ -101,10 +101,10 @@ export function Header({ locale }: { locale: AppLocale }) {
             {websiteConfig.navigation.map((item) => (
               <a
                 key={item.id}
-                href={localizedPath(locale, `#${item.id}`)}
+                href={item.href}
                 className="rounded-lg border-2 border-transparent px-4 py-3 font-bold no-underline hover:border-ink hover:bg-yellow hover:text-ink"
               >
-                {message(item.labelKey as 'nav_stack', locale)}
+                {message(item.labelKey, locale)}
               </a>
             ))}
             <ButtonLink

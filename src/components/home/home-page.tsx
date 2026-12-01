@@ -1,20 +1,129 @@
+import { PostCard } from '@/components/blog/post-card';
+import { Container } from '@/components/layout/container';
+import { ButtonLink } from '@/components/ui/button-link';
+import { allPosts } from '@/lib/content';
 import type { AppLocale } from '@/lib/locale';
-import { Architecture } from './architecture';
-import { Closing } from './closing';
-import { Faq } from './faq';
-import { Hero } from './hero';
-import { Stack } from './stack';
-import { Template } from './template';
-
+import projects from '../../../content/projects.json';
 export function HomePage({ locale }: { locale: AppLocale }) {
+  const zh = locale === 'zh';
   return (
     <main id="main-content">
-      <Hero locale={locale} />
-      <Stack locale={locale} />
-      <Architecture locale={locale} />
-      <Template locale={locale} />
-      <Faq locale={locale} />
-      <Closing locale={locale} />
+      <section className="overflow-hidden border-b-2 border-ink">
+        <Container className="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <p className="mb-6 inline-block -rotate-2 rounded border-2 border-ink bg-yellow px-3 py-1 text-sm font-black text-ink shadow-brutal-xs">
+              HELLO, I'M OIOV 👋
+            </p>
+            <h1 className="text-5xl font-black leading-[1.2] tracking-tight sm:text-7xl">
+              {zh ? '前端开花者，' : 'Build things.'}
+              <br />
+              <span className="text-orange">
+                {zh ? '也爱折腾。' : 'Share the journey.'}
+              </span>
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
+              {zh
+                ? '我是 Oiov，爱好摄影、前端，倒装句患者，反射弧略长。在这里记录开发实践、开源项目，和一路折腾的新发现。'
+                : 'I’m Oiov, a frontend developer who enjoys photography, open source, and making useful things. These are my projects, experiments, and notes.'}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <ButtonLink href="/blog">
+                {zh ? '翻翻我的笔记 ↗' : 'Read my notes ↗'}
+              </ButtonLink>
+              <ButtonLink href="/projects" variant="plain">
+                {zh ? '看看我的项目' : 'Explore projects'}
+              </ButtonLink>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-5 text-sm font-bold underline underline-offset-4">
+              <a href="https://github.com/oiov">GitHub</a>
+              <a href="https://x.com/yesmoree">X / Twitter</a>
+              <a href="mailto:hello@oiov.dev">Email</a>
+              <a href="/feed.xml">RSS</a>
+              <a href="https://afdian.com/a/oiovdev">爱发电</a>
+            </div>
+          </div>
+          <div className="hero-board relative mx-auto w-full max-w-md rotate-2 rounded-xl border-2 border-ink bg-cyan p-7 text-ink shadow-brutal-lg sm:p-10">
+            <div className="mb-8 flex items-center justify-between border-b-2 border-ink pb-4">
+              <span className="text-sm font-black">OIOV’S FIELD NOTES</span>
+              <span aria-hidden="true">✳</span>
+            </div>
+            <p className="text-4xl font-black leading-tight">
+              {zh ? (
+                <>
+                  保持好奇，
+                  <br />
+                  持续创造。
+                </>
+              ) : (
+                <>
+                  Stay curious.
+                  <br />
+                  Keep creating.
+                </>
+              )}
+            </p>
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              <a
+                href="/blog"
+                className="rounded-lg border-2 border-ink bg-paper p-4 shadow-brutal-xs"
+              >
+                <strong className="block text-4xl">{allPosts.length}</strong>
+                <span className="text-sm font-bold">
+                  {zh ? '篇实践笔记' : 'published notes'}
+                </span>
+              </a>
+              <a
+                href="/projects"
+                className="rounded-lg border-2 border-ink bg-yellow p-4 shadow-brutal-xs"
+              >
+                <strong className="block text-4xl">{projects.length}</strong>
+                <span className="text-sm font-bold">
+                  {zh ? '个项目记录' : 'projects'}
+                </span>
+              </a>
+            </div>
+            <p className="mt-7 border-t-2 border-ink pt-4 text-sm font-bold">
+              CODE · PHOTOGRAPHY · LIFE
+            </p>
+          </div>
+        </Container>
+      </section>
+      <Container className="py-16 sm:py-20">
+        <div className="mb-9 flex items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 text-sm font-black tracking-widest text-muted-foreground">
+              LATEST NOTES
+            </p>
+            <h2 className="text-3xl font-black sm:text-4xl">
+              {zh ? '最近写了什么' : 'Fresh from the notebook'}
+            </h2>
+          </div>
+          <a
+            href="/blog"
+            className="shrink-0 font-bold underline underline-offset-4"
+          >
+            {zh ? '全部笔记 ↗' : 'All notes ↗'}
+          </a>
+        </div>
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {allPosts.slice(0, 6).map((post) => (
+            <PostCard key={post.slug} post={post} />
+          ))}
+        </div>
+      </Container>
+      <section className="border-y-2 border-ink bg-lavender text-ink">
+        <Container className="flex flex-col justify-between gap-7 py-12 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm font-black">LET’S TALK</p>
+            <h2 className="mt-2 text-3xl font-black">
+              {zh ? '路过的话，留个脚印。' : 'Say hello before you go.'}
+            </h2>
+          </div>
+          <ButtonLink href="/guestbook" variant="plain">
+            {zh ? '去留言墙 ↗' : 'Open guestbook ↗'}
+          </ButtonLink>
+        </Container>
+      </section>
     </main>
   );
 }

@@ -12,3 +12,6 @@ project.inlang/README.md
 *.local
 .env*
 !.env.example
+
+.migration-private/
+src/generated/

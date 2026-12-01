@@ -23,7 +23,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'icon', href: '/favicon.ico' },
       { rel: 'manifest', href: '/manifest.webmanifest' },
       { rel: 'apple-touch-icon', href: '/icons/icon-192.png' },
     ],
@@ -34,7 +34,7 @@ export const Route = createRootRoute({
 });
 
 function currentLocale(pathname: string): AppLocale {
-  return pathname === '/zh' || pathname.startsWith('/zh/') ? 'zh' : 'en';
+  return pathname === '/en' ? 'en' : 'zh';
 }
 
 function RootLayout() {
@@ -99,16 +99,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <script>{themeScript}</script>
         <HeadContent />
+        <script
+          defer
+          src="https://analytics.nbility.ai/script.js"
+          data-website-id="e9a6cfdf-0ab1-4cc9-b0f1-d7e37bc1525f"
+        />
       </head>
       <body>
-        {/*
-        THESIS: A complete simple-site foundation with every SaaS subsystem visibly absent.
-        OWN-WORLD: Warm workshop paper, ink construction lines, offset color plates, rounded heavy type.
-        STORY: Understand the smaller starter, inspect its honest scope, create it, and deploy.
-        FIRST VIEWPORT: Asymmetric headline and CTA beside a layered build board that ends at Workers.
-        FORM: Rebuilt from the approved Raft landing topology; seed key raft-topology-clean-room.
-        FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
-        */}
         {children}
         <Scripts />
       </body>

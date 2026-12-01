@@ -1,54 +1,56 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { websiteConfig } from '@/config/website';
+import { allPosts } from '@/lib/content';
 import { localeMeta, localizedPath } from '@/lib/locale';
-import { absoluteSiteUrl, homeHead, siteOrigin } from '@/lib/seo';
-import { cn } from '@/lib/utils';
+import { homeHead, pageHead } from '@/lib/seo';
+import { escapeXml } from '@/lib/xml';
+import projects from '../../content/projects.json';
 
-describe('TanStarter Lite core contracts', () => {
-  it('uses localized simple home paths', () => {
-    expect(localizedPath('en')).toBe('/');
-    expect(localizedPath('zh')).toBe('/zh');
-    expect(localizedPath('en', '#stack')).toBe('/#stack');
-    expect(localizedPath('zh', '#stack')).toBe('/zh#stack');
+describe('blog migration', () => {
+  it('preserves all posts and projects', () => {
+    expect(allPosts).toHaveLength(25);
+    expect(new Set(allPosts.map((post) => post.slug)).size).toBe(25);
+    expect(projects).toHaveLength(11);
+  });
+  it('uses Chinese at the original home URL with an English alternative', () => {
+    expect(localizedPath('zh')).toBe('/');
+    expect(localizedPath('en')).toBe('/en');
     expect(localeMeta.zh.hreflang).toBe('zh-CN');
-  });
-
-  it('keeps the repository as the only external destination', () => {
-    expect(websiteConfig.name).toBe('TanStarter Lite');
     expect(websiteConfig.repository).toBe(
-      'https://github.com/MkFastHQ/mkfast-lite'
+      'https://github.com/oiov/blog-mkfast'
     );
-    expect(websiteConfig.themeStorageKey).toBeTruthy();
-    expect(websiteConfig.manifest.startUrl).toBe('/');
   });
-
-  it('keeps public theme colors aligned with the CSS tokens', () => {
-    const styles = readFileSync('src/styles.css', 'utf8');
-    expect(styles).toContain(
-      `--background: ${websiteConfig.colors.background};`
+  it('preserves canonical article paths and article structured data', () => {
+    const post = allPosts[0];
+    const head = pageHead(
+      post.title,
+      post.description,
+      `/blog/${post.slug}`,
+      'https://www.oiov.dev',
+      post
     );
-    expect(styles).toContain(`--yellow: ${websiteConfig.colors.theme};`);
-  });
-
-  it('builds absolute metadata from the configured or request origin', () => {
-    expect(siteOrigin('https://example.com/')).toBe('https://example.com');
-    expect(absoluteSiteUrl('/zh', 'https://example.com')).toBe(
-      'https://example.com/zh'
+    expect(head.links[0].href).toBe(`https://www.oiov.dev/blog/${post.slug}`);
+    expect(JSON.parse(head.scripts[0].children)['@type']).toBe('BlogPosting');
+    expect(homeHead('zh', 'https://www.oiov.dev').links[0].href).toBe(
+      'https://www.oiov.dev/'
     );
-
-    const head = homeHead('en', 'https://example.com');
-    expect(head.links[0]).toEqual({
-      rel: 'canonical',
-      href: 'https://example.com/',
-    });
-    expect(head.meta).toContainEqual({
-      property: 'og:image',
-      content: 'https://example.com/og.png',
-    });
   });
-
-  it('joins optional class names without false values', () => {
-    expect(cn('base', false, null, 'active', undefined)).toBe('base active');
+  it('uses escaped XML for feeds and sitemap values', () => {
+    expect(escapeXml('a&b<c>"\'')).toBe('a&amp;b&lt;c&gt;&quot;&apos;');
+  });
+  it('compiles GFM code and tables while excluding unsafe HTML', () => {
+    for (const post of allPosts) {
+      const compiled = JSON.parse(
+        readFileSync(`src/generated/posts/${post.slug}.json`, 'utf8')
+      );
+      expect(compiled.html).not.toMatch(
+        /<script\b|\sonerror\s*=|href="javascript:/i
+      );
+    }
+    const codePost = JSON.parse(
+      readFileSync('src/generated/posts/js-deep-clone.json', 'utf8')
+    );
+    expect(codePost.html).toContain('<pre><code');
   });
 });

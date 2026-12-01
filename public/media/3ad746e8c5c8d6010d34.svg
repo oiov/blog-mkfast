@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#fb923c"/></marker>
+    <style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',Arial,sans-serif}.title{font-size:46px;font-weight:850;fill:white}.sub{font-size:23px;fill:#cbd5e1}.box{fill:#111827;stroke:#475569;stroke-width:2}.label{font-size:28px;font-weight:800;fill:#fff}.small{font-size:20px;fill:#cbd5e1}.code{font-size:20px;fill:#fdba74;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
+  </defs>
+  <rect width="1400" height="800" fill="url(#bg)"/>
+  <text x="70" y="90" class="title">Hermes Agent 调用 Nbility API 的链路</text>
+  <text x="72" y="130" class="sub">大多数兼容 OpenAI 的应用，本质上都在填这三样：Base URL、API Key、Model Name</text>
+  <g transform="translate(70 300)"><rect class="box" width="230" height="150" rx="28"/><text x="62" y="70" class="label">用户</text><text x="42" y="108" class="small">发起任务请求</text></g>
+  <path d="M320 375 H440" stroke="#fb923c" stroke-width="8" marker-end="url(#arrow)" filter="url(#glow)"/>
+  <g transform="translate(470 270)"><rect class="box" width="260" height="210" rx="28"/><text x="45" y="70" class="label">Hermes Agent</text><text x="35" y="115" class="small">理解任务</text><text x="35" y="150" class="small">调用工具</text><text x="35" y="185" class="small">整理上下文</text></g>
+  <path d="M755 375 H875" stroke="#fb923c" stroke-width="8" marker-end="url(#arrow)" filter="url(#glow)"/>
+  <g transform="translate(905 230)"><rect class="box" width="340" height="290" rx="30" stroke="#fb923c"/><text x="92" y="68" class="label">Nbility API</text><text x="40" y="118" class="code">Base URL</text><text x="40" y="153" class="small">https://api.nbility.ai/v1</text><text x="40" y="200" class="code">API Key</text><text x="40" y="235" class="small">sk-...（不要公开）</text><text x="40" y="282" class="code">Model Name</text></g>
+  <path d="M1075 545 C1030 670 500 670 575 500" stroke="#8b5cf6" stroke-width="7" marker-end="url(#arrow)" fill="none" opacity="0.9"/>
+  <text x="555" y="710" fill="#ddd6fe" font-size="24" font-weight="800">模型返回结果后，Agent 继续分析、调用工具或给出最终答案</text>
+</svg>

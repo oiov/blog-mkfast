@@ -1,0 +1,125 @@
+{
+  "posts": 25,
+  "projects": 11,
+  "imagesFound": 188,
+  "imagesLocalized": 159,
+  "imageFailures": [
+    {
+      "url": "https://cdn.jsdelivr.net/gh/oiov/img/img/hashMapClone.png",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/oiov/img/img/res.png",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/oiov/img/img/深拷贝.png",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://cdn.ldstatic.com/original/4X/b/b/2/bb297625205cc2b9e990eab45e00704029b012be.jpeg",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://img.inke.app/file/245b71636cd16afcf93c7.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.inke.app/file/36c1566d8c27735bb097d.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.inke.app/file/3773b481c78c9087140b1.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.inke.app/file/573f842ccbefdf8daf319.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.inke.app/file/d49086f9b450edd5a2cef.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.inke.app/file/e10af19334fd6a13b7d2e.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.inke.app/file/fa39163411cd35fad0a7f.png",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/3An46x",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/7JFdpJ",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/7w6N5n",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/CsQBEz",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/DkheyP",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/HTTFr4",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/J4znWj",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/Jt4iMJ",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/PhjjXT",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/RCDNki",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/YkD2ks",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/YrsDJb",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/ZzDSza",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/ec57SF",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/jzfsXw",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://img.vmail.dev/api/img/mG2AA4",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+    },
+    {
+      "url": "https://storage.wr.do/2025/07/17/8af2200b-ac2f-4feb-aa3f-a28ceb0bdfb0.png",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://wr.do/_static/docs/r2-domain.png",
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ],
+  "legacyComments": "Backed up locally only; excluded from the new site by owner request."
+}

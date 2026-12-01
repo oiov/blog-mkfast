@@ -16,7 +16,7 @@ export function absoluteSiteUrl(path: string, requestOrigin?: string) {
 }
 
 export function homeHead(locale: AppLocale, requestOrigin?: string) {
-  const path = locale === 'zh' ? '/zh' : '/';
+  const path = locale === 'en' ? '/en' : '/';
   const title = message('site_title', locale);
   const description = message('site_description', locale);
   const pageUrl = absoluteSiteUrl(path, requestOrigin);
@@ -36,8 +36,8 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
       },
       { property: 'og:image', content: imageUrl },
       { property: 'og:image:type', content: 'image/png' },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:width', content: '1977' },
+      { property: 'og:image:height', content: '1007' },
       {
         property: 'og:image:alt',
         content: message('social_image_alt', locale),
@@ -56,12 +56,12 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
       {
         rel: 'alternate',
         hrefLang: 'en',
-        href: absoluteSiteUrl('/', requestOrigin),
+        href: absoluteSiteUrl('/en', requestOrigin),
       },
       {
         rel: 'alternate',
         hrefLang: 'zh-CN',
-        href: absoluteSiteUrl('/zh', requestOrigin),
+        href: absoluteSiteUrl('/', requestOrigin),
       },
       {
         rel: 'alternate',
@@ -82,5 +82,56 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
         }),
       },
     ],
+  };
+}
+
+export function pageHead(
+  title: string,
+  description: string,
+  path: string,
+  requestOrigin?: string,
+  post?: { cover: string; publishedAt: string; updatedAt: string }
+) {
+  const url = absoluteSiteUrl(path, requestOrigin);
+  const image = absoluteSiteUrl(post?.cover || '/og.png', requestOrigin);
+  return {
+    meta: [
+      { title: `${title} | Oiov` },
+      { name: 'description', content: description },
+      { property: 'og:type', content: post ? 'article' : 'website' },
+      { property: 'og:site_name', content: 'Oiov' },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: url },
+      { property: 'og:image', content: image },
+      { property: 'og:locale', content: 'zh_CN' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      ...(post
+        ? [
+            { property: 'article:published_time', content: post.publishedAt },
+            { property: 'article:modified_time', content: post.updatedAt },
+          ]
+        : []),
+    ],
+    links: [{ rel: 'canonical', href: url }],
+    scripts: post
+      ? [
+          {
+            type: 'application/ld+json',
+            children: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'BlogPosting',
+              headline: title,
+              description,
+              url,
+              image,
+              datePublished: post.publishedAt,
+              dateModified: post.updatedAt,
+              author: { '@type': 'Person', name: 'Oiov' },
+              inLanguage: 'zh-CN',
+            }).replaceAll('<', '\\u003c'),
+          },
+        ]
+      : [],
   };
 }

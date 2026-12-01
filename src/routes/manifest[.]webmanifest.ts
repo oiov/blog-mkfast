@@ -10,7 +10,7 @@ export const Route = createFileRoute('/manifest.webmanifest')({
           name: websiteConfig.name,
           short_name: websiteConfig.name,
           description: websiteConfig.description,
-          lang: 'en',
+          lang: 'zh-CN',
           start_url: websiteConfig.manifest.startUrl,
           scope: websiteConfig.manifest.scope,
           display: 'standalone',
@@ -18,22 +18,10 @@ export const Route = createFileRoute('/manifest.webmanifest')({
           theme_color: websiteConfig.colors.theme,
           icons: [
             {
-              src: '/icons/icon-192.png',
-              sizes: '192x192',
+              src: '/logo.png',
+              sizes: '411x411',
               type: 'image/png',
               purpose: 'any',
-            },
-            {
-              src: '/icons/icon-512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/icons/icon-maskable-512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
             },
           ],
         };

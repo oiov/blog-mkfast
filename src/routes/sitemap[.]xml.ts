@@ -1,19 +1,25 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { allPosts } from '@/lib/content';
 import { siteOrigin } from '@/lib/seo';
-
+import { escapeXml } from '@/lib/xml';
 export const Route = createFileRoute('/sitemap.xml')({
   server: {
     handlers: {
       GET: ({ request }) => {
         const origin = siteOrigin(new URL(request.url).origin);
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>${origin}/</loc><xhtml:link rel="alternate" hreflang="en" href="${origin}/"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${origin}/zh"/></url>
-  <url><loc>${origin}/zh</loc><xhtml:link rel="alternate" hreflang="en" href="${origin}/"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${origin}/zh"/></url>
-</urlset>`;
-        return new Response(xml, {
-          headers: { 'content-type': 'application/xml; charset=utf-8' },
-        });
+        const pages = ['/', '/en', '/blog', '/projects', '/guestbook'].map(
+          (path) => `<url><loc>${escapeXml(origin + path)}</loc></url>`
+        );
+        pages.push(
+          ...allPosts.map(
+            (post) =>
+              `<url><loc>${escapeXml(`${origin}/blog/${post.slug}`)}</loc><lastmod>${post.updatedAt}</lastmod></url>`
+          )
+        );
+        return new Response(
+          `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.join('')}</urlset>`,
+          { headers: { 'content-type': 'application/xml; charset=utf-8' } }
+        );
       },
     },
   },

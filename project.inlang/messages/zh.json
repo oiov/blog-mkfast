@@ -1,7 +1,7 @@
 {
-  "site_title": "TanStarter Lite｜更轻的模板，更快的网站",
-  "site_description": "TanStarter 的 Lite 版本：面向简单网站的轻量多语言模板，内置 React、TanStack Start、暗色模式、SEO 和 Cloudflare Workers。",
-  "social_image_alt": "TanStarter Lite 轻量多语言网站工作流预览。",
+  "site_title": "Oiov | 前端开花者",
+  "site_description": "我叫 Oiov，一名前端开花者。记录开发实践、开源项目和折腾日常。",
+  "social_image_alt": "Oiov — 开发、开源与生活",
   "skip_to_content": "跳转到正文",
   "nav_stack": "技术栈",
   "nav_structure": "项目结构",
@@ -71,10 +71,13 @@
   "faq_4_a": "可以。先部署到 workers.dev，网站准备好后再绑定自己的域名。",
   "closing_title": "简单的网站，就应该对应简单的项目",
   "closing_description": "从完整的简单网站开始，让代码保持容易理解，只添加网站真正需要的功能。",
-  "footer_tagline": "面向 Cloudflare Workers 的轻量多语言网站模板。",
+  "footer_tagline": "记录开发，分享发现。保持好奇，持续创造。",
   "footer_rights": "保留所有权利。",
   "not_found_meta_title": "页面不存在｜TanStarter Lite",
   "not_found_title": "这里没有页面。",
   "not_found_description": "TanStarter Lite 默认只提供一个简单的落地页。",
-  "not_found_action": "返回首页"
+  "not_found_action": "返回首页",
+  "nav_blog": "笔记",
+  "nav_projects": "项目",
+  "nav_guestbook": "留言墙"
 }

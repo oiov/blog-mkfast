@@ -1,7 +1,7 @@
 {
-  "site_title": "TanStarter Lite | Smaller starter, faster website",
-  "site_description": "The lite version of TanStarter: a minimal multilingual starter for simple websites, built with React, TanStack Start, dark mode, SEO, and Cloudflare Workers.",
-  "social_image_alt": "TanStarter Lite preview showing its minimal multilingual website workflow.",
+  "site_title": "Oiov | Developer & Maker",
+  "site_description": "Notes on frontend development, open-source projects, and making useful things.",
+  "social_image_alt": "Oiov — 开发、开源与生活",
   "skip_to_content": "Skip to content",
   "nav_stack": "Stack",
   "nav_structure": "Structure",
@@ -71,10 +71,13 @@
   "faq_4_a": "Yes. Start on workers.dev, then connect a custom domain whenever your site is ready.",
   "closing_title": "The simple site should be the simple project",
   "closing_description": "Start with a complete simple website. Keep the code easy to understand, and add only what the site proves it needs.",
-  "footer_tagline": "A minimal multilingual website starter for Cloudflare Workers.",
+  "footer_tagline": "Build, explore, and write it down. Stay curious.",
   "footer_rights": "All rights reserved.",
   "not_found_meta_title": "Page not found | TanStarter Lite",
   "not_found_title": "There is no page here.",
   "not_found_description": "TanStarter Lite ships one simple landing page by default.",
-  "not_found_action": "Back home"
+  "not_found_action": "Back home",
+  "nav_blog": "Notes",
+  "nav_projects": "Projects",
+  "nav_guestbook": "Guestbook"
 }

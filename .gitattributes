@@ -1,0 +1,2 @@
+# Keep Wrangler-generated runtime declarations exactly as emitted by Wrangler.
+worker-configuration.d.ts -whitespace

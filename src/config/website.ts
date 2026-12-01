@@ -1,10 +1,10 @@
 export const websiteConfig = {
-  name: 'TanStarter Lite',
-  description: 'A minimal multilingual website starter for Cloudflare Workers.',
-  url: null as string | null,
-  repository: 'https://github.com/MkFastHQ/mkfast-lite',
+  name: 'Oiov',
+  description: 'Oiov 的个人博客，记录前端开发、开源项目与折腾日常。',
+  url: 'https://www.oiov.dev' as string | null,
+  repository: 'https://github.com/oiov/blog-mkfast',
   defaultTheme: 'system' as const,
-  themeStorageKey: 'tanstarter-lite-theme',
+  themeStorageKey: 'oiov-blog-theme',
   colors: {
     background: '#fff8e8',
     theme: '#ffd84a',
@@ -15,8 +15,8 @@ export const websiteConfig = {
     scope: '/',
   },
   navigation: [
-    { id: 'stack', labelKey: 'nav_stack' },
-    { id: 'structure', labelKey: 'nav_structure' },
-    { id: 'faq', labelKey: 'nav_faq' },
-  ],
+    { id: 'blog', href: '/blog', labelKey: 'nav_blog' },
+    { id: 'projects', href: '/projects', labelKey: 'nav_projects' },
+    { id: 'guestbook', href: '/guestbook', labelKey: 'nav_guestbook' },
+  ] as const,
 };
