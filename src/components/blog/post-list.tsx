@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PostCard } from '@/components/blog/post-card';
 import { Container } from '@/components/layout/container';
 import type { ArticleViewCounts } from '@/lib/article-views';
@@ -8,6 +8,8 @@ const categories = [...new Set(allPosts.flatMap((post) => post.categories))];
 export function PostList({ views }: { views: ArticleViewCounts }) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('全部');
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const posts = useMemo(
     () =>
       allPosts.filter(
@@ -34,6 +36,7 @@ export function PostList({ views }: { views: ArticleViewCounts }) {
         <label className="mt-9 block max-w-lg">
           <span className="mb-2 block text-sm font-bold">搜索文章</span>
           <input
+            data-hydrated={hydrated}
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}

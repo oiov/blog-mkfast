@@ -24,6 +24,10 @@ test('Chinese home, English alternative, theme and Umami', async ({ page }) => {
 
 test('search and original article URL render Markdown', async ({ page }) => {
   await page.goto('/blog');
+  await expect(page.getByRole('searchbox')).toHaveAttribute(
+    'data-hydrated',
+    'true'
+  );
   await expect(page.locator('main article')).toHaveCount(25);
   await page.getByRole('searchbox').fill('深拷贝');
   await expect(page.locator('main article')).toHaveCount(1);
