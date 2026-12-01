@@ -1,10 +1,17 @@
 import { PostCard } from '@/components/blog/post-card';
 import { Container } from '@/components/layout/container';
 import { ButtonLink } from '@/components/ui/button-link';
+import type { ArticleViewCounts } from '@/lib/article-views';
 import { allPosts } from '@/lib/content';
 import type { AppLocale } from '@/lib/locale';
 import projects from '../../../content/projects.json';
-export function HomePage({ locale }: { locale: AppLocale }) {
+export function HomePage({
+  locale,
+  views,
+}: {
+  locale: AppLocale;
+  views: ArticleViewCounts;
+}) {
   const zh = locale === 'zh';
   return (
     <main id="main-content">
@@ -107,7 +114,7 @@ export function HomePage({ locale }: { locale: AppLocale }) {
         </div>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {allPosts.slice(0, 6).map((post) => (
-            <PostCard key={post.slug} post={post} />
+            <PostCard key={post.slug} post={post} views={views[post.slug]} />
           ))}
         </div>
       </Container>

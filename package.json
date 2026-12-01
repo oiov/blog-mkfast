@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@10.30.3",
   "scripts": {
-    "dev": "pnpm content:build && vite dev --host 127.0.0.1 --port 3000 --strictPort",
+    "dev": "pnpm db:migrate:local && pnpm content:build && vite dev --host 127.0.0.1 --port 3000 --strictPort",
     "build": "pnpm content:build && vite build && tsc --noEmit",
     "preview": "vite preview",
     "deploy": "pnpm run build && wrangler deploy",
@@ -19,7 +19,8 @@
     "locale:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/locale/paraglide --emit-ts-declarations",
     "cf-typegen": "wrangler types --env-interface Env",
     "postinstall": "pnpm locale:compile && pnpm cf-typegen && pnpm content:build",
-    "content:build": "tsx scripts/build-content.ts"
+    "content:build": "tsx scripts/build-content.ts",
+    "db:migrate:local": "wrangler d1 migrations apply BLOG_VIEWS --local"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

@@ -1,5 +1,6 @@
+import { ViewCount } from '@/components/blog/article-views';
 import { formatDate, type Post } from '@/lib/content';
-export function PostCard({ post }: { post: Post }) {
+export function PostCard({ post, views }: { post: Post; views?: number }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface shadow-brutal transition-transform hover:-translate-y-1">
       <a
@@ -38,10 +39,11 @@ export function PostCard({ post }: { post: Post }) {
         <p className="mt-3 line-clamp-3 text-sm leading-7 text-muted-foreground">
           {post.description}
         </p>
-        <p className="mt-auto flex justify-between gap-3 pt-6 text-xs text-muted-foreground">
+        <p className="mt-auto flex flex-wrap justify-between gap-3 pt-6 text-xs text-muted-foreground">
           <time dateTime={post.publishedAt}>
             {formatDate(post.publishedAt)}
           </time>
+          <ViewCount views={views} />
           <span>{post.readingTime} 分钟阅读 ↗</span>
         </p>
       </div>

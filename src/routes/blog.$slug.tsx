@@ -1,13 +1,18 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import { ArticleViews } from '@/components/blog/article-views';
 import { Comments } from '@/components/blog/comments';
 import { formatDate, getPost } from '@/lib/content';
 import { getRequestOrigin } from '@/lib/request-origin';
 import { pageHead } from '@/lib/seo';
+import { getArticleViewCounts } from '@/lib/view-counts';
 export const Route = createFileRoute('/blog/$slug')({
   loader: async ({ params }) => {
-    const post = await getPost({ data: params.slug });
+    const [post, views] = await Promise.all([
+      getPost({ data: params.slug }),
+      getArticleViewCounts(),
+    ]);
     if (!post) throw notFound();
-    return post;
+    return { ...post, views: views[params.slug] };
   },
   head: ({ loaderData: post }) =>
     post
@@ -57,6 +62,11 @@ function PostPage() {
             {formatDate(post.publishedAt)}
           </time>
           <span>{post.readingTime} 分钟阅读</span>
+          <ArticleViews
+            key={post.slug}
+            slug={post.slug}
+            initialViews={post.views}
+          />
         </p>
         {post.cover && (
           <img

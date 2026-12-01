@@ -2,7 +2,9 @@ import { createFileRoute } from '@tanstack/react-router';
 import { PostList } from '@/components/blog/post-list';
 import { getRequestOrigin } from '@/lib/request-origin';
 import { pageHead } from '@/lib/seo';
+import { getArticleViewCounts } from '@/lib/view-counts';
 export const Route = createFileRoute('/blog/')({
+  loader: () => getArticleViewCounts(),
   head: () =>
     pageHead(
       '我的笔记',
@@ -10,5 +12,5 @@ export const Route = createFileRoute('/blog/')({
       '/blog',
       getRequestOrigin()
     ),
-  component: PostList,
+  component: () => <PostList views={Route.useLoaderData()} />,
 });

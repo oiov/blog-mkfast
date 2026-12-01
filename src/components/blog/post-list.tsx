@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { PostCard } from '@/components/blog/post-card';
 import { Container } from '@/components/layout/container';
+import type { ArticleViewCounts } from '@/lib/article-views';
 import { allPosts } from '@/lib/content';
 
 const categories = [...new Set(allPosts.flatMap((post) => post.categories))];
-export function PostList() {
+export function PostList({ views }: { views: ArticleViewCounts }) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('全部');
   const posts = useMemo(
@@ -58,7 +59,7 @@ export function PostList() {
         </output>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
-            <PostCard key={post.slug} post={post} />
+            <PostCard key={post.slug} post={post} views={views[post.slug]} />
           ))}
         </div>
         {!posts.length && (
