@@ -5,7 +5,7 @@
   "description": "这篇文章记录一次从 0 部署 Hermes Agent 的过程：安装、配置模型 API、启动命令行助手，并解释为什么 AI Agent 需要稳定的 token。",
   "publishedAt": "2026-05-26T02:33:23.053Z",
   "updatedAt": "2026-07-15T07:38:41Z",
-  "categories": [],
+  "categories": ["人工智能"],
   "cover": "/media/7c5c38b560dc55e7f3be.png",
   "sanityId": "6ea6cef8-e0ff-4713-9843-f5f3431c5714"
 }

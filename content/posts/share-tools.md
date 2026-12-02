@@ -5,7 +5,7 @@
   "description": "实用工具",
   "publishedAt": "2026-10-17T12:15:38.032Z",
   "updatedAt": "2026-10-17T12:24:31Z",
-  "categories": [],
+  "categories": ["工具分享"],
   "cover": "/media/378c9dc1f94a5a24a9df.png",
   "sanityId": "cc8c69b4-f945-4ab3-a7d9-177245468c57"
 }

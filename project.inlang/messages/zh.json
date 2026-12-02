@@ -79,5 +79,7 @@
   "not_found_action": "返回首页",
   "nav_blog": "笔记",
   "nav_projects": "项目",
-  "nav_guestbook": "留言墙"
+  "nav_guestbook": "留言墙",
+  "home_more_notes": "查看更多笔记",
+  "home_notes_archive_hint": "这里只是最近 {shown} 篇，还有 {remaining} 篇笔记等你翻翻。"
 }

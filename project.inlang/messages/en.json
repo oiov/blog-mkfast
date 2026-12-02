@@ -79,5 +79,7 @@
   "not_found_action": "Back home",
   "nav_blog": "Notes",
   "nav_projects": "Projects",
-  "nav_guestbook": "Guestbook"
+  "nav_guestbook": "Guestbook",
+  "home_more_notes": "Explore more notes",
+  "home_notes_archive_hint": "These are the latest {shown} notes. Explore {remaining} more in the archive."
 }

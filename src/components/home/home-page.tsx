@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/button-link';
 import type { ArticleViewCounts } from '@/lib/article-views';
 import { allPosts } from '@/lib/content';
 import type { AppLocale } from '@/lib/locale';
+import * as m from '@/locale/paraglide/messages';
 import projects from '../../../content/projects.json';
 export function HomePage({
   locale,
@@ -13,6 +14,8 @@ export function HomePage({
   views: ArticleViewCounts;
 }) {
   const zh = locale === 'zh';
+  const latestPosts = allPosts.slice(0, 6);
+  const remainingPosts = allPosts.length - latestPosts.length;
   return (
     <main id="main-content">
       <section className="overflow-hidden border-b-2 border-ink">
@@ -25,7 +28,7 @@ export function HomePage({
               {zh ? '前端开花者，' : 'Build things.'}
               <br />
               <span className="text-orange">
-                {zh ? '也爱折腾。' : 'Share the journey.'}
+                {zh ? '细节控, 爱折腾' : 'Share the journey.'}
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
@@ -113,10 +116,26 @@ export function HomePage({
           </a>
         </div>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {allPosts.slice(0, 6).map((post) => (
+          {latestPosts.map((post) => (
             <PostCard key={post.slug} post={post} views={views[post.slug]} />
           ))}
         </div>
+        {remainingPosts > 0 && (
+          <div className="mt-10 flex flex-col items-center gap-4 border-t-2 border-ink/15 pt-8 text-center sm:mt-12">
+            <p className="text-sm leading-7 text-muted-foreground">
+              {m.home_notes_archive_hint(
+                {
+                  shown: latestPosts.length,
+                  remaining: remainingPosts,
+                },
+                { locale }
+              )}
+            </p>
+            <ButtonLink href="/blog" variant="secondary">
+              {m.home_more_notes({}, { locale })}
+            </ButtonLink>
+          </div>
+        )}
       </Container>
       <section className="border-y-2 border-ink bg-lavender text-ink">
         <Container className="flex flex-col justify-between gap-7 py-12 sm:flex-row sm:items-center">

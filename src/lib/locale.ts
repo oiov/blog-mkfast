@@ -2,7 +2,17 @@ import * as m from '@/locale/paraglide/messages';
 
 export type AppLocale = 'en' | 'zh';
 
-export function message(key: keyof typeof m, locale: AppLocale): string {
+type StaticMessageKey = {
+  [Key in keyof typeof m]: (typeof m)[Key] extends (
+    ...args: infer Args
+  ) => string
+    ? Record<string, never> extends Args[0]
+      ? Key
+      : never
+    : never;
+}[keyof typeof m];
+
+export function message(key: StaticMessageKey, locale: AppLocale): string {
   const value = m[key];
   if (typeof value !== 'function') {
     return key;

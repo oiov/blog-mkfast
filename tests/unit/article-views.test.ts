@@ -38,13 +38,14 @@ describe('article counter SQL', () => {
     ).toEqual({ views: 111, imported_views: 110 });
   });
 
-  test('reading counters does not add views and schema rejects negative counts', () => {
+  test('rejects negative counts without corrupting the stored count', () => {
     db.prepare(importViewsSql).run('post', 42);
-    const read = db.prepare('SELECT slug, views FROM article_views');
-    expect(read.all()).toEqual(read.all());
-    expect(read.get()?.views).toBe(42);
     expect(() =>
       db.prepare('UPDATE article_views SET views = -1').run()
     ).toThrow();
+    expect(
+      db.prepare('SELECT views FROM article_views WHERE slug = ?').get('post')
+        ?.views
+    ).toBe(42);
   });
 });

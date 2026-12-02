@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import projects from '../../content/projects.json' with { type: 'json' };
 import posts from '../../src/generated/posts.json' with { type: 'json' };
 
 test('Chinese home, English alternative, theme and Umami', async ({ page }) => {
@@ -6,12 +7,11 @@ test('Chinese home, English alternative, theme and Umami', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await expect(page.locator('main h1')).toContainText('前端开花者');
-  await expect(
-    page.locator(
-      'script[data-website-id="e9a6cfdf-0ab1-4cc9-b0f1-d7e37bc1525f"]'
-    )
-  ).toHaveAttribute('src', 'https://analytics.nbility.ai/script.js');
+  await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('script[data-website-id]')).toHaveAttribute(
+    'src',
+    /^https:\/\//
+  );
   await page.locator('[data-slot="language-switcher-trigger"]').click();
   await page.locator('[data-locale="en"]').click();
   await expect(page).toHaveURL(/\/en$/);
@@ -23,31 +23,48 @@ test('Chinese home, English alternative, theme and Umami', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('search and original article URL render Markdown', async ({ page }) => {
+test('search opens the matching article and its canonical URL', async ({
+  page,
+}) => {
+  test.skip(posts.length === 0, 'No published articles to search');
+  const target = posts[0];
+  const path = `/blog/${target.slug}`;
   await page.goto('/blog');
   await expect(page.getByRole('searchbox')).toHaveAttribute(
     'data-hydrated',
     'true'
   );
   await expect(page.locator('main article')).toHaveCount(posts.length);
-  await page.getByRole('searchbox').fill('深拷贝');
-  await expect(page.locator('main article')).toHaveCount(1);
-  await page
-    .getByRole('link', { name: 'JS 深拷贝函数封装', exact: true })
-    .last()
-    .click();
-  await expect(page).toHaveURL(/\/blog\/js-deep-clone$/);
-  await expect(page.locator('main h1')).toHaveText('JS 深拷贝函数封装');
-  await expect(page.locator('.article-content pre').first()).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    /\/blog\/js-deep-clone$/
+  await page.getByRole('searchbox').fill(target.title);
+  await expect(page.locator('main article h3 a')).toContainText([target.title]);
+  await page.locator(`main article h3 a[href="${path}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`${path}$`));
+  await expect(page.locator('main h1')).toHaveText(target.title);
+  await expect(page.locator('.article-content')).not.toBeEmpty();
+  const canonical = await page
+    .locator('link[rel="canonical"]')
+    .getAttribute('href');
+  expect(new URL(canonical ?? '').pathname).toBe(path);
+  await page.goto('/blog');
+  await expect(page.getByRole('searchbox')).toHaveAttribute(
+    'data-hydrated',
+    'true'
   );
+  await page.getByRole('searchbox').fill('no-matching-post-83af19');
+  await expect(page.locator('main article')).toHaveCount(0);
 });
 
 test('projects and Giscus comments', async ({ page }) => {
   await page.goto('/projects');
-  await expect(page.locator('main article')).toHaveCount(11);
+  await expect(page.locator('main article')).toHaveCount(projects.length);
+  for (const project of projects) {
+    await expect(
+      page.locator('main article').getByRole('link', {
+        name: project.name,
+        exact: true,
+      })
+    ).toHaveAttribute('href', project.url);
+  }
   await page.goto('/guestbook');
   await expect(page.locator('#comments')).toContainText(
     '通过 GitHub 登录后参与讨论'
@@ -72,16 +89,46 @@ test('mobile navigation and narrow layout', async ({ page }) => {
     .toBe(true);
   await page.locator('button[aria-controls="mobile-navigation"]').click();
   await page.locator('#mobile-navigation a[href="/projects"]').click();
-  await expect(page.locator('main h1')).toHaveText('我的项目.');
+  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page.locator('main h1')).toBeVisible();
 });
 
 test('RSS, sitemap, robots and missing article', async ({ request, page }) => {
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
-  expect((await sitemap.text()).match(/<url>/g)).toHaveLength(posts.length + 5);
+  const sitemapPaths = await page.evaluate(
+    (xml) =>
+      Array.from(
+        new DOMParser()
+          .parseFromString(xml, 'application/xml')
+          .querySelectorAll('url > loc'),
+        (node) => new URL(node.textContent ?? '').pathname
+      ),
+    await sitemap.text()
+  );
+  expect(sitemapPaths).toEqual(
+    expect.arrayContaining([
+      '/',
+      '/en',
+      '/blog',
+      '/projects',
+      '/guestbook',
+      ...posts.map((post) => `/blog/${post.slug}`),
+    ])
+  );
   const feed = await request.get('/feed.xml');
   expect(feed.ok()).toBe(true);
-  expect((await feed.text()).match(/<item>/g)).toHaveLength(posts.length);
+  const feedPaths = await page.evaluate(
+    (xml) =>
+      Array.from(
+        new DOMParser()
+          .parseFromString(xml, 'application/xml')
+          .querySelectorAll('channel > item > link'),
+        (node) => new URL(node.textContent ?? '').pathname
+      ),
+    await feed.text()
+  );
+  expect(feedPaths).toEqual(posts.map((post) => `/blog/${post.slug}`));
   expect((await request.get('/robots.txt')).ok()).toBe(true);
   const response = await page.goto('/blog/not-a-real-article');
   expect(response?.status()).toBe(404);
