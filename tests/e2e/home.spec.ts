@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import posts from '../../src/generated/posts.json' with { type: 'json' };
 
 test('Chinese home, English alternative, theme and Umami', async ({ page }) => {
   const errors: string[] = [];
@@ -28,7 +29,7 @@ test('search and original article URL render Markdown', async ({ page }) => {
     'data-hydrated',
     'true'
   );
-  await expect(page.locator('main article')).toHaveCount(25);
+  await expect(page.locator('main article')).toHaveCount(posts.length);
   await page.getByRole('searchbox').fill('深拷贝');
   await expect(page.locator('main article')).toHaveCount(1);
   await page
@@ -77,10 +78,10 @@ test('mobile navigation and narrow layout', async ({ page }) => {
 test('RSS, sitemap, robots and missing article', async ({ request, page }) => {
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
-  expect((await sitemap.text()).match(/<url>/g)).toHaveLength(30);
+  expect((await sitemap.text()).match(/<url>/g)).toHaveLength(posts.length + 5);
   const feed = await request.get('/feed.xml');
   expect(feed.ok()).toBe(true);
-  expect((await feed.text()).match(/<item>/g)).toHaveLength(25);
+  expect((await feed.text()).match(/<item>/g)).toHaveLength(posts.length);
   expect((await request.get('/robots.txt')).ok()).toBe(true);
   const response = await page.goto('/blog/not-a-real-article');
   expect(response?.status()).toBe(404);

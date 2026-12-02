@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import posts from '../../src/generated/posts.json' with { type: 'json' };
 
 test('D1 counts only article opens and preserves concurrent updates', async ({
   page,
@@ -19,7 +20,9 @@ test('D1 counts only article opens and preserves concurrent updates', async ({
   }
   const before = await count();
   await page.goto('/blog');
-  await expect(page.locator('main [data-view-count]')).toHaveCount(25);
+  await expect(page.locator('main [data-view-count]')).toHaveCount(
+    posts.length
+  );
   expect(await count()).toBe(before);
   const recorded = page.waitForResponse(
     (response) =>
