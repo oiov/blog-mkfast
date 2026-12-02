@@ -45,7 +45,9 @@ function ProjectsPage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span className="text-2xl font-black">↗</span>
+                  <span className="text-2xl font-black">
+                    {project.name.slice(0, 1)}
+                  </span>
                 )}
               </div>
               <div className="min-w-0">
@@ -56,7 +58,7 @@ function ProjectsPage() {
                     rel="noreferrer"
                     className="hover:underline"
                   >
-                    {project.name} ↗
+                    {project.name}
                   </a>
                 </h2>
                 <p className="mt-3 break-words leading-7 text-muted-foreground">

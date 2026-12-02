@@ -44,7 +44,7 @@ export function PostCard({ post, views }: { post: Post; views?: number }) {
             {formatDate(post.publishedAt)}
           </time>
           <ViewCount views={views} />
-          <span>{post.readingTime} 分钟阅读 ↗</span>
+          <span>{post.readingTime} 分钟阅读</span>
         </p>
       </div>
     </article>

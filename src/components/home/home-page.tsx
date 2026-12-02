@@ -35,7 +35,7 @@ export function HomePage({
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <ButtonLink href="/blog">
-                {zh ? '翻翻我的笔记 ↗' : 'Read my notes ↗'}
+                {zh ? '翻翻我的笔记' : 'Read my notes'}
               </ButtonLink>
               <ButtonLink href="/projects" variant="plain">
                 {zh ? '看看我的项目' : 'Explore projects'}
@@ -109,7 +109,7 @@ export function HomePage({
             href="/blog"
             className="shrink-0 font-bold underline underline-offset-4"
           >
-            {zh ? '全部笔记 ↗' : 'All notes ↗'}
+            {zh ? '全部笔记' : 'All notes'}
           </a>
         </div>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +127,7 @@ export function HomePage({
             </h2>
           </div>
           <ButtonLink href="/guestbook" variant="plain">
-            {zh ? '去留言墙 ↗' : 'Open guestbook ↗'}
+            {zh ? '去留言墙' : 'Open guestbook'}
           </ButtonLink>
         </Container>
       </section>

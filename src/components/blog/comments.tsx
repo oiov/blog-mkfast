@@ -83,7 +83,7 @@ export function Comments({
         rel="noreferrer"
         className="mt-4 inline-block text-sm font-bold underline underline-offset-4"
       >
-        在 GitHub 中打开讨论 ↗
+        在 GitHub 中打开讨论
       </a>
     </section>
   );
