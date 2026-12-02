@@ -2,13 +2,19 @@
   {
     "name": "WR.DO",
     "url": "https://wr.do",
-    "description": "带统计的短链系统",
+    "description": "开源带统计的短链系统",
     "icon": "/media/f83a959d33e6f5cb7130.png"
+  },
+  {
+    "name": "Vmail",
+    "url": "https://vmail.dev",
+    "description": "开源的虚拟临时邮箱",
+    "icon": "/media/bff7c29ab874e473053b.png"
   },
   {
     "name": "Nbility AI Gateway",
     "url": "https://nbility.ai",
-    "description": "免费使用最先进的 AI 模型，包括 GPT-4、Claude 3.5、Gemini Pro、llama3 等，让你的创意无限发挥。",
+    "description": "统一接入 OpenAI、Claude、Gemini、DeepSeek 等模型，轻松连接 AI agent 工具。",
     "icon": "/media/fa6cbaf76e4d290e3134.png"
   },
   {
@@ -34,12 +40,6 @@
     "url": "https://icon.like.do",
     "description": "在线 SVG 图标生成器",
     "icon": "/media/c657bbef610e5614f192.png"
-  },
-  {
-    "name": "Vmail",
-    "url": "https://vmail.dev",
-    "description": "开源的虚拟临时邮箱",
-    "icon": "/media/bff7c29ab874e473053b.png"
   },
   {
     "name": "Github buibuibui Telegram",
