@@ -34,6 +34,10 @@ description: 为 Oiov 的 blog-mkfast 个人博客选题、查证、撰写和更
 
 ## 按任务推进
 
+**日更与选题池**：本站 `docs/editorial/TODO.md` 是发布排期与状态记录，`docs/editorial/SOURCES.md` 保存社区线索和官方入口，`docs/editorial/DAILY.md` 保存每日执行提示词与调度状态。先读这些文件、检查当日是否已发布，再选题；完成上线验证后回写记录。排期日期不等于已创建定时任务。
+
+选题排除破解、盗版激活、绕过付费功能与订阅限制；可以写符合官方条件的免费额度、学生优惠、限免和促销，发布当天核对资格、地区、截止时间、绑卡与续费条件。
+
 **找选题**：读 [seo-research.md](references/seo-research.md)，结合已有文章、真实问题和近期变化给候选及理由。用户只要选题时，交付选题；要求写文章时，选定切口后继续完成正文。
 
 **写新文**：查重、确定读者问题与新增价值，查一手资料，再写正文和元信息。标题随具体内容定，开头直接说发现、结果或要解决的问题。上下文需要时加入内链。文章内容稳定后按 [images.md](references/images.md) 准备封面或解释图，最后按 [publishing.md](references/publishing.md) 落盘验证。

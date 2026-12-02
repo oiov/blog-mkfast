@@ -1,0 +1,135 @@
+# 选题参考源与查证记录
+
+检索日期：2026-12-02。对应 [TODO.md](TODO.md) 的 Q/U 编号。
+
+## 怎么使用这份来源表
+
+- **读过正文**：已打开社区原帖并读取主要内容；不代表已运行命令或验证结论。后续写作仍需读相关回复和官方资料。
+- **搜索线索**：只取得搜索标题、摘要或部分帖子信息；不要把摘要直接写成事实。搜索时间也可能不准确，日期以原帖为准。
+- **官方入口可访问**：HTTP 请求返回成功且核对了标题；只确认入口身份与可用性，没有逐页审核产品能力、价格与许可。
+- **待取原文**：本次访问失败或被限制，保留真实入口与失败情况，发布前补取。不要写成“官方已确认”。
+- 优先采用原作者仓库、产品文档、官方 Release 和许可文件。第三方网盘附件不作为默认下载入口。
+- 本次以 Bing/Google 中文关键词、站点限定检索；未指定固定地区、未限制时间。未取得关键词搜索量、趋势或 Search Console 数据，排序依据是具体需求、可验证性和本站相关度。
+
+## 已有社区来源
+
+| 主题 | 社区原帖 | 当前证据与采用方式 |
+| --- | --- | --- |
+| Q01 Obsidian 同步 | [LINUX DO：iCloud 同步方案](https://linux.do/t/topic/240480)；[a-Shell + Git 同步](https://linux.do/t/topic/820244) | 前者读过正文，后者为搜索线索。iCloud 跨平台行为、插件和官方建议重新验证。 |
+| Q02 PDF 工具箱 | [吾爱：Stirling-PDF 分享](https://www.52pojie.cn/thread-2134780-1-1.html)；[纸序 PDF](https://www.52pojie.cn/thread-2131857-1-1.html) | Stirling 帖读过正文和部分回复，纸序为搜索线索。只采用官方原版/开源工具；桌面、在线、自托管的收费边界待核对。 |
+| Q03 文件互传 | [V2EX：LocalSend 多端互传](https://www.v2ex.com/t/912230)；[LocalSend CLI 容器](https://www.v2ex.com/t/1233929) | 搜索线索。优先写官方 GUI 入门，CLI 容器另作深入素材。 |
+| Q04 字体 | [吾爱：设计师自制字体管理工具](https://www.52pojie.cn/thread-2132488-1-1.html)；[免费商用字体提问](https://www.52pojie.cn/thread-1025871-1-1.html) | 前者读过正文，后者为搜索线索。保留预览/管理需求；软件未审查，字体授权不能以帖主说法代替原始许可。 |
+| Q05 密码迁移 | [V2EX：LastPass 迁移问题](https://www.v2ex.com/t/714337)；[1Password 批量迁移问题](https://www.v2ex.com/t/731175) | 搜索线索，帖子较老；只取导出格式、迁移校验问题，菜单和支持格式查当前官方文档。 |
+| Q06 内网服务 | [NodeSeek：Cloudflare Tunnel 脚本](https://www.nodeseek.com/post-150864-1) | 读过正文和部分回复。用户提出 Windows、使用场景、面板操作问题。写作优先官方客户端与控制台，不默认运行社区脚本。 |
+| Q07 RSS | [V2EX：各平台阅读器怎么选](https://www.v2ex.com/t/1182235)；[多款 RSS 阅读器比较](https://www.v2ex.com/t/1079804) | 搜索线索。选取平台与服务端选择问题，软件现状与价格重新查证。 |
+| Q08 Syncthing | [LINUX DO：Syncthing 同步笔记](https://linux.do/t/topic/1366284) | 读过正文。原帖涉及 Windows 与手机自动同步；当前手机客户端支持与维护状态另查，不把云盘同步称为独立备份。 |
+| Q09 Zotero | [少数派：学习路径](https://sspai.com/post/56724)；[LINUX DO：文献管理](https://linux.do/t/topic/1763429)；[翻译插件教程](https://linux.do/t/topic/819501) | 搜索线索。先采用官方入门流程，翻译插件和外部 API 的兼容性、条款另查。 |
+| Q10 截图 | [吾爱：ShareX 分享](https://www.52pojie.cn/thread-2128917-1-1.html)；[截图与图床配置](https://www.52pojie.cn/thread-1925145-1-1.html) | 前者读过正文且链接指向官方 Release，后者为搜索线索。采用原版功能，默认避免自动上传私人截图。 |
+| Q11 学生权益 | [LINUX DO：GitHub 学生认证经验](https://linux.do/t/topic/1720749)；[近期同类帖子](https://linux.do/t/topic/3266620) | 前者读过正文，后者为搜索线索。只采用真实身份的官方申请路径；不采用虚构定位、证明或固定权益年限等未经证实的建议。 |
+| Q12 海外手机卡 | [LINUX DO：giffgaff 激活与保号](https://linux.do/t/topic/2466918)；[插卡、短信和流量排查](https://linux.do/t/topic/2629991) | 前者读过正文，后者为搜索线索。资费、保号行为、奖励资格以运营商规则为准；不沿用地址生成器、无资格索取奖励的做法。 |
+| Q13 相册 | [V2EX：Immich 稳定版讨论](https://v2ex.com/t/1163110) | 搜索线索，初次原帖访问遇到验证页。版本、备份/删除行为须回官方核对并使用测试图库实测。 |
+| Q14 网盘加密 | [Chiphell：CloudDrive2 + OpenList 加密备份](https://www.chiphell.com/thread-2729692-1-1.html) | 读过正文。只取加密、异地备份、迁移恢复的问题；排除原帖关于绕过其他软件会员限制的路线，独立写 rclone 官方 crypt。 |
+| Q15 远程组网 | [V2EX：异地/外网回家方案](https://www.v2ex.com/t/1126083) | 搜索线索。比较使用场景，实际步骤查 Tailscale 当前文档。 |
+| Q16 文件备份 | [V2EX：个人数据备份方案](https://www.v2ex.com/t/1154883)；[restic 脚本审查请求](https://www.v2ex.com/t/1180198) | 搜索线索。优先原生命令与恢复演示，不运行未审查的备份脚本。 |
+| Q17 网站监控 | [LINUX DO：Uptime Kuma 部署线索](https://linux.do/t/topic/31141)；[更新问题](https://linux.do/t/topic/244409) | 搜索线索。旧托管平台可用性不作为前提，部署环境和版本从官方重查。 |
+| Q21 Mac 环境 | [少数派：Homebrew 使用指北](https://sspai.com/post/56009)；[开发环境与 Brewfile](https://go-post.sspai.com/post/106465) | 搜索线索。前者导航加载超时，未完整读文。命令和当前 Bundle 行为用官方文档与测试确认。 |
+| Q23 重装 | [贴吧：电脑重装系统吧](https://tieba.baidu.com/f?kw=电脑重装系统) | 搜索入口，非已筛选的教程。用来找断网、驱动、备份问题；不采用修改镜像、破解激活和不明下载包。 |
+| Q24 启动 U 盘 | [吾爱：Ventoy 原版工具分享](https://www.52pojie.cn/thread-1925981-1-1.html) | 搜索线索。版本和安装包用官方来源，旧帖不用于判断当前兼容性。 |
+| Q25 假官网 | [卡饭：浏览器防护讨论](https://bbs.kafan.cn/thread-2293850-1-1.html) | 读过正文与多条回复。保留假官网、扩展权限与误报问题；排除激活码和未独立验证的拦截率，不照单安装所有扩展。 |
+| Q29 Steam 家庭 | [贴吧：旧共享机制问题](https://tieba.baidu.com/p/8494462623) | 读过正文，2023 年旧机制，只能说明历史问题。现行规则必须回 Steam 官方 FAQ，不把旧回复当教程。 |
+
+Q18–Q20、Q22、Q26–Q28、Q30–Q40 目前主要来自官方项目与具体使用问题，还没有筛选好的社区正文；不为凑来源添加不相关帖子。
+
+## 官方文档、项目和资源入口
+
+下列“可访问”仅指 2026-12-02 访问成功并核对页面标题；正式写作仍需打开具体功能、计费、许可或 Release 页面。
+
+| 对应任务 | 官方入口 | 本次状态 |
+| --- | --- | --- |
+| Q01 | [Obsidian 跨设备同步](https://obsidian.md/help/sync-notes) | 可访问 |
+| Q02 | [Stirling-PDF 官方仓库](https://github.com/Stirling-Tools/Stirling-PDF) | 可访问 |
+| Q03 | [LocalSend](https://localsend.org/)；[KDE Connect](https://kdeconnect.kde.org/) | 均可访问，后者作为对照线索 |
+| Q04 | [思源黑体官方仓库](https://github.com/adobe-fonts/source-han-sans)；[Google Fonts](https://fonts.google.com/) | 均可访问；具体字体逐一查许可 |
+| Q05 | [密码管理器官方帮助中心](https://bitwarden.com/help/)；[KeePassXC 文档](https://keepassxc.org/docs/) | 均可访问；旧入门深链返回 404，已改用帮助中心 |
+| Q06 | [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) | 可访问 |
+| Q07 | [FreshRSS](https://freshrss.org/) | 可访问 |
+| Q08 | [Syncthing 入门](https://docs.syncthing.net/intro/getting-started.html) | 可访问 |
+| Q09 | [Zotero 入门](https://www.zotero.org/support/quick_start_guide) | 可访问 |
+| Q10 | [ShareX](https://getsharex.com/) | 可访问 |
+| Q11 | [GitHub Student Developer Pack](https://education.github.com/pack) | 可访问 |
+| Q12 | [giffgaff 号码停用规则](https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated) | 可访问；原 help 地址跳转到新站 |
+| Q13 | [Immich 快速开始](https://docs.immich.app/overview/quick-start/) | 可访问 |
+| Q14 | [rclone crypt](https://rclone.org/crypt/) | 可访问 |
+| Q15 | [Tailscale 入门](https://tailscale.com/docs/how-to/quickstart) | 可访问；旧 KB 地址跳转 |
+| Q16 | [restic 文档](https://restic.readthedocs.io/en/stable/) | 可访问 |
+| Q17 | [Uptime Kuma](https://github.com/louislam/uptime-kuma) | 可访问 |
+| Q18 | [ntfy 文档](https://docs.ntfy.sh/) | 可访问 |
+| Q19 | [Paperless-ngx 官方仓库](https://github.com/paperless-ngx/paperless-ngx)；[项目文档](https://docs.paperless-ngx.com/) | 仓库可访问，文档本次 HTTP 403 |
+| Q20 | [OCRmyPDF 文档](https://ocrmypdf.readthedocs.io/en/latest/) | 可访问 |
+| Q21 | [Homebrew Bundle 与 Brewfile](https://docs.brew.sh/Brew-Bundle-and-Brewfile) | 可访问 |
+| Q22 | [Microsoft WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/) | 可访问 |
+| Q23 | [Windows 11 官方下载](https://www.microsoft.com/software-download/windows11) | 待取原文，本次 HTTP 403 |
+| Q24 | [Ventoy 入门](https://www.ventoy.net/en/doc_start.html) | 可访问 |
+| Q25 | 各软件官方仓库、Release、浏览器官方扩展商店和权限说明 | 按最终演示对象补具体入口，不采用原帖激活码 |
+| Q26 | [验证器官方说明](https://bitwarden.com/help/bitwarden-authenticator/) | 可访问；另需补所演示服务的恢复文档 |
+| Q27 | [SimpleLogin 文档](https://simplelogin.io/docs/) | 可访问 |
+| Q28 | [IT-Tools 官方仓库](https://github.com/CorentinTh/it-tools) | 可访问 |
+| Q29 | [Steam 家庭官方 FAQ](https://help.steampowered.com/zh-cn/faqs/view/054C-3167-DD7F-49D4)；[Steam 官方公告](https://store.steampowered.com/news/app/593110/view/4149575031735702628) | FAQ 已读主要正文，公告可访问；资格、冷却期、副本与 DLC 以现行 FAQ 为准 |
+| Q30 | [Calibre 手册](https://manual.calibre-ebook.com/) | 可访问 |
+| Q31 | [Lucide](https://lucide.dev/) | 可访问；许可文件待逐项读 |
+| Q32 | [Unsplash 许可](https://unsplash.com/license) | 待取原文，本次 HTTP 401 |
+| Q33 | [Project Gutenberg](https://www.gutenberg.org/) | 待取原文，本次 HTTP 503 |
+| Q34 | [MDN 学习路径](https://developer.mozilla.org/en-US/docs/Learn_web_development) | 可访问 |
+| Q35 | [JetBrains Student Pack](https://www.jetbrains.com/academy/student-pack/) | 已读主要正文；免费单工具与验证后完整学生包有区别，写作另查完整资格与使用条款；旧 education 页面跳转 |
+| Q36 | [Azure for Students](https://azure.microsoft.com/en-us/free/students) | 可访问 |
+| Q37 | [Epic 官方免费游戏](https://store.epicgames.com/en-US/free-games) | 待取原文，本次 HTTP 403；不记录未经核对的当周游戏 |
+| Q38 | [Workers 计费](https://developers.cloudflare.com/workers/platform/pricing/) | 可访问；具体额度与其他产品分别查 |
+| Q39 | [FFmpeg 文档](https://ffmpeg.org/documentation.html) | 可访问 |
+| Q40 | [Git worktree](https://git-scm.com/docs/git-worktree) | 可访问 |
+| U01 | [Open WebUI 文档](https://docs.openwebui.com/)；[Ollama 文档](https://docs.ollama.com/) | 均可访问 |
+| U02 | [Umami 文档](https://docs.umami.is/docs) | 可访问；旧官网路径跳转 |
+| U03 | [Cloudflare Email Service](https://developers.cloudflare.com/email-service/)；[Vmail 项目](https://vmail.dev) | Cloudflare 入口可访问；旧 Email Routing 首页跳转。Vmail 本次未重查，结合当前仓库核对 |
+| U04 | [本站旧文](../../content/posts/github-tools.md) 与文中原始项目 | 本地旧文已检索；工具逐项查活跃状态 |
+
+## 下一轮可继续挖的官方项目
+
+这些入口本次访问成功，先保留作新一轮研究线索，未加入 28 天排期：
+
+- [Vaultwarden](https://github.com/dani-garcia/vaultwarden)：自托管密码服务的备份恢复；先把 Q05 的普通用户迁移写清楚，再决定是否独立成文。
+- [Caddy 反向代理](https://caddyserver.com/docs/quick-starts/reverse-proxy)：域名与 HTTPS、代理目标、日志排错，和 Q06/Q15 的用途区分。
+- [Dockge](https://github.com/louislam/dockge)：Compose 应用管理、配置导出和更新恢复。
+- [Claude Code 文档](https://code.claude.com/docs/en/overview)、[Gemini CLI](https://github.com/google-gemini/gemini-cli)：终端 AI 工具的真实工作流；价格、登录方式和免费额度发布前查当天规则。
+- [cobalt](https://github.com/imputnet/cobalt)：作为媒体工具研究入口，先看当前部署、来源平台支持和使用条件；与已有 KeepVideo 内容查重后决定是否写比较。
+
+## 持续检索模板
+
+每周换 2–3 个主题组合检索，优先具体问题，避免只搜“资源大全”：
+
+```text
+site:tieba.baidu.com/p/ 产品名 教程 / 报错 / 重装 / 同步
+site:linux.do/t/topic/ 产品名 教程 / 经验 / 失败 / 更新
+site:v2ex.com/t/ 产品名 迁移 / 备份 / 推荐 / 替代
+site:nodeseek.com 产品名 部署 / 教程 / 升级
+site:52pojie.cn 产品名 开源 / 原创 / 绿色版
+site:chiphell.com 产品名 NAS / 备份 / 体验
+site:bbs.kafan.cn 产品名 安全 / 扩展 / 误报
+site:sspai.com/post 产品名 入门 / 工作流
+产品名 official documentation / release / pricing / license
+产品名 student / free tier / giveaway / terms
+```
+
+“绿色版”只是检索词，候选必须回官方确认是原版便携发布；出现破解、补丁激活、绕过收费的资源直接排除。官方优惠可以保留，但身份、地区和领取动作必须符合活动条件。
+
+## 每篇实际研究记录模板
+
+```text
+任务编号 / 暂定标题：
+检索日期 / 搜索说法：
+社区问题（原帖 + 有关回复）：
+官方依据（具体文档 / 版本 / Release / 许可 / 活动条款）：
+实测环境 / 操作 / 结果 / 截图：
+优惠：人群、地区、截止时间、是否绑卡、续费与取消：
+旧文查重 / 可用内链：
+未解决的问题 / 下一步：
+状态 / 正式 URL / 提交 / 部署版本：
+```
