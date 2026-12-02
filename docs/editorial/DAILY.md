@@ -5,7 +5,7 @@
 - 仓库：`/Users/songjunxi/Desktop/repos/blog/blog-mkfast`
 - 建议执行时间：每日北京时间 10:00；IANA 时区 `Asia/Shanghai`。
 - 建议首次执行日期：2026-12-03。
-- 内容入口：[TODO.md](TODO.md)、[SOURCES.md](SOURCES.md)。
+- 内容入口：[SELECTION.md](SELECTION.md)（选题标准与当前排期）、[TODO.md](TODO.md)（任务状态）、[SOURCES.md](SOURCES.md)（研究来源）。
 - 频率：每天 1 篇主文，可加发 1 篇已核实的官方限免/福利短文；同一天最多 2 篇。
 
 ## 可直接使用的任务提示词
@@ -13,7 +13,9 @@
 ```text
 在 /Users/songjunxi/Desktop/repos/blog/blog-mkfast 执行 Oiov 博客日更。
 
-先读 AGENTS.md、git status --short、oiov-blog-content 技能及 docs/editorial/TODO.md、SOURCES.md。按 Asia/Shanghai 日期检查发布记录和最新文章，避免重复执行或重复发同一选题。
+先读 AGENTS.md、git status --short、oiov-blog-content 技能及 docs/editorial/SELECTION.md、TODO.md、SOURCES.md。排期以 SELECTION.md 为准，状态以 TODO.md 为准。按 Asia/Shanghai 日期检查发布记录和最新文章，避免重复执行或重复发同一选题。
+
+每周兼顾免费资源/福利和技术折腾，目标为 3 篇免费收益明确的内容、3 篇有成果可展示的技术内容、1 篇兼顾两类的教程。先写清“给谁看、能得到什么、比安装文档多什么”，缺少吸引点的基础安装或维护题降低优先级。不要只改标题；免费范围要核实，技术成果要兑现，不写未经证实的永久免费、无限白嫖或节省金额。
 
 从今日任务中选 1 篇，先核对社区原帖与相关回复，再查当前官方文档、Release、价格、许可或活动条款。现有同题文章优先更新。硬件、地区、身份或服务不可用时记录原因，换候补题，不编造实测。过期任务不一次性补发多篇。
 
