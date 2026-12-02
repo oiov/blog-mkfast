@@ -122,6 +122,22 @@ site:sspai.com/post 产品名 入门 / 工作流
 
 ## 每篇实际研究记录模板
 
+### Q40｜同时改两个功能，用 Git worktree 少切几次分支
+
+- 核对日期：2026-12-02；主搜索说法：Git worktree 多分支并行开发。未获取搜索量、趋势或 Search Console 数据。
+- 选题理由：站内没有 worktree 专题；可承接 AI 编程工作流，且无需额外设备或账户即可完整验证。
+- 社区来源：本题来自候补池的开发场景，没有采用社区帖子中的步骤或结论。
+- 官方依据：实际打开并读过 [git-worktree](https://git-scm.com/docs/git-worktree) 的 DESCRIPTION、COMMANDS、OPTIONS、REFS、CONFIGURATION FILE 与 EXAMPLES；页面标注文档最近更新于 Git 2.56.0。采用的命令另用本机 Git 2.50.1（Apple Git-155）验证。
+- 已核对事实：工作树独立的工作文件、HEAD 与 index；共享对象、分支引用、默认仓库配置；`add -b` 的起点与路径；重复检出同一分支被拒绝；普通 `remove` 拒绝存在未跟踪文件的目录；移除工作树与删除分支是两个动作。`prune` 用于清理已经缺失的目录记录，先用 dry-run 预览。
+- 实测环境与结果：macOS，Git 2.50.1；在系统临时目录初始化测试仓库，分别创建 `feat/search`、`fix/typo`，保留搜索目录的未提交文件并在修复目录提交，确认未提交文件隔离且保留，验证两个拒绝操作，然后提交搜索修改、合并两条分支、删除两个干净工作树及已合并分支，最终只剩主工作树。
+- 验证日志：本机私有临时目录 `/var/folders/9b/3qmyp8zd2xvdspdrp149fyg00000gn/T/oiov-worktree-demo-uu2bec1f/verification.json`，未作为公开资源提交。
+- 查重与内链：检索全部现有文章，无同题；关联 `/blog/hermes-agent-server`，只用作助手入门延伸，不复用旧文未经复核的功能与价格。
+- 配图：本站技能脚本调用 Nbility `gpt-image-2-5-sunburst`，high 质量；生成 `public/article/git-worktree-parallel/images/cover.webp`，1536×1024、62,968 bytes，已实际看图。概念封面，不充当操作截图。
+- 未覆盖条件：未进行 Windows shell、Git 子模块和真实应用数据库并行实测；正文命令明确适用于 Bash/zsh 的测试仓库，应用环境部分解释需要另配依赖、端口和服务。
+- 本地验证：`pnpm check` 通过（含内容编译、Biome、locale parity、7 项单元测试和 TypeScript），`pnpm build` 通过。Ego 浏览器完成 1440px 桌面与 390px 手机预览，封面加载及裁切正常、表格适配、长代码块可单独横向滚动，页面无横向溢出；正文官方链接已打开，站内链接对应现有文章。
+- 上线验证：2026-12-02 22:35（Asia/Shanghai），Ego 浏览器打开正式域名，核对标题、正文、15 个代码块及 canonical；封面加载为 1536px 宽，资源 HEAD 返回 HTTP 200、`image/webp`。
+- 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/git-worktree-parallel；内容提交：`6578cbc09c1d023e6b4c18bbfeb9006b6f91af05`（已推送 `origin/main`）；执行 `pnpm run deploy`（构建后 Wrangler 部署），Worker：`oiov-blog`，版本：`7ab30ccc-af59-49bc-8253-49750956cf3a`。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
