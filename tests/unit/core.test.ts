@@ -9,8 +9,36 @@ import projects from '../../content/projects.json';
 
 describe('blog migration', () => {
   it('preserves all posts and projects', () => {
-    expect(allPosts).toHaveLength(25);
-    expect(new Set(allPosts.map((post) => post.slug)).size).toBe(25);
+    const migratedSlugs = [
+      'centos-web-nginx',
+      'cf-waf-ddos',
+      'chatgpt-registe',
+      'deploy-openwebui',
+      'deploy-umami-with-vercel-and-supabase',
+      'deploy-vmail',
+      'github-tools',
+      'hermes-agent-server',
+      'ip-geo-query',
+      'js-deep-clone',
+      'like-do',
+      'llk',
+      'llk172',
+      'nbility-image',
+      'sanity-blog-with-markdown',
+      'server-domin',
+      'sex-game',
+      'share-tools',
+      'sideline-work',
+      'sink-deploy',
+      'vercel-proxy',
+      'vmail-analytical-problem',
+      'wr-do-step-by-step-deploy',
+      'wrdo-cloud-storage',
+      'wrdo-overview',
+    ];
+    const slugs = allPosts.map((post) => post.slug);
+    expect(slugs).toEqual(expect.arrayContaining(migratedSlugs));
+    expect(new Set(slugs).size).toBe(slugs.length);
     expect(projects).toHaveLength(11);
   });
   it('uses Chinese at the original home URL with an English alternative', () => {
