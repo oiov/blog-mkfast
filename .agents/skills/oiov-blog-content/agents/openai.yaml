@@ -1,4 +1,4 @@
 interface:
   display_name: "Oiov 博客写作"
-  short_description: "为 Oiov 博客研究选题、写自然有主张的中文文章，处理 SEO、内链和 API 配图"
-  default_prompt: "使用 $oiov-blog-content，结合本站已有文章的语气，查证资料后完成一篇博客文章、SEO 元信息与配图。"
+  short_description: "为 Oiov 博客查证、写作与配图，默认提交 main、用 Wrangler 发布并验证上线"
+  default_prompt: "使用 $oiov-blog-content，结合本站已有文章的语气，查证资料后完成博客正文、SEO 元信息与配图，通过验证后提交并推送 main，用 Wrangler 部署，检查正式文章和图片并回写编辑记录；明确要求草稿时只完成草稿。"

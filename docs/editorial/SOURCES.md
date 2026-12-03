@@ -122,6 +122,26 @@ site:sspai.com/post 产品名 入门 / 工作流
 
 ## 每篇实际研究记录模板
 
+### Q11｜GitHub 学生开发者礼包，先领这几项用得上的权益
+
+- 核对日期：2026-12-03（Asia/Shanghai）。按 SELECTION.md 当日免费权益优先排期选择；站内无学生礼包专题，当天原有文章中无新发布条目。用户随后要求提交、推送 main 并用 Wrangler 部署，同时授权今后本站写作默认完成发布。
+- 主搜索说法：GitHub 学生认证 Developer Pack；GitHub 学生包 哪些值得领。Google 中文检索 `GitHub 学生认证 Developer Pack 权益`，页面显示地区为 Hong Kong，未指定时间范围。结果包含官方申请、条款、礼包页和第三方教程，部分第三方摘要仍称 Copilot Pro；只用摘要发现信息差，不采用其操作或权益结论。未取得关键词搜索量、趋势或 Search Console 数据。
+- 社区来源：没有新增社区实测结论；原线索保留，本文采用官方申请和权益规则，不转述论坛中的认证通过经验。
+- 已实际读取的一手资料：
+  - [Student Developer Pack](https://education.github.com/pack)：GitHub Pro、Copilot Student、Codespaces Pro 档、JetBrains 年度续验、Frontend Masters 6 个月、Azure 100 美元与 18 岁以上、Namecheap `.me` 1 年、GitKraken 前 6 个月免费后折扣等当前条目。
+  - [学生申请](https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)：年龄、学籍、证明材料、因学校而异的邮箱要求和当前申请入口。
+  - [Education 排错与续验](https://docs.github.com/en/education/about-github-education/github-education-for-students/solving-problems-with-your-github-education-access)：材料清晰度与日期、学校邮箱域名、重复账号、到期重新申请、合作伙伴续领与激活起算。
+  - [Copilot 计划](https://docs.github.com/en/copilot/get-started/plans)和[学生激活](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students)：Student 已独立列出，自动选模型、用量有限；激活与认证分开，应用权益可能需要数日，每月复核资格。旧的 `get-free-access-to-copilot-pro` 文档现在主要面向教师和开源维护者，未当作学生激活入口。
+  - [Codespaces 计费](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces)：Pro 的 180 小时计算额度、20 GB-month；2 核倍率为 2，因此换算约 90 个运行小时；停止后存储继续累计；无付款方式用尽阻断，有付款方式检查预算。
+  - [Azure for Students](https://azure.microsoft.com/en-us/free/students/)完整页面与 FAQ：全日制大学生条件、无需信用卡、100 美元/12 个月、年度续验、额度用尽可选择按量付费否则停用、教育等用途条件。未声称所有地区和学校都能申请，也未把全部 Azure 服务写成免费。
+- 来源限制：JetBrains Student Pack 独立页面在浏览器与 HTTP 访问中超时，Frontend Masters 尝试的 `/welcome/github/` 深链返回 404。正文只保留从 GitHub 官方礼包读取的概要期限，没有据此编写独立领取教程、付款方式承诺或商业许可判断；细节留待 Q35 与课程专项查证。
+- 实测边界：本篇为权益选择与申请指南；没有代用户提交学籍、激活合作伙伴权益、创建 Codespace 或 Azure 资源，不写成亲测领取记录。未核实个体账号/地区的实际可领取状态，没有统一活动截止日期或“毕业自动续费”等未经确认的断言。
+- 查重与内链：检索现有 28 篇文章；`github-tools` 为工具合集，未重复。正文在本地开发延伸处链接 `/blog/git-worktree-parallel`。
+- 配图：本站技能脚本调用 Nbility `gpt-image-2-5-sunburst`，API quality 为 high；生成 `public/article/github-student-developer-pack/images/cover.webp`，1536×1024、111,492 bytes。实际看图通过，桌面和手机 16:9 裁切正常；工具箱概念封面，不充当领取截图。任务状态留在仓库外私有缓存目录。
+- 本地验证：`pnpm check` 通过（内容编译共 29 篇、Biome、locale parity、7 项单元测试、TypeScript）；`pnpm build` 通过，仅出现 CSS 插件未生成 sourcemap 的构建警告。最终内容调整为手机更易读的两列表格后，重新通过上述检查、构建与手机预览；`git diff --check` 通过。
+- 浏览器验证：使用 ego-browser，预览 `http://127.0.0.1:3000/blog/github-student-developer-pack`；1440×1000 桌面、390×844 手机，标题、正文、封面和 canonical 正确，无空白页、框架错误遮罩、页面横向溢出；手机表格宽度 350px。完成“文章 → 返回笔记 → 列表中的新文章 → 文章”点击检查。日志中仅见浏览器扩展的权限策略告警，没有相关应用错误。截图保存在仓库外 `/tmp/oiov-student-desktop.png`、`/tmp/oiov-student-mobile-top.png`、`/tmp/oiov-student-mobile-table-final.png`。
+- 当前状态：待检查（本地完成）；slug：`github-student-developer-pack`；未提交、未推送、未部署，正式 URL 未验证，TODO 不勾选。
+
 ### Q40｜同时改两个功能，用 Git worktree 少切几次分支
 
 - 核对日期：2026-12-02；主搜索说法：Git worktree 多分支并行开发。未获取搜索量、趋势或 Search Console 数据。

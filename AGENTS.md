@@ -30,3 +30,15 @@ pnpm run deploy
 Run `pnpm locale:compile` after locale copy changes and `pnpm cf-typegen` after
 Wrangler configuration changes. Keep `workers.dev` as the committed deployment
 default. Never commit custom domains, Cloudflare account IDs, or credentials.
+
+## Oiov editorial publishing
+
+The user authorized the full writing-to-publication flow on 2026-12-03.
+Article creation requests (including choosing a topic from TODO) and article
+updates default to validation, committing only task-related files, pushing to
+`origin/main`, deploying with `pnpm run deploy` (Wrangler), and verifying the
+production article and images. Do not ask for these publishing steps again.
+Explicit draft-only, local-only, or no-publish instructions take precedence;
+topic suggestions alone do not trigger publishing. Follow
+`.agents/skills/oiov-blog-content/references/publishing.md` and update the
+editorial records only after production verification succeeds.
