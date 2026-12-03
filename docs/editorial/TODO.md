@@ -60,8 +60,8 @@
 - [ ] **Q10｜12-12｜截图、标注和录屏，ShareX 可以省掉哪些步骤**
   - 状态：待核对。主搜索说法：ShareX 截图 录屏 设置。
   - 切口：Windows 上完成一次截图标注、一次录屏；上传动作按需启用，展示默认保存路径。
-- [ ] **Q11｜12-13｜GitHub 学生认证通过后，开发者权益怎么领**
-  - 状态：待检查（本地完成）。2026-12-03 按新优先排期完成《GitHub 学生开发者礼包，先领这几项用得上的权益》，文件 `content/posts/github-student-developer-pack.md`；正文、封面、官方条款查证和桌面/手机预览完成，`pnpm check`、`pnpm build` 通过。未提交、未上线，保留未勾选状态；来源及未覆盖条件见 SOURCES.md 的 Q11 记录。主搜索说法：GitHub 学生认证 Developer Pack。
+- [x] **Q11｜12-13｜GitHub 学生认证通过后，开发者权益怎么领**
+  - 状态：已上线。2026-12-03 按新优先排期完成《GitHub 学生开发者礼包，先领这几项用得上的权益》，正文、封面、官方条款查证和桌面/手机预览完成，`pnpm check`、`pnpm build` 与 GitHub hosted CI 通过。[正式文章](https://www.oiov.dev/blog/github-student-developer-pack)及封面于北京时间 10:29 验证，内容提交 `e7171c6`；来源、部署版本及未覆盖条件见 SOURCES.md 的 Q11 记录。主搜索说法：GitHub 学生认证 Developer Pack。
   - 切口：真实学生的官方申请材料、审核、权益入口和到期续验；权益逐项查，不沿用社区声称的固定使用年限。
 - [ ] **Q12｜12-14｜想要一个长期使用的海外手机号，先看激活和保号规则**
   - 状态：待核对。主搜索说法：giffgaff 激活 保号。
@@ -159,5 +159,6 @@
 | --- | --- | --- | --- | --- |
 | 2026-12-02 | 已有：美区 Apple ID 使用指南 | https://www.oiov.dev/blog/us-apple-id-guide | `b2460e8`（删除编辑说明） | 已上线 |
 | 2026-12-02 | Q40：Git worktree 并行开发 | https://www.oiov.dev/blog/git-worktree-parallel | `6578cbc` | 已上线，22:35（北京时间）验证 |
+| 2026-12-03 | Q11：GitHub 学生开发者礼包 | https://www.oiov.dev/blog/github-student-developer-pack | `e7171c6` | 已上线，10:29（北京时间）验证 |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。

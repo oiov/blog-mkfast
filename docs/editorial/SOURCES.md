@@ -140,7 +140,9 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 配图：本站技能脚本调用 Nbility `gpt-image-2-5-sunburst`，API quality 为 high；生成 `public/article/github-student-developer-pack/images/cover.webp`，1536×1024、111,492 bytes。实际看图通过，桌面和手机 16:9 裁切正常；工具箱概念封面，不充当领取截图。任务状态留在仓库外私有缓存目录。
 - 本地验证：`pnpm check` 通过（内容编译共 29 篇、Biome、locale parity、7 项单元测试、TypeScript）；`pnpm build` 通过，仅出现 CSS 插件未生成 sourcemap 的构建警告。最终内容调整为手机更易读的两列表格后，重新通过上述检查、构建与手机预览；`git diff --check` 通过。
 - 浏览器验证：使用 ego-browser，预览 `http://127.0.0.1:3000/blog/github-student-developer-pack`；1440×1000 桌面、390×844 手机，标题、正文、封面和 canonical 正确，无空白页、框架错误遮罩、页面横向溢出；手机表格宽度 350px。完成“文章 → 返回笔记 → 列表中的新文章 → 文章”点击检查。日志中仅见浏览器扩展的权限策略告警，没有相关应用错误。截图保存在仓库外 `/tmp/oiov-student-desktop.png`、`/tmp/oiov-student-mobile-top.png`、`/tmp/oiov-student-mobile-table-final.png`。
-- 当前状态：待检查（本地完成）；slug：`github-student-developer-pack`；未提交、未推送、未部署，正式 URL 未验证，TODO 不勾选。
+- 发布流程：已将本站写作默认提交、推送 `origin/main`、Wrangler 部署及上线验证写入 AGENTS.md、oiov-blog-content 技能/发布参考/UI 提示、TODO 和 DAILY；用户明确要求草稿、本地或不发布时遵循当次要求。技能 `quick_validate.py` 验证通过。
+- 上线验证：2026-12-03 10:29（Asia/Shanghai），ego-browser 打开正式文章，标题、完整正文（含 Copilot Student 和两列表格）、canonical 正确，封面自然宽度为 1536px；同源 HEAD 返回 HTTP 200、`image/webp`、111,492 bytes。普通 Python HTTP 请求被站点返回 403，使用正常浏览器验证通过。正式截图：仓库外 `/tmp/oiov-student-production.png`。
+- 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/github-student-developer-pack；内容与流程提交：`e7171c60ce50a86d449992c81d280265a3631a7a`（已推送 `origin/main`）；执行 `pnpm run deploy`（构建后 Wrangler 部署），Worker：`oiov-blog`，版本：`d9ca8953-7647-4ff5-a542-f80ce2bf9120`。GitHub hosted [CI #47019124187](https://github.com/oiov/blog-mkfast/actions/runs/47019124187) 成功，含 check、build 和 e2e。TODO 已勾选，上线记录单独提交并推送，无需重复部署。
 
 ### Q40｜同时改两个功能，用 Git worktree 少切几次分支
 
