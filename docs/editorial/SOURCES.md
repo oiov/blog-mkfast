@@ -122,6 +122,36 @@ site:sspai.com/post 产品名 入门 / 工作流
 
 ## 每篇实际研究记录模板
 
+### Q39｜把视频压小再分享：几条用得上的 FFmpeg 命令
+
+- 核对日期：2026-12-04（Asia/Shanghai）。当日无已发布主文；按 SELECTION.md 原定 Q06 调研，临时隧道无法创建后改用 Q39。面向需要分享功能演示和视频片段的读者，交付可复用命令及自制样片的可核对结果；站内 29 篇旧文无 FFmpeg 专题。
+- 主搜索说法：FFmpeg 视频压缩；FFmpeg 裁剪视频 提取音频。Google 中文检索 `FFmpeg 视频压缩 crf 裁剪`，页面地区显示 Hong Kong，未限制时间。结果包含 CRF 入门、裁剪方式和常用命令，部分摘要使用“画质基本不变”等表述；只用摘要找问题，正文以实测和官方说明为依据。未取得关键词搜索量、趋势或 Search Console 数据。没有采用社区教程中的命令或经验结论。
+- 已实际读取的一手资料：
+  - [FFmpeg 下载](https://ffmpeg.org/download.html)：源码与第三方编译版入口的区别，没有把本机版本称作最新版本。
+  - [Homebrew ffmpeg](https://formulae.brew.sh/formula/ffmpeg)：确认 `brew install ffmpeg` 与 x264 依赖。
+  - [FFmpeg 命令](https://ffmpeg.org/ffmpeg.html)：`-ss` 输入定位和转码精确寻址、`-t` 持续时长、`-c copy`、可选 `-map` 与流选择。
+  - [编码器](https://ffmpeg.org/ffmpeg-codecs.html)：libx264 的 CRF、preset 选项。
+  - [scale](https://ffmpeg.org/ffmpeg-filters.html#scale)：按比例缩放、`-n` 保证计算后的维度能被 n 整除。
+  - [MP4 封装](https://ffmpeg.org/ffmpeg-formats.html#mov_002c-mp4_002c-ismv)：faststart 将 moov 索引前移，未把它说成压缩选项。
+  - [ffprobe](https://ffmpeg.org/ffprobe.html)：show_entries、JSON 输出。
+- 实测环境：macOS Apple Silicon，FFmpeg 9.0.2，Bash/zsh 风格命令；源视频为 `testsrc2` 1920×1080/30fps 加 440 Hz/48kHz sine，12 秒，libx264/CRF 18、AAC 128 kbit/s。样片生成命令已放正文。
+- 实测结果：`input.mp4` 14,674,242 bytes、12 秒、1920×1080；从第 3 秒起转码裁取的 `clip.mp4` 3,755,691 bytes、5 秒、1920×1080；`small.mp4` 1,191,323 bytes、12 秒、1280×720，CRF 28、AAC 96 kbit/s，较原片减少 91.8815%；`audio.m4a` 194,696 bytes、12 秒、仅 AAC。表格以 MiB/KiB 表示，未混用 MB/KB。
+- 内容校验：四个文件全部完整解码到 null，返回码 0 且无解码错误；复制前后音频编码数据 SHA256 一致。另用 640×360 静音样片验证可选音轨与不放大行为，输出保持 640×360；AAC 重编码替代命令也执行成功。ffprobe 的正文写法实际执行通过；提取压缩版帧并看图。日志、样片和 verification.json 留在仓库外 `/tmp/oiov-ffmpeg-demo/`。
+- 实测边界：测试图与真实录屏不同，91.9% 只对应本次样片；没有声称视觉无损或普遍压缩率。没有实测 Windows PowerShell、HDR/透明视频、多音轨/字幕、所有输入格式；正文命令明确选第一路视频和可选第一路音频，提醒录屏小字优先保留分辨率。没有上传私人视频、下载受保护内容或改用户原文件。
+- 查重与内链：文章检索无同题；在区分功能演示版本的位置关联已读的 `/blog/git-worktree-parallel`，没有复用旧文价格或能力断言。
+- 配图：本站技能脚本调用 Nbility `gpt-image-2-5-sunburst`，API quality high，单次任务成功；输出 `public/article/ffmpeg-video-compress/images/cover.webp`，1536×1024、112,022 bytes。已实际看图；视频卡片压缩概念封面，无虚构产品界面，桌面/手机居中 16:9 裁切正常。任务响应留在仓库外私有缓存目录。
+- 本地验证：`pnpm check` 通过（最终文章加入后共 30 篇、Biome、83 个 locale key、7 项单元测试和 TypeScript）；`pnpm build` 及 `pnpm run deploy` 中的生产构建通过，保留既有 CSS sourcemap 警告。表格改为短中文标签后重新编译内容并由部署脚本构建；最终提交的 hosted CI 再跑 check/build/e2e 通过。`git diff --check` 通过。
+- 浏览器验证：ego-browser；原 3000 端口属于 Nbility，未修改或停止该服务，本仓库使用 3001 端口。完成桌面与 390×844 手机预览，封面加载、7 个代码块、350px 宽表格与站内返回/列表进入文章流程正常，页面无横向溢出，长代码块可独立滚动。截图在仓库外 `/tmp/oiov-ffmpeg-desktop.png`、`/tmp/oiov-ffmpeg-mobile.png`、`/tmp/oiov-ffmpeg-mobile-table.png`。
+- 上线验证：2026-12-04 09:56（Asia/Shanghai），浏览器打开正式文章，标题、最终正文、7 个代码块、短标签表格、canonical、BlogPosting 结构化数据正确；封面实际加载宽度 1536px，HEAD 返回 HTTP 200、`image/webp`、112,022 bytes。正式截图：`/tmp/oiov-ffmpeg-production.png`。
+- 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/ffmpeg-video-compress；内容提交 `d0edaf190e4a82c18ab804a8820010a1c5142dcc`，移动端表格调整 `9584e2191ecbd18520f999aac5fa2af67acdde21`，均已推送 `origin/main`。执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `1a56a29c-7361-4e2d-81a8-382a5ef34e5b`。最终内容 GitHub hosted [CI #47246914738](https://github.com/oiov/blog-mkfast/actions/runs/47246914738) 成功（check/build/e2e）；上线记录单独提交并推送，不重复部署。
+
+### Q06｜2026-12-04 调研与补位原因
+
+- 实际读取 [Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)、[下载](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/)、[远程管理隧道](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/)、[连通性检查](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/troubleshoot-tunnels/connectivity-prechecks/)及 [Protected Quick Tunnels 官方博客](https://blog.cloudflare.com/protected-quick-tunnels/)。当前文档已有 `--allowed-mail`，但文档与发布博客对最早支持版本分别写 2026.9.2 和 2026.9.3，待以可校验的发布包复核，不发布版本结论。
+- 在隔离的临时目录启动无私人数据的 HTML 测试页，用临时解压的 cloudflared 2026.12.0 尝试连接 `127.0.0.1:8765`。01:33、01:34 UTC 两次创建 Quick Tunnel 均返回 `429: [10000] Tunnelstore request failed`，未生成可访问的公网 URL，未进行邮箱发信或验证码登录，未改账号、域名、路由或后台服务。测试服务已在任务结束时停止。
+- 另发现通过官方 HTTPS Release 地址下载的归档 SHA256 与当次浏览器 Release 正文列出的值不一致，尚未确认原因。下次继续前需重新下载并核对发布包来源与校验和，当前下载结果不作为教程安装依据。
+- 状态：待实测，未写成已成功的教程。当天选 Q39 补位；后续需完成临时链接访问/停止、访问控制及固定域名路线验证后再写。研究文件保存在仓库外 `/tmp/oiov-tunnel-research/`。
+
 ### Q11｜GitHub 学生开发者礼包，先领这几项用得上的权益
 
 - 核对日期：2026-12-03（Asia/Shanghai）。按 SELECTION.md 当日免费权益优先排期选择；站内无学生礼包专题，当天原有文章中无新发布条目。用户随后要求提交、推送 main 并用 Wrangler 部署，同时授权今后本站写作默认完成发布。
