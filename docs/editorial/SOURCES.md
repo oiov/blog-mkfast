@@ -190,6 +190,24 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-02 22:35（Asia/Shanghai），Ego 浏览器打开正式域名，核对标题、正文、15 个代码块及 canonical；封面加载为 1536px 宽，资源 HEAD 返回 HTTP 200、`image/webp`。
 - 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/git-worktree-parallel；内容提交：`6578cbc09c1d023e6b4c18bbfeb9006b6f91af05`（已推送 `origin/main`）；执行 `pnpm run deploy`（构建后 Wrangler 部署），Worker：`oiov-blog`，版本：`7ab30ccc-af59-49bc-8253-49750956cf3a`。
 
+### Q35｜JetBrains 学生包免费领，续期和毕业后的去处也一起看
+
+- 核对日期：2026-12-05（Asia/Shanghai）。按 SELECTION.md 当日免费权益排期选择；发布前检查现有 30 篇文章，当天无新文章，只有 Q11 中的一段 JetBrains 简介，没有同题专题。本文解决单工具免费方案、完整学生包、AI 试用和毕业转许可的具体选择，正文链接 Q11。
+- 主搜索说法：JetBrains 学生包申请 续期 毕业；JetBrains 学生授权 商用。Google 中文检索 `JetBrains 学生包 续期 毕业 商用`，页面显示 Hong Kong，未指定时间范围。结果包含官方学生页、续期和教育授权帮助，以及仍写“毕业一年内”的第三方摘要；摘要只作信息差线索，未采用其中的权益结论。未取得搜索量、趋势或 Search Console 数据。
+- 社区来源：本题来自既有官方权益候补池，没有新增社区实测结论；未把搜索中的个人申请经验写成普遍审核结果。
+- 实际读取的一手资料：
+  - [Student Pack](https://www.jetbrains.com/academy/student-pack/)正文与 FAQ：无需学生验证的单工具路线、完整包所列 10 款 IDE、大学邮箱/ISIC/ITIC/GitHub 验证、按年续验、到期前两周提醒、多人/多设备差别、教育用途与 AI 有限试用。折叠 FAQ 的完整正文通过页面 DOM 读取。
+  - [官方申请表](https://www.jetbrains.com/shop/eform/students)：跳转到 `/shop/eform/v2/students`，实际显示大学电子邮件、ISIC/ITIC、官方文件、GitHub 四个标签，以及国家/地区、教育程度、个人邮箱等字段；当次申请表未要求银行卡。仅查看公开表单，没有填入个人资料、提交申请、登录或授予 GitHub 权限。
+  - [教育协议](https://www.jetbrains.com/legal/docs/toolbox/license_educational/)：页面版本 4.2，生效日期 2024-05-01。采用第 1.1 节的认可院校全日制学籍与至少一年制职业教育条件、第 3.1–3.2 节的本人多设备/非商业教育用途、第 3.5 节的身份终止后立即停用。学生页短课程 FAQ 用 `longer than one year` 概括项目时长，正文资格明确归属协议的 `no less than 1 year`，未混写成所有网课均可申请。
+  - [教育帮助中心](https://sales.jetbrains.com/hc/en-gb/categories/11557780144658-Free-educational-licenses-for-students-and-teachers)：读取完整栏目与正确深链。
+  - [毕业折扣独立说明](https://sales.jetbrains.com/hc/en-gb/articles/11564686450322-Are-there-any-special-offers-for-students-upon-graduation)：页面标注 2026-11-20 更新；教育授权到期后两年内，40% 折扣购买单产品或 All Products Pack 的一年期个人订阅；有效期间可用于该订阅续费，不与 continuity discount 叠加。导航等待 load 超时后读取同一已提交页面正文成功，与学生页 FAQ 相互核对。
+- 条件与实测范围：未代用户完成学生审核、下载激活 IDE、激活 AI 试用或购买毕业订阅；没有声称个人账号/所有地区均可领取、固定审核时长、AI 试用天数或用量、自动免费续验。未发现统一活动截止日期，按学籍、一年期订阅及账号验证处理；付费订阅续费和取消不套用免费学生包规则。
+- 配图：复用本站脚本调用 Nbility `gpt-image-2-5-sunburst`，API quality 为 high，生成 `public/article/jetbrains-student-pack/images/cover.webp`，1536×1024、119,930 bytes；已解码验图并核对桌面/手机 16:9 裁切。工具箱、代码卡片、毕业帽和日历为概念插画，不充当申请成功截图；生成状态保存在仓库外私有缓存。
+- 本地验证：`pnpm check` 通过（31 篇内容编译、Biome、83 个 locale key 一致性、7 项单元测试、TypeScript）；`pnpm build` 通过，只有既有 CSS 插件 sourcemap 警告。补充毕业折扣深链后重新编译，并由部署流程重建最终内容。`git diff --check` 通过。
+- 浏览器验证：ego-browser 完成 1440×1000 桌面、390×844 手机预览；封面宽 1536px，手机页面宽和 scrollWidth 都是 390px，表格宽 350px，无页面横向溢出。完成新文到 GitHub 学生文、文章列表到新文的点击检查。截图在仓库外 `/tmp/oiov-jetbrains-desktop.png`、`/tmp/oiov-jetbrains-mobile.png`、`/tmp/oiov-jetbrains-mobile-table-final.png`。
+- 上线验证：2026-12-05 10:01（Asia/Shanghai），ego-browser 打开正式文章，核对标题、完整正文、身份终止规则、毕业折扣来源、canonical 与封面。封面自然尺寸 1536×1024，同源 HEAD 返回 HTTP 200、`image/webp`、119,930 bytes。正式截图：`/tmp/oiov-jetbrains-production.png`。
+- 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/jetbrains-student-pack；内容提交 `2fc6c48da8c0fb0072fcbf032201f7c6568f9ad2`，已推送 `origin/main`；执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `a3875726-7a21-4a36-8bb4-9ac7f7cd4695`。GitHub hosted [CI #47464702905](https://github.com/oiov/blog-mkfast/actions/runs/47464702905) 成功（check/build/e2e）。上线编辑记录另行提交并推送，无需重复部署。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
