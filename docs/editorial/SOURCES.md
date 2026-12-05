@@ -208,6 +208,25 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-05 10:01（Asia/Shanghai），ego-browser 打开正式文章，核对标题、完整正文、身份终止规则、毕业折扣来源、canonical 与封面。封面自然尺寸 1536×1024，同源 HEAD 返回 HTTP 200、`image/webp`、119,930 bytes。正式截图：`/tmp/oiov-jetbrains-production.png`。
 - 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/jetbrains-student-pack；内容提交 `2fc6c48da8c0fb0072fcbf032201f7c6568f9ad2`，已推送 `origin/main`；执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `a3875726-7a21-4a36-8bb4-9ac7f7cd4695`。GitHub hosted [CI #47464702905](https://github.com/oiov/blog-mkfast/actions/runs/47464702905) 成功（check/build/e2e）。上线编辑记录另行提交并推送，无需重复部署。
 
+### P01｜ChatGPT、Claude 会员怎么充？我的 CCMax AI 小铺使用指南
+
+- 核对日期：2026-12-05（Asia/Shanghai）。用户指定介绍其另一个网站 `shop.ccmax.dev` 的 AI 代充订阅商品，写成推广与教程结合的文章；当天已有 Q35，本文作为用户指定加发。查重时站内已有 31 篇文章，没有该商店的专题；`share-tools` 的 CCMAX 资料站简介与本文商店不同。正文内链 `/blog/nbility-blog-cover-api`，解释 API 使用场景。
+- 主搜索说法：ChatGPT Plus 代充、Claude Pro 充值、AI 订阅购买教程。围绕用户明确的商品推广需求组织，没有查询搜索量、趋势或 Search Console 数据，也未据此宣称关键词竞争度和流量。
+- 实际读取的商店一手资料：
+  - [首页](https://shop.ccmax.dev/)：GPT、Claude、Gemini 等分类，自动发货、在线发货、预订、卡密退卡和售后入口说明。读取 GPT 分类的 10 项商品列表；商品标题中的“官方充值”作为商店服务描述处理，正文明确商店为作者自己的第三方商店，没有声明品牌官方授权关系。
+  - [Plus 月卡](https://shop.ccmax.dev/item/51)：完整阅读商品说明；渠道 1 的开通/全程规格均显示 ¥118.25，渠道 3 开通 ¥133.10、全程 ¥135.30。核对已有订阅、iOS 到期后 72 小时、覆盖剩余天数、Apple ID 登录先绑定邮箱、CDK 和激活入口、订阅质保与账号封禁区别，以及未提交卡密七天内退款扣 10%、提交一次即算使用的规则。浏览器实际选中“渠道1:质保全程卡密”，查看付款选项中支付宝 4% 手续费。
+  - [ChatGPT 5X 100 美元档](https://shop.ccmax.dev/item/267)：智利卡充 ¥638、菲区 ¥660、iOS ¥649；读取当前订阅和原支付渠道条件、iOS 覆盖时间及订阅异常掉线售后。正文只列起价和档位入口，不承诺固定模型、用量重置或无限额度。
+  - [ChatGPT 200 美元档](https://shop.ccmax.dev/item/268)：卡充新开 ¥1056、iOS ¥1276；读取账号条件、CDK 激活和售后。没有复述商品页将会话凭证称为“一次性”的安全承诺，正文按具有登录权限的敏感凭证说明。
+  - [Claude Pro 月卡](https://shop.ccmax.dev/item/46)：¥138.60；完整阅读注册时间早于 2026-09-15、已完成 KYC、不能叠加订阅、账单状态和有限退款条件。没有把商品页自报的风控比例或“风控变低”写成实测结论；不介绍代过 KYC、提取会话密钥插件或身份验证绕过操作。
+  - [Gemini Pro 成品账号](https://shop.ccmax.dev/item/513)：阅读不同质保规格及交付类型，用于确认成品账号与给自己账号代充的区别；正文不推广未核实来源的活动号，不承诺具体 Gemini/Antigravity 模型和额度。
+  - [帮助中心](https://shop.ccmax.dev/user/help/index)和[订单查询](https://shop.ccmax.dev/user/index/query)：读取公开入口，浏览器确认订单查询支持订单号或联系方式，没有查询任何真实订单。
+- 验证范围：核对公开商品说明、规格选择、付款选项和订单查询入口；没有支付下单、取得真实卡密、提交账号凭证或完成会员激活，没有代用户完成身份验证。文章的付款后步骤归属商品页说明，不写成作者亲测充值成功；商品价格为发布时展示起价，正文提示以选中规格和手续费后的结算金额为准。
+- 配图：沿用本站脚本及既有授权的 Nbility API，模型 `gpt-image-2-5-sunburst`、API quality high，生成 `public/article/ccmax-ai-subscription-guide/images/cover.webp`，1536×1024、85,248 bytes。提示词描绘购物袋、聊天卡、代码卡、日历与兑换券，使用奶油底、明黄、橙色和青色粗线贴纸风，无文字或品牌标志。实际解码验图并检查 16:9 裁切。真实商品页截图 `plus-options.png` 为 680×385、36,408 bytes，含四种规格、空白联系方式、数量和支付方式，不含个人资料或订单。生成状态及任务响应留在仓库外私有缓存。
+- 本地验证：`pnpm check` 通过（32 篇内容编译、Biome、83 个 locale key 一致性、7 项单元测试和 TypeScript），`pnpm build` 通过；只有既有 CSS 插件 sourcemap 警告。`git diff --check` 通过。文章 frontmatter 使用创建时的实际时间，确认新文章进入生成列表。
+- 浏览器验证：ego-browser 完成 1440×1000 桌面、390×844 手机预览；页面宽与 scrollWidth 一致，手机表格宽 350px、教程截图约 350px，无页面横向溢出。完成文章到 Nbility 旧文、列表到新文的点击检查。截图保存在 `/tmp/oiov-ccmax-desktop.png`、`/tmp/oiov-ccmax-mobile.png`、`/tmp/oiov-ccmax-mobile-instructions-final.png`。
+- 上线验证：2026-12-05 15:33（Asia/Shanghai），ego-browser 打开正式文章，确认标题、正文（DOM 文本 3,149 字符）、价格、Claude 注册条件和 canonical `https://www.oiov.dev/blog/ccmax-ai-subscription-guide`；封面自然宽 1536px。两张图片同源 HEAD 均为 HTTP 200，类型分别为 `image/webp` 与 `image/png`。正式截图 `/tmp/oiov-ccmax-production.png`。
+- 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/ccmax-ai-subscription-guide；内容提交 `67060f7e9840a00ace438578f11ed49646fc42fe`，已推送 `origin/main`。执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `143ca3f0-4592-4777-8673-bde6d692862a`。GitHub hosted [CI #47494170296](https://github.com/oiov/blog-mkfast/actions/runs/47494170296) 成功（check/build/e2e）。上线编辑记录另行提交推送，不重复部署。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：

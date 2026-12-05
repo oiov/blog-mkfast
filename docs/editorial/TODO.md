@@ -143,6 +143,10 @@
 - [ ] **U03｜更新 `/blog/deploy-vmail`**：结合当前项目与 Cloudflare Email Service 文档，说明收信/发信能力和现有部署差异；不把模板遗留说明当成当前配置。
 - [ ] **U04｜更新 `/blog/github-tools`**：逐个检查旧工具链接与功能，补入仍可用的官方入口；学生权益独立写 Q11，避免混成大杂烩。
 
+## 用户指定文章
+
+- [x] **P01｜CCMax AI 小铺订阅商品介绍与购买教程**：已上线；2026-12-05 按用户要求完成《ChatGPT、Claude 会员怎么充？我的 CCMax AI 小铺使用指南》。核对真实商品、起售价格、渠道与售后说明，加入概念封面和真实规格截图，完成桌面/手机预览；`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/ccmax-ai-subscription-guide)及两张图片于北京时间 15:33 验证，内容提交 `67060f7`。主搜索说法：ChatGPT Plus 代充、Claude Pro 充值、AI 订阅购买教程；资料、验证范围与部署版本见 SOURCES.md 的 P01 记录。
+
 ## 每次日更的执行 TODO
 
 1. 读仓库 `AGENTS.md`、`git status --short`、本站 `oiov-blog-content` 技能、本清单和来源表。确认日期，检查当天是否已有文章上线，避免重复发布。
@@ -162,5 +166,6 @@
 | 2026-12-03 | Q11：GitHub 学生开发者礼包 | https://www.oiov.dev/blog/github-student-developer-pack | `e7171c6` | 已上线，10:29（北京时间）验证 |
 | 2026-12-04 | Q39：FFmpeg 视频压缩与分享 | https://www.oiov.dev/blog/ffmpeg-video-compress | `d0edaf1`、`9584e21` | 已上线，09:56（北京时间）验证；Q06 不可用，候补补位 |
 | 2026-12-05 | Q35：JetBrains 学生包、续期与毕业 | https://www.oiov.dev/blog/jetbrains-student-pack | `2fc6c48` | 已上线，10:01（北京时间）验证 |
+| 2026-12-05 | P01：CCMax AI 小铺订阅商品与购买教程 | https://www.oiov.dev/blog/ccmax-ai-subscription-guide | `67060f7` | 已上线，15:33（北京时间）验证；用户指定加发 |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。
