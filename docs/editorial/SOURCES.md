@@ -227,6 +227,25 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-05 15:33（Asia/Shanghai），ego-browser 打开正式文章，确认标题、正文（DOM 文本 3,149 字符）、价格、Claude 注册条件和 canonical `https://www.oiov.dev/blog/ccmax-ai-subscription-guide`；封面自然宽 1536px。两张图片同源 HEAD 均为 HTTP 200，类型分别为 `image/webp` 与 `image/png`。正式截图 `/tmp/oiov-ccmax-production.png`。
 - 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/ccmax-ai-subscription-guide；内容提交 `67060f7e9840a00ace438578f11ed49646fc42fe`，已推送 `origin/main`。执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `143ca3f0-4592-4777-8673-bde6d692862a`。GitHub hosted [CI #47494170296](https://github.com/oiov/blog-mkfast/actions/runs/47494170296) 成功（check/build/e2e）。上线编辑记录另行提交推送，不重复部署。
 
+### Q14｜文件加密再上传，用 rclone crypt 练一次恢复
+
+- 核对日期：2026-12-06（Asia/Shanghai），当日尚无已上线文章。按 SELECTION.md 原定 Q13 先检查环境，`docker info` 无法连接本机 daemon，未启动其他服务、未做测试图库，当天改用 Q14。面向希望先加密再交给网盘的读者，交付不依赖网盘账号的本地恢复实验；站内无 rclone crypt 同题文章。
+- 主搜索说法：rclone crypt 加密备份 恢复；rclone crypt 配置 salt。Google 中文查询 `rclone crypt 加密 恢复`，未固定地区、未限制时间，结果包含 rclone 中文文档及加密恢复问题。未取得搜索量、趋势或 Search Console 数据；不用搜索摘要或 AI Overview 作为事实依据。
+- 社区问题：[Chiphell 原帖](https://www.chiphell.com/thread-2729692-1-1.html)已读取完整首帖，页面显示回复 0。只保留“上传前加密、脱离原工具恢复”的需求；没有采用其中绕过其他软件会员限制的方案，也不把第三方 crypt 实现的互通声称作为实测结果。
+- 已实际读取的一手资料：
+  - [crypt 官方文档](https://rclone.org/crypt/)：本机加解密、包装底层存储、本地路径支持、`standard` 文件名和目录名加密、自定义 salt 不存于远端、口令默认可逆混淆，以及长度与修改时间的可见范围。
+  - [copy](https://rclone.org/commands/rclone_copy/)：复制目录内容，跳过未变文件，不删除目标额外文件；没有将它写成自动保留历史版本。
+  - [check](https://rclone.org/commands/rclone_check/)：`--download` 实际读取两端内容，云端会发生数据读取。
+  - [配置文件与配置加密](https://rclone.org/docs/#configuration-encryption)、[obscure](https://rclone.org/commands/rclone_obscure/)：配置的保护与口令混淆用途。
+  - [官方下载安装入口](https://rclone.org/downloads/)、[MIT 许可](https://github.com/rclone/rclone/blob/master/COPYING)：从官方域名下载 macOS ARM64 v1.76.0，另取该版本 SHA256SUMS 核对，压缩包 SHA-256 为 `e72dc90b70f4947a7b72b61bde4a4fbba5777b2874fb448951ffdde67ebd0ab7`。二进制只解压到仓库外临时目录，未全局安装。
+- 实测环境与结果：macOS Apple Silicon，rclone v1.76.0；独立私有目录 `/tmp/oiov-rclone-demo/`，两份中文测试文本、一个空文件和一个 1 MiB 二进制文件。crypt 配置 `standard` 文件名、目录名加密开启，随机生成两条实验口令；复制到本地密文目录，`lsf -R` 能列回原始名称，`check --download` 通过。把密文复制到新目录、将原配置改名留存，完全新建恢复配置，填回同一口令与 salt 并指向新路径；恢复 4 个文件，逐文件 SHA-256 全部与原件相同。另移走一份源文件再执行 `copy`，加密目录中的旧文件仍保留。验证结果在仓库外 `verification.json`，实验口令和配置不进仓库。
+- 实测范围：同一台 Mac 的本地后端与新配置恢复；没有真实云端传输、其他电脑/操作系统、云账号重新授权或多工具 crypt 互通实测。正文明确本地实验范围，云端连接步骤引用官方底层 remote 方式，交代须先验证对应服务的授权与上传下载；没有宣称支持所有国内网盘、固定速度、零云端费用或独立快照备份。
+- 配图与内链：本站脚本调用 Nbility `gpt-image-2-5-sunburst`，API quality high，一次任务成功；`public/article/rclone-crypt-restore/images/cover.webp`，1536×1024、85,912 bytes。实际看图，锁住的橙色文件夹、云和钥匙为概念插画；核对桌面与手机 16:9 裁切。正文关联已读的 `/blog/ffmpeg-video-compress`，说明先整理录屏再归档。
+- 本地验证：`pnpm check` 通过（33 篇内容编译、Biome、83 个 locale key、7 项单元测试和 TypeScript）；`pnpm build` 与 `pnpm run deploy` 的最终生产构建通过。构建保留现有大包与 CSS 插件 sourcemap 警告，不影响发布；`git diff --check` 通过。元信息使用实际创建时间，确认新条目已生成。
+- 浏览器验证：ego-browser 检查 1440×1000 桌面、390×844 手机；页面 scrollWidth 与 viewport 一致，手机表格宽 350px，代码块在容器内滚动。封面实际自然尺寸 1536×1024。检查文章到 FFmpeg 内链，正式列表点击新文成功。截图在仓库外 `/tmp/oiov-rclone-desktop.png`、`/tmp/oiov-rclone-mobile-final.png`、`/tmp/oiov-rclone-mobile-table-final.png`、`/tmp/oiov-rclone-mobile-code-final.png`。
+- 上线验证：2026-12-06 10:29（Asia/Shanghai）。正式标题、正文（DOM 文本 3,873 字符）、恢复结果段落、canonical `https://www.oiov.dev/blog/rclone-crypt-restore` 已核对；封面自然尺寸 1536×1024，同源 HEAD HTTP 200、`image/webp`、85,912 bytes。文章已出现在笔记列表，共 33 篇；正式截图 `/tmp/oiov-rclone-production.png`。
+- 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/rclone-crypt-restore；内容提交 `8d5cbf6ad038f81bf3b562c43b7fa831e07f81ab`，已推送 `origin/main`。执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `60ea03f3-55b4-4467-96ec-32232c5808b7`。GitHub hosted [CI #47598152373](https://github.com/oiov/blog-mkfast/actions/runs/47598152373) 成功（check/build/e2e）。上线编辑记录另行提交推送，无需重复部署。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
