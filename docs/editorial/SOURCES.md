@@ -246,6 +246,27 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-06 10:29（Asia/Shanghai）。正式标题、正文（DOM 文本 3,873 字符）、恢复结果段落、canonical `https://www.oiov.dev/blog/rclone-crypt-restore` 已核对；封面自然尺寸 1536×1024，同源 HEAD HTTP 200、`image/webp`、85,912 bytes。文章已出现在笔记列表，共 33 篇；正式截图 `/tmp/oiov-rclone-production.png`。
 - 当前状态：已上线；正式 URL：https://www.oiov.dev/blog/rclone-crypt-restore；内容提交 `8d5cbf6ad038f81bf3b562c43b7fa831e07f81ab`，已推送 `origin/main`。执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `60ea03f3-55b4-4467-96ec-32232c5808b7`。GitHub hosted [CI #47598152373](https://github.com/oiov/blog-mkfast/actions/runs/47598152373) 成功（check/build/e2e）。上线编辑记录另行提交推送，无需重复部署。
 
+### P02｜换台电脑继续开发，.env 和 API Key 怎么同步？
+
+- 核对日期：2026-12-06（Asia/Shanghai）。用户从“家中台式机开发，出门使用隔离的笔记本，如何获取本机开发密钥”出发，明确要求写文章并补充其他方案。当天已有 Q14，本文为用户指定加发；站内 33 篇旧文没有同题文章，关联 `/blog/git-worktree-parallel` 和 `/blog/rclone-crypt-restore`。
+- 主搜索说法：跨设备同步环境变量、.env 密钥同步、开发环境 API Key 同步。前一轮 Google 查询 `sync env files between computers reddit secrets`，本轮补查 `sync development secrets across computers sops pass chezmoi`；搜索页面显示 Hong Kong，未设时间范围。没有查询搜索量、趋势或 Search Console；AI Overview 只作为页面存在的搜索组件，没有作为方案或命令依据。
+- 社区来源：完整读取 [r/devops 个人多设备讨论](https://www.reddit.com/r/devops/comments/wscm9g/how_do_you_sync_secrets_and_environment_variables/)及相关回复，首帖时间为 2022-08-19，作者在父母家缺 Google OAuth client secret，并明确个人开发场景；前轮还读取 [r/learnpython 加密文件同步讨论](https://www.reddit.com/r/learnpython/comments/11b1xkv/keeping_secrets_synced_to_different_computers/)及回复、[团队 .env 同步讨论](https://www.reddit.com/r/devops/comments/tzufc9/how_do_you_share_and_sync_env_files_for_your_team/)。只采用需求和路线线索，不沿用旧帖的价格、安全和命令结论。
+- 一手依据与本次新增价值：
+  - [1Password CLI 环境变量](https://www.1password.dev/cli/secrets-environment-variables)：读取当前 Markdown 文档，核对 secret references、`op run --env-file`、Environments 和启动时注入。正文用项目引用示例，不声称账号已登录实测。
+  - [Doppler CLI](https://docs.doppler.com/docs/cli)：读取 login、setup、run 和按 config 获取最新值的流程。[Infisical quickstart](https://infisical.com/docs/cli/usage) 核对当前 cloud/self-hosted 实例与浏览器登录；旧 `/cli/quickstart` 已 404，改用当前入口，正文不沿用旧版 `infisical run` 命令。
+  - [dotenvx quickstart](https://dotenvx.com/docs/quickstart)：本轮再次读取 Classic (.env.keys)、私钥单独保管、加密文件提交及 runtime 注入；通过 npm registry 核对并在临时目录安装 `@dotenvx/dotenvx@2.38.2`，未修改博客依赖。
+  - [SOPS 格式支持](https://getsops.io/docs/)及 [age 多接收者](https://getsops.io/docs/usage/identities/age/)：核对多个 age recipient、不同设备身份及 updatekeys，正文没有照抄搜索摘要中的 chezmoi + SOPS 自动集成声称。
+  - [pass 官方页](https://www.passwordstore.org/)：核对多行条目、GPG 和 `pass git push/pull`。[chezmoi age](https://www.chezmoi.io/user-guide/encryption/age/)：核对 identity、recipient、多个接收者及内置 age 的限制，只介绍工作流而非虚构完整实测。
+  - [Vercel env CLI](https://vercel.com/docs/cli/env)：实际读取当前正文，核对 `env pull`、默认 development、`env run`、本地合并和不可回读 Secret 的占位行为；未声称所有平台 Secret 均可下载。
+  - [Syncthing FAQ](https://docs.syncthing.net/users/faq.html)：核对设备同时在线、无云端保存、relay 用途及同步冲突；[direnv](https://direnv.net/) 核对目录加载器定位；[Actions Secrets API](https://docs.github.com/en/rest/actions/secrets#get-a-repository-secret) 与 [Codespaces Secrets](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces)核对元数据读取和云端开发环境用途。
+- 实测环境与结果：macOS Apple Silicon，dotenvx 2.38.2；仓库外 `/tmp/oiov-dev-secrets-demo/`。两个假变量、一个只核对值并打印固定结果的 Node 校验脚本，使用 Classic 加密（CLI 显式关闭其他 custody 方式），断言密文不含假 token；新建 Git 仓库只追踪 `.env`、`.gitignore`、`check.cjs`，克隆到另一个目录。没有 `.env.keys` 时校验退出 1；恢复私钥并设为 0600 后退出 0、输出 `demo env loaded`。结果保存在该目录的 `verification.json`，私钥和实验文件不进文章仓库。
+- 实测范围：同一台 Mac 的两个本地目录和本地 Git 克隆，没有第二台物理设备、真实 API 密钥、云密码库登录、云端传输或其他方案端到端操作。文章按文档归属介绍其他方案，没有写成全部亲测、零费用或自动双向同步。
+- 配图：本站现有脚本调用 Nbility `gpt-image-2-5-sunburst`，API quality high，一次任务成功。封面 `public/article/sync-dev-env-secrets/images/cover.webp`，1536×1024、97,706 bytes；实际解码看图并检查 16:9 裁切。桌面电脑、笔记本、锁住的文件和钥匙为概念插画。任务状态留在仓库外私有缓存。
+- 本地检查：`pnpm check` 通过（34 篇内容编译、Biome、83 个 locale key、7 项单元测试、TypeScript）；`pnpm build` 与部署最终构建通过；补充 SOPS / direnv / Actions 来源链接后重新编译。既有大包和 CSS sourcemap 警告未影响构建；`git diff --check` 通过。
+- 浏览器检查：ego-browser 检查 1440×1000 桌面和 390×844 手机，页面宽等于 scrollWidth，手机表格 350px，代码块内部可横向滚动。封面实际自然尺寸 1536×1024，完成列表到新文章、文章到 worktree 内链点击。截图位于 `/tmp/oiov-dev-secrets-desktop.png`、`/tmp/oiov-dev-secrets-mobile.png`、`/tmp/oiov-dev-secrets-mobile-table-final.png`。
+- 上线验证：2026-12-06 11:04（Asia/Shanghai），正式标题、正文（DOM 文本 5,399 字符）、七条路线及 canonical `https://www.oiov.dev/blog/sync-dev-env-secrets` 均已核对；封面同源 HEAD 为 HTTP 200、`image/webp`、97,706 bytes，图片已解码加载。正式列表有新文，站内共 34 篇。截图 `/tmp/oiov-dev-secrets-production.png`。
+- 当前状态：已上线；内容提交 `cde26821e77bbca7bf757736494516663f4ac43d` 已推送 `origin/main`；执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `7495fac8-a244-4b6f-94a3-55a3dcc9f68a`。GitHub hosted [CI #47601146994](https://github.com/oiov/blog-mkfast/actions/runs/47601146994) 成功（check/build/e2e）；未启动本地 runner。编辑记录单独提交推送，无需再次部署。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：

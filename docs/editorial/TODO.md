@@ -146,6 +146,7 @@
 ## 用户指定文章
 
 - [x] **P01｜CCMax AI 小铺订阅商品介绍与购买教程**：已上线；2026-12-05 按用户要求完成《ChatGPT、Claude 会员怎么充？我的 CCMax AI 小铺使用指南》。核对真实商品、起售价格、渠道与售后说明，加入概念封面和真实规格截图，完成桌面/手机预览；`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/ccmax-ai-subscription-guide)及两张图片于北京时间 15:33 验证，内容提交 `67060f7`。主搜索说法：ChatGPT Plus 代充、Claude Pro 充值、AI 订阅购买教程；资料、验证范围与部署版本见 SOURCES.md 的 P01 记录。
+- [x] **P02｜换台电脑继续开发，.env 和 API Key 怎么同步？**：已上线；2026-12-06 按用户指定场景加发，整理密码管理器、集中式密钥服务、加密 Git、pass、chezmoi、Vercel 和加密文件同步七条路线。用 dotenvx 2.38.2、假变量和两个本地目录验证 Git 克隆后缺私钥失败、补回私钥成功；完成封面、桌面/手机预览及内链检查。`pnpm check`、`pnpm build` 和 GitHub hosted CI（check/build/e2e）通过。[正式文章](https://www.oiov.dev/blog/sync-dev-env-secrets)及封面于北京时间 11:04 验证，内容提交 `cde2682`；主搜索说法：跨设备同步环境变量、.env 密钥同步。来源、实测范围及部署版本见 SOURCES.md 的 P02 记录。
 
 ## 每次日更的执行 TODO
 
@@ -168,5 +169,6 @@
 | 2026-12-05 | Q35：JetBrains 学生包、续期与毕业 | https://www.oiov.dev/blog/jetbrains-student-pack | `2fc6c48` | 已上线，10:01（北京时间）验证 |
 | 2026-12-05 | P01：CCMax AI 小铺订阅商品与购买教程 | https://www.oiov.dev/blog/ccmax-ai-subscription-guide | `67060f7` | 已上线，15:33（北京时间）验证；用户指定加发 |
 | 2026-12-06 | Q14：rclone crypt 加密与恢复 | https://www.oiov.dev/blog/rclone-crypt-restore | `8d5cbf6` | 已上线，10:29（北京时间）验证；Q13 环境未就绪，补位 |
+| 2026-12-06 | P02：跨设备同步开发环境变量与密钥 | https://www.oiov.dev/blog/sync-dev-env-secrets | `cde2682` | 已上线，11:04（北京时间）验证；用户指定加发 |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。
