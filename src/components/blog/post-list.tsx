@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { PostCard } from '@/components/blog/post-card';
 import { Container } from '@/components/layout/container';
 import type { ArticleViewCounts } from '@/lib/article-views';
+import { getAllCategories } from '@/lib/categories';
 import { allPosts } from '@/lib/content';
 
-const categories = [...new Set(allPosts.flatMap((post) => post.categories))];
+const categoryList = getAllCategories();
+const categories = categoryList.map((item) => item.name);
 export function PostList({ views }: { views: ArticleViewCounts }) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('全部');
@@ -60,6 +62,21 @@ export function PostList({ views }: { views: ArticleViewCounts }) {
         <output className="mb-6 block text-sm text-muted-foreground">
           共 {posts.length} 篇文章
         </output>
+        <nav
+          aria-label="分类专题索引"
+          className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground"
+        >
+          <span className="font-bold text-foreground">专题归档：</span>
+          {categoryList.map((item) => (
+            <a
+              key={item.slug}
+              href={`/blog/category/${item.slug}`}
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              {item.name} ({item.count})
+            </a>
+          ))}
+        </nav>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <PostCard key={post.slug} post={post} views={views[post.slug]} />

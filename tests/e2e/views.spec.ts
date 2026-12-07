@@ -31,7 +31,7 @@ test('D1 counts only article opens and preserves concurrent updates', async ({
   );
   await page.goto(path);
   expect((await recorded).ok()).toBe(true);
-  await expect(page.locator('main [data-view-count]')).toHaveAttribute(
+  await expect(page.locator('main header [data-view-count]')).toHaveAttribute(
     'data-view-count',
     String(before + 1)
   );

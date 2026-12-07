@@ -2,9 +2,9 @@
 {
   "title": "手把手部署 wr.do 教程",
   "slug": "wr-do-step-by-step-deploy",
-  "description": "手把手部署 wr.do",
+  "description": "手把手自托管部署 wr.do 的完整指南：涵盖 Postgres 数据库配置、Cloudflare API 与 Email Worker 集成、R2 域名绑定及环境变量说明。",
   "publishedAt": "2025-04-25T02:03:35.703Z",
-  "updatedAt": "2025-04-25T02:25:24Z",
+  "updatedAt": "2026-12-07T02:15:00.000Z",
   "categories": [
     "建站",
     "cloudflare"
@@ -177,7 +177,7 @@ CLOUDFLARE_EMAIL=user@example.com
 
 ## 4. Email Worker Configs
 
-See detail in [Email Worker](/docs/developer/cloudflare-email-worker).
+See detail in [Email Worker](https://wr.do/docs/developer/cloudflare-email-worker).
 
 After you have completed the above steps, you need add a public domain for r2 storage. 
 
@@ -187,7 +187,7 @@ Via:
  https://dash.cloudflare.com/[account_id]/r2/default/buckets/[bucket]/settings
  ```
 
-![](https://wr.do/_static/docs/r2-domain.png)
+In the R2 bucket settings page, connect a custom public domain (for example `email-attachment.wr.do`) and fill it into the environment variable below:
 
 ```bash
 NEXT_PUBLIC_EMAIL_R2_DOMAIN=https://email-attachment.wr.do

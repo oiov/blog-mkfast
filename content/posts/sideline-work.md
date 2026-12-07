@@ -2,9 +2,9 @@
 {
   "title": "副业整理",
   "slug": "sideline-work",
-  "description": "打破信息差，开眼看世界",
+  "description": "整理常见个人副业案例、独立开发变现渠道，以及 Paddle、LemonSqueezy、FastSpring 等海外收款与银行开户经验笔记。",
   "publishedAt": "2024-02-11T12:19:00.000Z",
-  "updatedAt": "2024-06-30T12:25:55Z",
+  "updatedAt": "2026-12-07T02:20:00.000Z",
   "categories": [
     "流量卡",
     "副业"
@@ -81,8 +81,8 @@
 <details open>
 <summary>卖流量卡，一单返佣100+，虽然起步慢，但长期来看，月入过万似乎不难</summary>
 
-- [172号卡注册及使用流程](https://dev.blog.oiov.dev/articles/llk172)
-- 然后就是推广，比如用这种[<span style={{color: "#2563EB"}}>软广</span>](https://dev.blog.oiov.dev/articles/llk)方式推荐
+- [172号卡注册及使用流程](/blog/llk172)
+- 然后就是推广，比如用这种[<span style={{color: "#2563EB"}}>软广</span>](/blog/llk)方式推荐
 
 </details>
 

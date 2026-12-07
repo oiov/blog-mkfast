@@ -17,7 +17,7 @@
 
 ## 效果图
 
-![](https://img.vmail.dev/api/img/7JFdpJ)
+效果示例可直接查看仓库说明与演示截图：[oiov/next-blog](https://github.com/oiov/next-blog)。
 
 ## 实现
 

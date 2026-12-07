@@ -162,7 +162,7 @@ console.log(obj)
 
 打印结果：
 
-![](https://cdn.jsdelivr.net/gh/oiov/img/img/深拷贝.png)
+控制台展开对象后会看到 `[[Prototype]]: Object` 上挂着 `constructor: ƒ Object()`。
 
 可以看到，字面量obj是通过其原型上的constructor使用new Object构造出来的，那么是否可以自己手动构造一个obj呢？
 
@@ -237,7 +237,7 @@ console.log(newObj);
 
 结果：
 
-![](https://cdn.jsdelivr.net/gh/oiov/img/img/res.png)
+`newObj.info.hobby[2].a` 被改为 `1234`，原对象 `obj` 中对应字段保持不变。
 
 
 
@@ -302,4 +302,4 @@ console.log(deepClone(test2));
 
 结果：
 
-![](https://cdn.jsdelivr.net/gh/oiov/img/img/hashMapClone.png)
+`WeakMap` 命中已记录的引用后直接返回缓存对象，循环引用不再触发 `Maximum call stack size exceeded`。

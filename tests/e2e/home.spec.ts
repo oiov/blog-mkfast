@@ -133,4 +133,22 @@ test('RSS, sitemap, robots and missing article', async ({ request, page }) => {
   const response = await page.goto('/blog/not-a-real-article');
   expect(response?.status()).toBe(404);
   await expect(page.locator('main h1')).toBeVisible();
+
+  const legacyArticle = await request.get('/articles/deploy-vmail', {
+    maxRedirects: 0,
+  });
+  expect(legacyArticle.status()).toBe(301);
+  expect(new URL(legacyArticle.headers().location ?? '').pathname).toBe(
+    '/blog/deploy-vmail'
+  );
+
+  const legacyRss = await request.get('/rss.xml', { maxRedirects: 0 });
+  expect(legacyRss.status()).toBe(301);
+  expect(new URL(legacyRss.headers().location ?? '').pathname).toBe(
+    '/feed.xml'
+  );
+
+  const categoryPage = await page.goto('/blog/category/cloudflare');
+  expect(categoryPage?.status()).toBe(200);
+  await expect(page.locator('main h1')).toContainText('cloudflare');
 });

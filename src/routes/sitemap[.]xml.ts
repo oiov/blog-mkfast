@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { getAllCategories } from '@/lib/categories';
 import { allPosts } from '@/lib/content';
 import { siteOrigin } from '@/lib/seo';
 import { escapeXml } from '@/lib/xml';
@@ -9,6 +10,12 @@ export const Route = createFileRoute('/sitemap.xml')({
         const origin = siteOrigin(new URL(request.url).origin);
         const pages = ['/', '/en', '/blog', '/projects', '/guestbook'].map(
           (path) => `<url><loc>${escapeXml(origin + path)}</loc></url>`
+        );
+        pages.push(
+          ...getAllCategories().map(
+            (category) =>
+              `<url><loc>${escapeXml(`${origin}/blog/category/${category.slug}`)}</loc></url>`
+          )
         );
         pages.push(
           ...allPosts.map(

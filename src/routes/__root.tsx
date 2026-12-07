@@ -81,7 +81,7 @@ function NotFound() {
         </p>
         <a
           className="mt-8 rounded-lg border-2 border-ink bg-yellow px-5 py-3 font-black text-ink shadow-brutal"
-          href={locale === 'zh' ? '/zh' : '/'}
+          href={locale === 'en' ? '/en' : '/'}
         >
           {message('not_found_action', locale)}
         </a>
@@ -94,6 +94,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   const pathname = useLocation({ select: (location) => location.pathname });
   const locale = currentLocale(pathname);
   const themeScript = `(()=>{try{const t=localStorage.getItem(${JSON.stringify(websiteConfig.themeStorageKey)})||${JSON.stringify(websiteConfig.defaultTheme)};const d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=d?'dark':'light'}catch{}})()`;
+  const gaInitScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P13HDN506B');`;
   return (
     <html lang={localeMeta[locale].hreflang} suppressHydrationWarning>
       <head>
@@ -104,6 +105,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           src="https://analytics.nbility.ai/script.js"
           data-website-id="e9a6cfdf-0ab1-4cc9-b0f1-d7e37bc1525f"
         />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-P13HDN506B"
+        />
+        <script>{gaInitScript}</script>
       </head>
       <body>
         {children}

@@ -2,9 +2,9 @@
 {
   "title": "Vmail 这统计数据似乎不对劲",
   "slug": "vmail-analytical-problem",
-  "description": "请看 VCR",
+  "description": "记录 Vmail.dev 自建 Umami 统计中 90% 流量来自安卓 WebView、周末暴涨且跳出率高达 76% 的疑似套壳异常流量排查。",
   "publishedAt": "2025-03-08T15:11:30.501Z",
-  "updatedAt": "2025-03-12T01:13:24Z",
+  "updatedAt": "2026-12-07T02:20:00.000Z",
   "categories": [
     "建站"
   ],

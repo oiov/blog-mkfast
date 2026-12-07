@@ -15,6 +15,27 @@ export function absoluteSiteUrl(path: string, requestOrigin?: string) {
   return new URL(path, `${siteOrigin(requestOrigin)}/`).toString();
 }
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+const PERSON_SCHEMA = {
+  '@type': 'Person',
+  name: 'Oiov',
+  url: 'https://www.oiov.dev/',
+  sameAs: [
+    'https://github.com/oiov',
+    'https://x.com/yesmoree',
+    'https://wr.do',
+    'https://vmail.dev',
+  ],
+};
+
+function serializeJsonLd(data: unknown) {
+  return JSON.stringify(data).replaceAll('<', '\\u003c');
+}
+
 export function homeHead(locale: AppLocale, requestOrigin?: string) {
   const path = locale === 'en' ? '/en' : '/';
   const title = message('site_title', locale);
@@ -72,13 +93,14 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
     scripts: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify({
+        children: serializeJsonLd({
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: websiteConfig.name,
           url: pageUrl,
           description,
           inLanguage: localeMeta[locale].hreflang,
+          author: PERSON_SCHEMA,
         }),
       },
     ],
@@ -90,10 +112,64 @@ export function pageHead(
   description: string,
   path: string,
   requestOrigin?: string,
-  post?: { cover: string; publishedAt: string; updatedAt: string }
+  post?: {
+    cover: string;
+    publishedAt: string;
+    updatedAt: string;
+    categories?: string[];
+  },
+  breadcrumbs?: BreadcrumbItem[]
 ) {
   const url = absoluteSiteUrl(path, requestOrigin);
   const image = absoluteSiteUrl(post?.cover || '/og.png', requestOrigin);
+  const scripts: Array<{ type: string; children: string }> = [];
+
+  if (post) {
+    scripts.push({
+      type: 'application/ld+json',
+      children: serializeJsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description,
+        url,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': url,
+        },
+        image,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        author: PERSON_SCHEMA,
+        publisher: {
+          '@type': 'Person',
+          name: websiteConfig.name,
+          url: absoluteSiteUrl('/', requestOrigin),
+        },
+        ...(post.categories?.length
+          ? { articleSection: post.categories[0], keywords: post.categories }
+          : {}),
+        inLanguage: 'zh-CN',
+      }),
+    });
+  }
+
+  if (breadcrumbs?.length) {
+    scripts.push({
+      type: 'application/ld+json',
+      children: serializeJsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          item: absoluteSiteUrl(item.path, requestOrigin),
+        })),
+      }),
+    });
+  }
+
   return {
     meta: [
       { title: `${title} | Oiov` },
@@ -114,24 +190,6 @@ export function pageHead(
         : []),
     ],
     links: [{ rel: 'canonical', href: url }],
-    scripts: post
-      ? [
-          {
-            type: 'application/ld+json',
-            children: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'BlogPosting',
-              headline: title,
-              description,
-              url,
-              image,
-              datePublished: post.publishedAt,
-              dateModified: post.updatedAt,
-              author: { '@type': 'Person', name: 'Oiov' },
-              inLanguage: 'zh-CN',
-            }).replaceAll('<', '\\u003c'),
-          },
-        ]
-      : [],
+    scripts,
   };
 }

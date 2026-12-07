@@ -2,9 +2,9 @@
 {
   "title": "分享几个工具网站",
   "slug": "share-tools",
-  "description": "实用工具",
+  "description": "分享几个日常顺手的在线与开源效率工具，包含 Keep Video 视频字幕下载、AttachReady 图片与 PDF 附件预检压缩等。",
   "publishedAt": "2026-10-17T12:15:38.032Z",
-  "updatedAt": "2026-10-17T12:24:31Z",
+  "updatedAt": "2026-12-07T02:20:00.000Z",
   "categories": ["工具分享"],
   "cover": "/media/378c9dc1f94a5a24a9df.png",
   "sanityId": "cc8c69b4-f945-4ab3-a7d9-177245468c57"

@@ -18,10 +18,6 @@
 - Open WebUI 官方仓库：[open-webui](https://github.com/open-webui/open-webui)
 - 博主部署好的站点示例：[OiChat](https://chat.sorapi.dev)
 
-![](https://img.vmail.dev/api/img/mG2AA4)
-![](https://img.vmail.dev/api/img/ZzDSza)
-![](https://img.vmail.dev/api/img/HTTFr4)
-![](https://img.vmail.dev/api/img/J4znWj)
 ## 准备工作
 - 一台安装了宝塔面板的 VPS 服务器（教程使用 Ubuntu 20.x 发行版）
 - 在宝塔中安装 Docker 环境（略）
@@ -81,9 +77,7 @@ docker-compose up -d
 
 ## 配置域名
 - 打开宝塔面板，左侧菜单中点击`网站`，继续点击`添加站点`
-- 创建反向代理：
-
-![](https://img.vmail.dev/api/img/3An46x)
+- 在站点设置中创建反向代理，将目标 URL 指向 `http://127.0.0.1:8080`（发送域名保持 `$host` 并开启 WebSocket 支持）。
 
 接下来直接访问绑定的域名就能使用啦~
 
@@ -92,9 +86,7 @@ open-webui 默认使用的是 SQLite 数据库，成功构建容器后会在前�
 
 为了方便管理，我用宝塔面板安装了 SQLite 数据库环境，将数据库文件导入进去就能方便的操作了。
 
-- 点击面板侧边栏`数据库`，选择 `SQLite`，点击`添加数据库文件`，定位到你创建的文件即可
-
-![](https://img.vmail.dev/api/img/Jt4iMJ)
+- 点击面板侧边栏`数据库`，选择 `SQLite`，点击`添加数据库文件`，定位到 `./data/webui.db` 即可查看或编辑表数据。
 
 添加后，可以方便的查看数据库内容，比如重置管理员密码，官方文档提供的重置密码步骤([文档](https://docs.openwebui.com/troubleshooting/#reset-admin-password))需要安装`htpasswd`工具，
 这里直接手动修改即可（不知道怎么加密可以先注册另外一个账号，复制加密后的密码即可）
@@ -116,4 +108,4 @@ docker compose up -d
 
 更新后的功能正在探索中，等后续安排上 https://chat.sorapi.dev
 
-> 文章首发：[Oiov/deploy-openwebui](https://blog.oiov.dev/articles/deploy-openwebui)，转载请注明出处
+> 文章首发：[Oiov/deploy-openwebui](https://www.oiov.dev/blog/deploy-openwebui)，转载请注明出处

@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { getAllCategories, getRelatedPosts } from '@/lib/categories';
 import { allPosts } from '@/lib/content';
 import { localeMeta, localizedPath } from '@/lib/locale';
+import {
+  resolveCanonicalRedirect,
+  resolveLegacyRedirect,
+} from '@/lib/redirects';
 import { homeHead, pageHead } from '@/lib/seo';
 import { escapeXml } from '@/lib/xml';
 
@@ -57,6 +62,44 @@ describe('blog metadata and feeds', () => {
       expect(compiled.html).not.toMatch(
         /<script\b|\sonerror\s*=|href="javascript:/i
       );
+    }
+  });
+
+  it('normalizes apex/http hosts and legacy Next.js routes to canonical 301 targets', () => {
+    expect(
+      resolveCanonicalRedirect(new URL('http://blog.example/blog/deploy-vmail'))
+    ).toBe('https://blog.example/blog/deploy-vmail');
+    expect(resolveLegacyRedirect('/articles/deploy-vmail')).toBe(
+      '/blog/deploy-vmail'
+    );
+    expect(resolveLegacyRedirect('/articles/openwebui-share')).toBe(
+      '/blog/deploy-openwebui'
+    );
+    expect(resolveLegacyRedirect('/categories/cf')).toBe(
+      '/blog/category/cloudflare'
+    );
+    expect(resolveLegacyRedirect('/categories/%E5%89%AF%E4%B8%9A')).toBe(
+      '/blog/category/side-hustle'
+    );
+    expect(
+      resolveCanonicalRedirect(new URL('https://blog.example/blog/'))
+    ).toBe('https://blog.example/blog');
+    expect(resolveLegacyRedirect('/rss.xml')).toBe('/feed.xml');
+    expect(resolveLegacyRedirect('/about')).toBe('/projects');
+    expect(
+      resolveCanonicalRedirect(
+        new URL('https://blog.example/blog/deploy-vmail')
+      )
+    ).toBeNull();
+  });
+
+  it('builds indexable categories and related posts without self-links', () => {
+    const categories = getAllCategories();
+    expect(categories.length).toBeGreaterThan(0);
+    const sample = allPosts[0];
+    if (sample) {
+      const related = getRelatedPosts(sample, 3);
+      expect(related.every((item) => item.slug !== sample.slug)).toBe(true);
     }
   });
 });

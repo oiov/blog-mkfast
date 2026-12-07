@@ -17,6 +17,20 @@ export function Footer({ locale }: { locale: AppLocale }) {
           </p>
         </div>
         <p className="border-t-2 border-ink/20 pt-5 text-sm text-muted-foreground sm:border-t-0 sm:pt-0 sm:text-right">
+          <span className="mb-2 flex flex-wrap gap-3 sm:justify-end">
+            <a href={locale === 'en' ? '/' : '/en'} className="hover:underline">
+              {locale === 'en' ? '简体中文' : 'English'}
+            </a>
+            <a href="/blog" className="hover:underline">
+              {message('nav_blog', locale)}
+            </a>
+            <a href="/projects" className="hover:underline">
+              {message('nav_projects', locale)}
+            </a>
+            <a href="/feed.xml" className="hover:underline">
+              RSS
+            </a>
+          </span>
           © {websiteConfig.name} {new Date().getFullYear()}
           {locale === 'zh' ? '。' : '. '}
           {message('footer_rights', locale)}

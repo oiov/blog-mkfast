@@ -18,7 +18,7 @@
 
 
 <div align="center">
-  <h1>𝐕𝐌𝐀𝐈𝐋.𝐃𝐄𝐕</h1>
+  <p><strong>VMAIL.DEV</strong></p>
   <p><a href="https://github.com/oiov/vmail/blob/main/README_en.md">English</a> | 简体中文</p>
   <p>使用 Cloudflare email worker 实现的临时电子邮件服务</p>
   <a href="https://trendshift.io/repositories/8681" target="_blank"><img src="/media/32e08ae6a36237580496.svg" alt="yesmore%2Fvmail | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
@@ -52,13 +52,9 @@
 
 注册后，系统会提示您创建一个数据库。在这里我将其命名为 `vmail`，
 
-![](https://img.inke.app/file/3773b481c78c9087140b1.png) 
-
 然后，创建一个名为 `emails` 的表。
 
-选择您的数据库，您会看到“编辑表”按钮，点击并进入:
-
-![](https://img.inke.app/file/d49086f9b450edd5a2cef.png) 
+选择您的数据库，点击“Edit Table”或使用下方的 Turso CLI 初始化数据表：
 
 > ⚠️ 注意：**左上角有一个加号按钮，我尝试点击它没有任何提示或效果，所以我使用了 turso 提供的 cli 来初始化表。**
 
@@ -77,7 +73,7 @@ turso auth login
 turso db shell <database-name>
 ```
 
-将sql脚本复制到终端运行（[0000_sturdy_arclight.sql](packages/database/drizzle/0000_sturdy_arclight.sql)）
+将下方 SQL 脚本复制到终端运行（对应仓库 [`packages/database/drizzle`](https://github.com/oiov/vmail/tree/main/packages/database) 迁移目录）
 
 <details>
 <summary>查看脚本内容</summary>
@@ -140,7 +136,7 @@ pnpm run deploy
 
 设置“Catch-all”操作为发送到 email worker：
 
-![](https://img.inke.app/file/fa39163411cd35fad0a7f.png) 
+在 Cloudflare 控制台进入 `Email -> Email Routing -> Routing rules`，将 `Catch-all address` 的动作设为 `Send to a Worker` 并选择刚部署的 `email-worker`。
 
 **4.在 Vercel 或 fly.io 上部署 Remix 应用程序**
 
@@ -164,10 +160,7 @@ pnpm run deploy
 
 或手动将代码推送到你的 Github 仓库，并在 Vercel 面板中创建项目。选择 `New project`，然后导入对应的 Github 仓库，填写环境变量，选择 `Remix` 框架，点击 `Deploy`，等待部署完成。
 
-部署完后继续点击 Countinu to Dashboard，进入 Settings -> General，修改下面设置：
-
-![](https://img.inke.app/file/573f842ccbefdf8daf319.png)
-![](https://img.inke.app/file/36c1566d8c27735bb097d.png)
+部署完后点击 `Continue to Dashboard`，进入 `Settings -> General`，将 `Root Directory` 指向 `apps/remix` 并确认构建框架选择 `Remix`。
 
 **然后进入 Deployments 重新部署一次，或向 github 推送代码重新触发部署**。
 
@@ -180,11 +173,7 @@ fly launch
   
 **5.部署成功后在 cloudflare 添加域名解析(A记录)到对应平台，就可以愉快的玩耍了**
 
-vercel 演示如何解析：
-
-![](https://img.inke.app/file/245b71636cd16afcf93c7.png)
-
-![](https://img.inke.app/file/e10af19334fd6a13b7d2e.png)
+在 Vercel 项目 `Settings -> Domains` 绑定自定义域名，并按提示在 Cloudflare DNS 中添加对应的 A 记录或 CNAME 记录即可生效。
 
 以上，完成！
 
@@ -210,7 +199,7 @@ pnpm run remix:dev
 Please check out these previous works that helped inspire the creation of vmail. 🙏
 
 - [akazwz/smail](https://github.com/akazwz/smail)
-- [email.ml](email.ml)
+- [email.ml](https://email.ml)
 
 ## License
 
