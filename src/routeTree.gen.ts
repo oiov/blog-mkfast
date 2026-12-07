@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EnRouteImport } from './routes/en'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
@@ -21,17 +20,16 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ZhRouteImport } from './routes/zh'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnFeedDotxmlRouteImport } from './routes/en.feed[.]xml'
 import { Route as ApiViewsSlugRouteImport } from './routes/api.views.$slug'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
+import { Route as EnBlogIndexRouteImport } from './routes/en.blog.index'
+import { Route as EnBlogSlugRouteImport } from './routes/en.blog.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnRoute = EnRouteImport.update({
-  id: '/en',
-  path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
@@ -84,6 +82,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnFeedDotxmlRoute = EnFeedDotxmlRouteImport.update({
+  id: '/en/feed.xml',
+  path: '/en/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiViewsSlugRoute = ApiViewsSlugRouteImport.update({
   id: '/api/views/$slug',
   path: '/api/views/$slug',
@@ -94,10 +102,19 @@ const BlogCategorySlugRoute = BlogCategorySlugRouteImport.update({
   path: '/blog/category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnBlogIndexRoute = EnBlogIndexRouteImport.update({
+  id: '/en/blog/',
+  path: '/en/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnBlogSlugRoute = EnBlogSlugRouteImport.update({
+  id: '/en/blog/$slug',
+  path: '/en/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/en': typeof EnRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/guestbook': typeof GuestbookRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -107,13 +124,16 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zh': typeof ZhRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/en/feed.xml': typeof EnFeedDotxmlRoute
   '/blog/': typeof BlogIndexRoute
+  '/en/': typeof EnIndexRoute
   '/api/views/$slug': typeof ApiViewsSlugRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/en/blog/$slug': typeof EnBlogSlugRoute
+  '/en/blog/': typeof EnBlogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/en': typeof EnRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/guestbook': typeof GuestbookRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -123,14 +143,17 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zh': typeof ZhRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/en/feed.xml': typeof EnFeedDotxmlRoute
   '/blog': typeof BlogIndexRoute
+  '/en': typeof EnIndexRoute
   '/api/views/$slug': typeof ApiViewsSlugRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/en/blog/$slug': typeof EnBlogSlugRoute
+  '/en/blog': typeof EnBlogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/en': typeof EnRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/guestbook': typeof GuestbookRoute
   '/llms.txt': typeof LlmsDottxtRoute
@@ -140,15 +163,18 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/zh': typeof ZhRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/en/feed.xml': typeof EnFeedDotxmlRoute
   '/blog/': typeof BlogIndexRoute
+  '/en/': typeof EnIndexRoute
   '/api/views/$slug': typeof ApiViewsSlugRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
+  '/en/blog/$slug': typeof EnBlogSlugRoute
+  '/en/blog/': typeof EnBlogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/en'
     | '/feed.xml'
     | '/guestbook'
     | '/llms.txt'
@@ -158,13 +184,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zh'
     | '/blog/$slug'
+    | '/en/feed.xml'
     | '/blog/'
+    | '/en/'
     | '/api/views/$slug'
     | '/blog/category/$slug'
+    | '/en/blog/$slug'
+    | '/en/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/en'
     | '/feed.xml'
     | '/guestbook'
     | '/llms.txt'
@@ -174,13 +203,16 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zh'
     | '/blog/$slug'
+    | '/en/feed.xml'
     | '/blog'
+    | '/en'
     | '/api/views/$slug'
     | '/blog/category/$slug'
+    | '/en/blog/$slug'
+    | '/en/blog'
   id:
     | '__root__'
     | '/'
-    | '/en'
     | '/feed.xml'
     | '/guestbook'
     | '/llms.txt'
@@ -190,14 +222,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/zh'
     | '/blog/$slug'
+    | '/en/feed.xml'
     | '/blog/'
+    | '/en/'
     | '/api/views/$slug'
     | '/blog/category/$slug'
+    | '/en/blog/$slug'
+    | '/en/blog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  EnRoute: typeof EnRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   GuestbookRoute: typeof GuestbookRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
@@ -207,9 +242,13 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ZhRoute: typeof ZhRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  EnFeedDotxmlRoute: typeof EnFeedDotxmlRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  EnIndexRoute: typeof EnIndexRoute
   ApiViewsSlugRoute: typeof ApiViewsSlugRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
+  EnBlogSlugRoute: typeof EnBlogSlugRoute
+  EnBlogIndexRoute: typeof EnBlogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -219,13 +258,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en': {
-      id: '/en'
-      path: '/en'
-      fullPath: '/en'
-      preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed.xml': {
@@ -298,6 +330,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/feed.xml': {
+      id: '/en/feed.xml'
+      path: '/en/feed.xml'
+      fullPath: '/en/feed.xml'
+      preLoaderRoute: typeof EnFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/views/$slug': {
       id: '/api/views/$slug'
       path: '/api/views/$slug'
@@ -312,12 +358,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/blog/': {
+      id: '/en/blog/'
+      path: '/en/blog'
+      fullPath: '/en/blog/'
+      preLoaderRoute: typeof EnBlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/blog/$slug': {
+      id: '/en/blog/$slug'
+      path: '/en/blog/$slug'
+      fullPath: '/en/blog/$slug'
+      preLoaderRoute: typeof EnBlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  EnRoute: EnRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   GuestbookRoute: GuestbookRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
@@ -327,9 +386,13 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ZhRoute: ZhRoute,
   BlogSlugRoute: BlogSlugRoute,
+  EnFeedDotxmlRoute: EnFeedDotxmlRoute,
   BlogIndexRoute: BlogIndexRoute,
+  EnIndexRoute: EnIndexRoute,
   ApiViewsSlugRoute: ApiViewsSlugRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
+  EnBlogSlugRoute: EnBlogSlugRoute,
+  EnBlogIndexRoute: EnBlogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

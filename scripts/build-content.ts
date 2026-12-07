@@ -143,53 +143,181 @@ async function compileMarkdown(content: string): Promise<{
   return { html, toc };
 }
 
+interface CompiledEntry {
+  metadata: {
+    slug: string;
+    title: string;
+    description: string;
+    publishedAt: string;
+    updatedAt: string;
+    categories: string[];
+    cover: string;
+    noindex: boolean;
+    readingTime: number;
+    locale: 'zh' | 'en';
+    translationSlug: string | null;
+  };
+  explicitTranslationSlug: string | null;
+  html: string;
+  toc: TocItem[];
+  faq: FaqItem[];
+}
+
+async function readMarkdownFiles(dir: string): Promise<string[]> {
+  try {
+    const entries = await readdir(dir);
+    return entries.filter((file) => file.endsWith('.md')).sort();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      return [];
+    }
+    throw error;
+  }
+}
+
+async function parseCollection(
+  dir: string,
+  locale: 'zh' | 'en'
+): Promise<CompiledEntry[]> {
+  const files = await readMarkdownFiles(dir);
+  const entries: CompiledEntry[] = [];
+  const slugs = new Set<string>();
+
+  for (const file of files) {
+    const filePath = `${dir}/${file}`;
+    const { data, content } = matter(await readFile(filePath, 'utf8'));
+    for (const key of ['title', 'slug', 'description', 'publishedAt']) {
+      if (typeof data[key] !== 'string')
+        throw new Error(`${filePath}: missing ${key}`);
+    }
+    if (!/^[a-zA-Z0-9_-]+$/.test(data.slug) || slugs.has(data.slug))
+      throw new Error(`Invalid/duplicate slug in ${locale}: ${data.slug}`);
+    slugs.add(data.slug);
+    if (!Number.isFinite(Date.parse(data.publishedAt)))
+      throw new Error(`${filePath}: invalid date`);
+    if (data.noindex !== undefined && typeof data.noindex !== 'boolean')
+      throw new Error(`${filePath}: noindex must be a boolean`);
+    if (
+      data.translationSlug !== undefined &&
+      (typeof data.translationSlug !== 'string' ||
+        !/^[a-zA-Z0-9_-]+$/.test(data.translationSlug))
+    ) {
+      throw new Error(`${filePath}: invalid translationSlug`);
+    }
+    if (Date.parse(data.publishedAt) > Date.now() || data.draft) continue;
+
+    const faq = parseFaq(data.faq, filePath);
+    const { html, toc } = await compileMarkdown(content);
+    const cjkCount = content.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+    const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
+
+    entries.push({
+      metadata: {
+        slug: data.slug as string,
+        title: data.title as string,
+        description: data.description as string,
+        publishedAt: data.publishedAt as string,
+        updatedAt: (data.updatedAt ?? data.publishedAt) as string,
+        categories: (data.categories ?? []) as string[],
+        cover: (data.cover ?? '') as string,
+        noindex: Boolean(data.noindex),
+        readingTime: Math.max(1, Math.ceil(cjkCount / 400 + wordCount / 220)),
+        locale,
+        translationSlug: null,
+      },
+      explicitTranslationSlug:
+        (data.translationSlug as string | undefined) ?? null,
+      html,
+      toc,
+      faq,
+    });
+  }
+
+  entries.sort((a, b) =>
+    b.metadata.publishedAt.localeCompare(a.metadata.publishedAt)
+  );
+  return entries;
+}
+
+function linkTranslations(
+  zhEntries: CompiledEntry[],
+  enEntries: CompiledEntry[]
+) {
+  const zhSlugs = new Set(zhEntries.map((entry) => entry.metadata.slug));
+  const enSlugs = new Set(enEntries.map((entry) => entry.metadata.slug));
+
+  for (const entry of zhEntries) {
+    const target =
+      entry.explicitTranslationSlug ??
+      (enSlugs.has(entry.metadata.slug) ? entry.metadata.slug : null);
+    if (
+      entry.explicitTranslationSlug &&
+      !enSlugs.has(entry.explicitTranslationSlug)
+    ) {
+      throw new Error(
+        `zh/${entry.metadata.slug}: translationSlug "${entry.explicitTranslationSlug}" not found in English posts`
+      );
+    }
+    entry.metadata.translationSlug = target;
+  }
+
+  for (const entry of enEntries) {
+    const target =
+      entry.explicitTranslationSlug ??
+      (zhSlugs.has(entry.metadata.slug) ? entry.metadata.slug : null);
+    if (
+      entry.explicitTranslationSlug &&
+      !zhSlugs.has(entry.explicitTranslationSlug)
+    ) {
+      throw new Error(
+        `en/${entry.metadata.slug}: translationSlug "${entry.explicitTranslationSlug}" not found in Chinese posts`
+      );
+    }
+    entry.metadata.translationSlug = target;
+  }
+}
+
 const output = 'src/generated';
 await mkdir(`${output}/posts`, { recursive: true });
-const posts = [];
-const slugs = new Set<string>();
-for (const file of (await readdir('content/posts')).filter((file) =>
-  file.endsWith('.md')
-)) {
-  const { data, content } = matter(
-    await readFile(`content/posts/${file}`, 'utf8')
-  );
-  for (const key of ['title', 'slug', 'description', 'publishedAt']) {
-    if (typeof data[key] !== 'string')
-      throw new Error(`${file}: missing ${key}`);
-  }
-  if (!/^[a-zA-Z0-9_-]+$/.test(data.slug) || slugs.has(data.slug))
-    throw new Error(`Invalid/duplicate slug: ${data.slug}`);
-  slugs.add(data.slug);
-  if (!Number.isFinite(Date.parse(data.publishedAt)))
-    throw new Error(`${file}: invalid date`);
-  if (data.noindex !== undefined && typeof data.noindex !== 'boolean')
-    throw new Error(`${file}: noindex must be a boolean`);
-  if (Date.parse(data.publishedAt) > Date.now() || data.draft) continue;
-  const faq = parseFaq(data.faq, file);
-  const { html, toc } = await compileMarkdown(content);
-  const metadata = {
-    slug: data.slug as string,
-    title: data.title as string,
-    description: data.description as string,
-    publishedAt: data.publishedAt as string,
-    updatedAt: (data.updatedAt ?? data.publishedAt) as string,
-    categories: (data.categories ?? []) as string[],
-    cover: (data.cover ?? '') as string,
-    noindex: Boolean(data.noindex),
-    readingTime: Math.max(
-      1,
-      Math.ceil(
-        (content.match(/[\u3400-\u9fff]/g)?.length ?? 0) / 400 +
-          content.split(/\s+/).length / 220
-      )
-    ),
-  };
-  posts.push(metadata);
+await mkdir(`${output}/posts-en`, { recursive: true });
+
+const [zhEntries, enEntries] = await Promise.all([
+  parseCollection('content/posts', 'zh'),
+  parseCollection('content/posts/en', 'en'),
+]);
+linkTranslations(zhEntries, enEntries);
+
+for (const entry of zhEntries) {
   await writeFile(
-    `${output}/posts/${data.slug}.json`,
-    JSON.stringify({ ...metadata, html, toc, faq })
+    `${output}/posts/${entry.metadata.slug}.json`,
+    JSON.stringify({
+      ...entry.metadata,
+      html: entry.html,
+      toc: entry.toc,
+      faq: entry.faq,
+    })
   );
 }
-posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-await writeFile(`${output}/posts.json`, JSON.stringify(posts));
-console.log(`Compiled ${posts.length} Markdown posts.`);
+for (const entry of enEntries) {
+  await writeFile(
+    `${output}/posts-en/${entry.metadata.slug}.json`,
+    JSON.stringify({
+      ...entry.metadata,
+      html: entry.html,
+      toc: entry.toc,
+      faq: entry.faq,
+    })
+  );
+}
+
+await writeFile(
+  `${output}/posts.json`,
+  JSON.stringify(zhEntries.map((entry) => entry.metadata))
+);
+await writeFile(
+  `${output}/posts-en.json`,
+  JSON.stringify(enEntries.map((entry) => entry.metadata))
+);
+console.log(
+  `Compiled ${zhEntries.length} zh posts and ${enEntries.length} en posts.`
+);

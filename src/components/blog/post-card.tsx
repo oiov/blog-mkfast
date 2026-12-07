@@ -1,11 +1,13 @@
 import { ViewCount } from '@/components/blog/article-views';
-import { formatDate, type Post } from '@/lib/content';
+import { formatDate, type Post, postPath } from '@/lib/content';
 export function PostCard({ post, views }: { post: Post; views?: number }) {
+  const href = postPath(post);
+  const isEn = post.locale === 'en';
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-surface shadow-brutal transition-transform hover:-translate-y-1">
       <div className="relative border-b-2 border-ink">
         <a
-          href={`/blog/${post.slug}`}
+          href={href}
           className="block aspect-[16/9] overflow-hidden bg-muted"
           tabIndex={-1}
           aria-label={post.title}
@@ -36,7 +38,7 @@ export function PostCard({ post, views }: { post: Post; views?: number }) {
       </div>
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-black leading-snug">
-          <a href={`/blog/${post.slug}`} className="hover:underline">
+          <a href={href} className="hover:underline">
             {post.title}
           </a>
         </h3>
@@ -45,10 +47,14 @@ export function PostCard({ post, views }: { post: Post; views?: number }) {
         </p>
         <p className="mt-auto flex flex-wrap justify-between gap-3 pt-6 text-xs text-muted-foreground">
           <time dateTime={post.publishedAt}>
-            {formatDate(post.publishedAt)}
+            {formatDate(post.publishedAt, isEn ? 'en-US' : 'zh-CN')}
           </time>
-          <ViewCount views={views} />
-          <span>{post.readingTime} 分钟阅读</span>
+          <ViewCount views={views} locale={post.locale} />
+          <span>
+            {isEn
+              ? `${post.readingTime} min read`
+              : `${post.readingTime} 分钟阅读`}
+          </span>
         </p>
       </div>
     </article>

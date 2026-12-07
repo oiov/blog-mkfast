@@ -2,7 +2,7 @@ import { PostCard } from '@/components/blog/post-card';
 import { Container } from '@/components/layout/container';
 import { ButtonLink } from '@/components/ui/button-link';
 import type { ArticleViewCounts } from '@/lib/article-views';
-import { allPosts } from '@/lib/content';
+import { allEnPosts, allPosts, postViewKey } from '@/lib/content';
 import type { AppLocale } from '@/lib/locale';
 import * as m from '@/locale/paraglide/messages';
 import projects from '../../../content/projects.json';
@@ -14,8 +14,11 @@ export function HomePage({
   views: ArticleViewCounts;
 }) {
   const zh = locale === 'zh';
-  const latestPosts = allPosts.slice(0, 6);
-  const remainingPosts = allPosts.length - latestPosts.length;
+  const activePosts = zh || allEnPosts.length === 0 ? allPosts : allEnPosts;
+  const blogPath = zh ? '/blog' : '/en/blog';
+  const feedPath = zh ? '/feed.xml' : '/en/feed.xml';
+  const latestPosts = activePosts.slice(0, 6);
+  const remainingPosts = activePosts.length - latestPosts.length;
   return (
     <main id="main-content">
       <section className="overflow-hidden border-b-2 border-ink">
@@ -37,7 +40,7 @@ export function HomePage({
                 : 'I’m Oiov, a frontend developer who enjoys photography, open source, and making useful things. These are my projects, experiments, and notes.'}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <ButtonLink href="/blog">
+              <ButtonLink href={blogPath}>
                 {zh ? '翻翻我的笔记' : 'Read my notes'}
               </ButtonLink>
               <ButtonLink href="/projects" variant="plain">
@@ -48,8 +51,12 @@ export function HomePage({
               <a href="https://github.com/oiov">GitHub</a>
               <a href="https://x.com/yesmoree">X / Twitter</a>
               <a href="mailto:hello@oiov.dev">Email</a>
-              <a href="/feed.xml">RSS</a>
-              <a href="https://afdian.com/a/oiovdev">爱发电</a>
+              <a href={feedPath}>RSS</a>
+              {zh ? (
+                <a href="https://afdian.com/a/oiovdev">爱发电</a>
+              ) : (
+                <a href="/blog">中文笔记</a>
+              )}
             </div>
           </div>
           <div className="hero-board relative mx-auto w-full max-w-md rotate-2 rounded-xl border-2 border-ink bg-cyan p-7 text-ink shadow-brutal-lg sm:p-10">
@@ -74,12 +81,12 @@ export function HomePage({
             </p>
             <div className="mt-10 grid grid-cols-2 gap-4">
               <a
-                href="/blog"
+                href={blogPath}
                 className="rounded-lg border-2 border-ink bg-paper p-4 shadow-brutal-xs"
               >
-                <strong className="block text-4xl">{allPosts.length}</strong>
+                <strong className="block text-4xl">{activePosts.length}</strong>
                 <span className="text-sm font-bold">
-                  {zh ? '篇实践笔记' : 'published notes'}
+                  {zh ? '篇实践笔记' : 'English guides'}
                 </span>
               </a>
               <a
@@ -109,7 +116,7 @@ export function HomePage({
             </h2>
           </div>
           <a
-            href="/blog"
+            href={blogPath}
             className="shrink-0 font-bold underline underline-offset-4"
           >
             {zh ? '全部笔记' : 'All notes'}
@@ -117,7 +124,11 @@ export function HomePage({
         </div>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {latestPosts.map((post) => (
-            <PostCard key={post.slug} post={post} views={views[post.slug]} />
+            <PostCard
+              key={postViewKey(post)}
+              post={post}
+              views={views[postViewKey(post)]}
+            />
           ))}
         </div>
         {remainingPosts > 0 && (
@@ -131,7 +142,7 @@ export function HomePage({
                 { locale }
               )}
             </p>
-            <ButtonLink href="/blog" variant="secondary">
+            <ButtonLink href={blogPath} variant="secondary">
               {m.home_more_notes({}, { locale })}
             </ButtonLink>
           </div>

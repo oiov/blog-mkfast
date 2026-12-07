@@ -8,12 +8,8 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-  type AppLocale,
-  localeMeta,
-  localizedPath,
-  message,
-} from '@/lib/locale';
+import { findLocalizedPathname } from '@/lib/content';
+import { type AppLocale, localeMeta, message } from '@/lib/locale';
 
 function withPrefix(value: string | undefined, prefix: '?' | '#') {
   if (!value) {
@@ -66,11 +62,12 @@ export function LanguageSwitcher({ locale }: { locale: AppLocale }) {
       <DropdownMenuContent aria-label={message('language_label', locale)}>
         {(['en', 'zh'] as const).map((option) => {
           const current = option === locale;
+          const targetPath = findLocalizedPathname(location.pathname, option);
           return (
             <DropdownMenuLinkItem
               key={option}
               data-locale={option}
-              href={`${localizedPath(option)}${suffix}`}
+              href={`${targetPath}${suffix}`}
               aria-current={current ? 'page' : undefined}
             >
               <span className="w-7 text-xs font-black uppercase">

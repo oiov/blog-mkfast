@@ -37,7 +37,7 @@
 - **专题枢纽与双向内链**：每篇文章至少归属 1 个核心分类（对应 `/blog/category/<slug>` 专题枢纽页）。正文在自然语境下加入 2–4 条指向站内相关文章（`/blog/<slug>`）的描述性锚文本链接，并优先在 1 篇已有高权旧文或同主题入口文中补充回链，避免孤岛页。
 - **低质量/非核心推广页控制**：与技术/工具主题无关的纯推广或临时活动页，可在 frontmatter 显式设置 `"noindex": true`，保留直链访问但退出 sitemap 与相关推荐，避免稀释整站主题权重。
 
-目前文章共用中文 `/blog/<slug>` 路由；英文介绍页 `/en` 不等于有英文文章路由。canonical、BlogPosting、FAQPage、BreadcrumbList、OG、RSS、sitemap 和 `/llms.txt` 由站点代码生成，写作维护元信息和内容。
+目前站点已支持中英双语文章路由：中文文章放在 `content/posts/<slug>.md`（路由 `/blog/<slug>`，RSS `/feed.xml`），英文指南放在 `content/posts/en/<slug>.md`（路由 `/en/blog/<slug>`，RSS `/en/feed.xml`）。只要中英文文章使用相同 `slug`（或通过 frontmatter 的 `translationSlug` 指定），构建期会自动配对并在页面头部注入双向 `hreflang`（`zh-CN` / `en` / `x-default`）及中英文互切链接。canonical、BlogPosting、FAQPage、BreadcrumbList、OG（中文 `/og.png`、英文 `/og-en.png`）、RSS、sitemap 和 `/llms.txt` 均由站点代码自动生成，写作维护元信息和内容即可。
 
 ## 更新与复查
 

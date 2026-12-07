@@ -10,7 +10,20 @@ export const Route = createFileRoute('/blog/')({
       '我的笔记',
       'Oiov 的开发笔记、实用教程与折腾记录。',
       '/blog',
-      getRequestOrigin()
+      getRequestOrigin(),
+      undefined,
+      [
+        { name: '首页', path: '/' },
+        { name: '笔记', path: '/blog' },
+      ],
+      {
+        locale: 'zh',
+        alternates: [
+          { hrefLang: 'zh-CN', path: '/blog' },
+          { hrefLang: 'en', path: '/en/blog' },
+          { hrefLang: 'x-default', path: '/blog' },
+        ],
+      }
     ),
   component: () => <PostList views={Route.useLoaderData()} />,
 });

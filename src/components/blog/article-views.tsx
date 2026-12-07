@@ -1,18 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
+import type { AppLocale } from '@/lib/locale';
 
-export function ViewCount({ views }: { views?: number }) {
+export function ViewCount({
+  views,
+  locale = 'zh',
+}: {
+  views?: number;
+  locale?: AppLocale;
+}) {
   if (views === undefined) return null;
   return (
-    <span data-view-count={views}>{views.toLocaleString('zh-CN')} 次阅读</span>
+    <span data-view-count={views}>
+      {locale === 'en'
+        ? `${views.toLocaleString('en-US')} views`
+        : `${views.toLocaleString('zh-CN')} 次阅读`}
+    </span>
   );
 }
 
 export function ArticleViews({
   slug,
   initialViews,
+  locale = 'zh',
 }: {
   slug: string;
   initialViews?: number;
+  locale?: AppLocale;
 }) {
   const [views, setViews] = useState(initialViews);
   const sent = useRef(false);
@@ -35,5 +48,5 @@ export function ArticleViews({
     }
     void record();
   }, [slug]);
-  return <ViewCount views={views} />;
+  return <ViewCount views={views} locale={locale} />;
 }

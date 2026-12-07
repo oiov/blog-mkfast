@@ -41,7 +41,17 @@ export const Route = createFileRoute('/blog/$slug')({
                 ]
               : []),
             { name: post.title, path: `/blog/${post.slug}` },
-          ]
+          ],
+          {
+            locale: 'zh',
+            alternates: post.translationSlug
+              ? [
+                  { hrefLang: 'zh-CN', path: `/blog/${post.slug}` },
+                  { hrefLang: 'en', path: `/en/blog/${post.translationSlug}` },
+                  { hrefLang: 'x-default', path: `/blog/${post.slug}` },
+                ]
+              : undefined,
+          }
         )
       : {},
   component: PostPage,
@@ -112,6 +122,15 @@ function PostPage() {
             slug={post.slug}
             initialViews={post.views}
           />
+          {post.translationSlug && (
+            <a
+              href={`/en/blog/${post.translationSlug}`}
+              hrefLang="en"
+              className="font-bold text-foreground underline underline-offset-4 hover:text-orange"
+            >
+              Read in English →
+            </a>
+          )}
         </p>
         {post.cover && (
           <img

@@ -22,6 +22,10 @@ export function Header({ locale }: { locale: AppLocale }) {
     window.addEventListener('hashchange', close);
     return () => window.removeEventListener('hashchange', close);
   }, []);
+  const navItems = websiteConfig.navigation.map((item) => ({
+    ...item,
+    href: item.id === 'blog' && locale === 'en' ? '/en/blog' : item.href,
+  }));
 
   return (
     <header
@@ -47,7 +51,7 @@ export function Header({ locale }: { locale: AppLocale }) {
           </a>
 
           <div className="hidden items-center gap-1 lg:flex">
-            {websiteConfig.navigation.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
@@ -98,7 +102,7 @@ export function Header({ locale }: { locale: AppLocale }) {
             id="mobile-navigation"
             className="grid gap-2 border-t border-ink/20 py-4 lg:hidden"
           >
-            {websiteConfig.navigation.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}

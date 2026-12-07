@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import projects from '../../content/projects.json' with { type: 'json' };
 import posts from '../../src/generated/posts.json' with { type: 'json' };
+import enPosts from '../../src/generated/posts-en.json' with { type: 'json' };
 
 test('Chinese home, English alternative, theme and Umami', async ({ page }) => {
   const errors: string[] = [];
@@ -159,4 +160,41 @@ test('RSS, sitemap, robots and missing article', async ({ request, page }) => {
   const categoryPage = await page.goto('/blog/category/cloudflare');
   expect(categoryPage?.status()).toBe(200);
   await expect(page.locator('main h1')).toContainText('cloudflare');
+
+  const enFeed = await request.get('/en/feed.xml');
+  expect(enFeed.ok()).toBe(true);
+  expect(await enFeed.text()).toContain('/en/blog/deploy-openwebui');
+
+  expect(sitemapPaths).toEqual(
+    expect.arrayContaining([
+      '/en/blog',
+      ...enPosts.map((post) => `/en/blog/${post.slug}`),
+    ])
+  );
+});
+
+test('English blog archive, article hreflang, and bilingual language switcher', async ({
+  page,
+}) => {
+  await page.goto('/en/blog');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('main article')).toHaveCount(enPosts.length);
+
+  await page.goto('/en/blog/deploy-openwebui');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('main h1')).toContainText('Open WebUI');
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="zh-CN"]')
+  ).toHaveAttribute('href', /\/blog\/deploy-openwebui$/);
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="en"]')
+  ).toHaveAttribute('href', /\/en\/blog\/deploy-openwebui$/);
+
+  await page.locator('[data-slot="language-switcher-trigger"]').click();
+  await page.locator('[data-locale="zh"]').click();
+  await expect(page).toHaveURL(/\/blog\/deploy-openwebui$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="en"]')
+  ).toHaveAttribute('href', /\/en\/blog\/deploy-openwebui$/);
 });

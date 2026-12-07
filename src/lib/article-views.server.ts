@@ -1,14 +1,19 @@
 import { env } from 'cloudflare:workers';
 import posts from '@/generated/posts.json';
+import enPosts from '@/generated/posts-en.json';
 import { incrementArticleView, readArticleViews } from '@/lib/article-views';
 
-const publishedSlugs = new Set(posts.map((post) => post.slug));
+const allViewKeys = [
+  ...(posts as Array<{ slug: string }>).map((post) => post.slug),
+  ...(enPosts as Array<{ slug: string }>).map((post) => `en--${post.slug}`),
+];
+const publishedSlugs = new Set(allViewKeys);
 
 export async function getViewCounts() {
   try {
     const counts = await readArticleViews(env.BLOG_VIEWS);
     return Object.fromEntries(
-      posts.map(({ slug }) => [slug, counts[slug] ?? 0])
+      allViewKeys.map((key) => [key, counts[key] ?? 0])
     );
   } catch (error) {
     console.error('article_views_read_failed', error);

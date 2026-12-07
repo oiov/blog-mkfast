@@ -21,6 +21,11 @@ export interface BreadcrumbItem {
   path: string;
 }
 
+export interface AlternateLink {
+  hrefLang: string;
+  path: string;
+}
+
 const PERSON_SCHEMA = {
   '@type': 'Person',
   name: 'Oiov',
@@ -42,7 +47,10 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
   const title = message('site_title', locale);
   const description = message('site_description', locale);
   const pageUrl = absoluteSiteUrl(path, requestOrigin);
-  const imageUrl = absoluteSiteUrl('/og.png', requestOrigin);
+  const imageUrl = absoluteSiteUrl(
+    locale === 'en' ? '/og-en.png' : '/og.png',
+    requestOrigin
+  );
   return {
     meta: [
       { title },
@@ -54,7 +62,7 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
       { property: 'og:url', content: pageUrl },
       {
         property: 'og:locale',
-        content: localeMeta[locale].hreflang.replace('-', '_'),
+        content: locale === 'en' ? 'en_US' : 'zh_CN',
       },
       { property: 'og:image', content: imageUrl },
       { property: 'og:image:type', content: 'image/png' },
@@ -124,12 +132,18 @@ export function pageHead(
   breadcrumbs?: BreadcrumbItem[],
   options?: {
     noindex?: boolean;
+    locale?: AppLocale;
+    alternates?: AlternateLink[];
   }
 ) {
+  const locale = options?.locale ?? 'zh';
   const url = absoluteSiteUrl(path, requestOrigin);
-  const image = absoluteSiteUrl(post?.cover || '/og.png', requestOrigin);
+  const defaultOg = locale === 'en' ? '/og-en.png' : '/og.png';
+  const image = absoluteSiteUrl(post?.cover || defaultOg, requestOrigin);
   const noindex = Boolean(post?.noindex || options?.noindex);
   const scripts: Array<{ type: string; children: string }> = [];
+  const inLanguage = localeMeta[locale].hreflang;
+  const ogLocale = locale === 'en' ? 'en_US' : 'zh_CN';
 
   if (post) {
     scripts.push({
@@ -156,7 +170,7 @@ export function pageHead(
         ...(post.categories?.length
           ? { articleSection: post.categories[0], keywords: post.categories }
           : {}),
-        inLanguage: 'zh-CN',
+        inLanguage,
       }),
     });
     if (post.faq?.length) {
@@ -205,8 +219,11 @@ export function pageHead(
       { property: 'og:description', content: description },
       { property: 'og:url', content: url },
       { property: 'og:image', content: image },
-      { property: 'og:locale', content: 'zh_CN' },
+      { property: 'og:locale', content: ogLocale },
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: image },
       ...(post
         ? [
             { property: 'article:published_time', content: post.publishedAt },
@@ -214,7 +231,14 @@ export function pageHead(
           ]
         : []),
     ],
-    links: [{ rel: 'canonical', href: url }],
+    links: [
+      { rel: 'canonical', href: url },
+      ...(options?.alternates?.map((alt) => ({
+        rel: 'alternate',
+        hrefLang: alt.hrefLang,
+        href: absoluteSiteUrl(alt.path, requestOrigin),
+      })) ?? []),
+    ],
     scripts,
   };
 }

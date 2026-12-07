@@ -34,7 +34,7 @@ export const Route = createRootRoute({
 });
 
 function currentLocale(pathname: string): AppLocale {
-  return pathname === '/en' ? 'en' : 'zh';
+  return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'zh';
 }
 
 function RootLayout() {

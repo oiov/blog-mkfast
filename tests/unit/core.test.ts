@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { getAllCategories, getRelatedPosts } from '@/lib/categories';
-import { allPosts } from '@/lib/content';
+import {
+  allEnPosts,
+  allPosts,
+  findLocalizedPathname,
+  postPath,
+  postViewKey,
+} from '@/lib/content';
 import { localeMeta, localizedPath } from '@/lib/locale';
 import {
   resolveCanonicalRedirect,
@@ -50,6 +56,14 @@ describe('blog metadata and feeds', () => {
     expect(homeHead('zh', 'https://preview.example').links[0].href).toBe(
       'https://blog.example/'
     );
+    expect(homeHead('zh', 'https://preview.example').meta).toContainEqual({
+      property: 'og:image',
+      content: 'https://blog.example/og.png',
+    });
+    expect(homeHead('en', 'https://preview.example').meta).toContainEqual({
+      property: 'og:image',
+      content: 'https://blog.example/og-en.png',
+    });
   });
   it('uses escaped XML for feeds and sitemap values', () => {
     expect(escapeXml('a&b<c>"\'')).toBe('a&amp;b&lt;c&gt;&quot;&apos;');
@@ -145,6 +159,62 @@ describe('blog metadata and feeds', () => {
     expect(compiled.html).toContain(`id="${compiled.toc[0].id}"`);
     expect(compiled.html).not.toMatch(
       /<a[^>]+href="\/blog\/[^"]+"[^>]+rel="noopener noreferrer"/
+    );
+  });
+
+  it('compiles bilingual English guides with automatic hreflang pairing and route switching', () => {
+    expect(allEnPosts.length).toBeGreaterThanOrEqual(9);
+    const openWebUiEn = allEnPosts.find(
+      (post) => post.slug === 'deploy-openwebui'
+    );
+    expect(openWebUiEn).toBeDefined();
+    if (!openWebUiEn) throw new Error('Expected deploy-openwebui English post');
+    expect(openWebUiEn.translationSlug).toBe('deploy-openwebui');
+    expect(postPath(openWebUiEn)).toBe('/en/blog/deploy-openwebui');
+    expect(postViewKey(openWebUiEn)).toBe('en--deploy-openwebui');
+
+    expect(findLocalizedPathname('/blog/deploy-openwebui', 'en')).toBe(
+      '/en/blog/deploy-openwebui'
+    );
+    expect(findLocalizedPathname('/en/blog/deploy-openwebui', 'zh')).toBe(
+      '/blog/deploy-openwebui'
+    );
+    expect(findLocalizedPathname('/blog', 'en')).toBe('/en/blog');
+    expect(findLocalizedPathname('/en/blog', 'zh')).toBe('/blog');
+
+    const enHead = pageHead(
+      openWebUiEn.title,
+      openWebUiEn.description,
+      '/en/blog/deploy-openwebui',
+      'https://preview.example',
+      openWebUiEn,
+      undefined,
+      {
+        locale: 'en',
+        alternates: [
+          { hrefLang: 'en', path: '/en/blog/deploy-openwebui' },
+          { hrefLang: 'zh-CN', path: '/blog/deploy-openwebui' },
+          { hrefLang: 'x-default', path: '/blog/deploy-openwebui' },
+        ],
+      }
+    );
+    expect(enHead.meta).toContainEqual({
+      property: 'og:locale',
+      content: 'en_US',
+    });
+    expect(enHead.links).toEqual(
+      expect.arrayContaining([
+        {
+          rel: 'alternate',
+          hrefLang: 'en',
+          href: 'https://blog.example/en/blog/deploy-openwebui',
+        },
+        {
+          rel: 'alternate',
+          hrefLang: 'zh-CN',
+          href: 'https://blog.example/blog/deploy-openwebui',
+        },
+      ])
     );
   });
 });

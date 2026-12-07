@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { getIndexableCategories } from '@/lib/categories';
-import { allPosts } from '@/lib/content';
+import { allEnPosts, allPosts } from '@/lib/content';
 import { siteOrigin } from '@/lib/seo';
 import { escapeXml } from '@/lib/xml';
 export const Route = createFileRoute('/sitemap.xml')({
@@ -8,9 +8,14 @@ export const Route = createFileRoute('/sitemap.xml')({
     handlers: {
       GET: ({ request }) => {
         const origin = siteOrigin(new URL(request.url).origin);
-        const pages = ['/', '/en', '/blog', '/projects', '/guestbook'].map(
-          (path) => `<url><loc>${escapeXml(origin + path)}</loc></url>`
-        );
+        const pages = [
+          '/',
+          '/en',
+          '/blog',
+          '/en/blog',
+          '/projects',
+          '/guestbook',
+        ].map((path) => `<url><loc>${escapeXml(origin + path)}</loc></url>`);
         pages.push(
           ...getIndexableCategories().map(
             (category) =>
@@ -23,6 +28,14 @@ export const Route = createFileRoute('/sitemap.xml')({
             .map(
               (post) =>
                 `<url><loc>${escapeXml(`${origin}/blog/${post.slug}`)}</loc><lastmod>${post.updatedAt}</lastmod></url>`
+            )
+        );
+        pages.push(
+          ...allEnPosts
+            .filter((post) => !post.noindex)
+            .map(
+              (post) =>
+                `<url><loc>${escapeXml(`${origin}/en/blog/${post.slug}`)}</loc><lastmod>${post.updatedAt}</lastmod></url>`
             )
         );
         return new Response(

@@ -1,14 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { commentsConfig } from '@/config/comments';
+import type { AppLocale } from '@/lib/locale';
 
 export function Comments({
   path,
   guestbook = false,
+  locale = 'zh',
 }: {
   path: string;
   guestbook?: boolean;
+  locale?: AppLocale;
 }) {
   const ref = useRef<HTMLElement>(null);
+  const isEn = locale === 'en';
   useEffect(() => {
     const container = ref.current;
     if (!container) return;
@@ -30,7 +34,7 @@ export function Comments({
       'data-theme': document.documentElement.classList.contains('dark')
         ? 'dark'
         : 'light',
-      'data-lang': 'zh-CN',
+      'data-lang': isEn ? 'en' : 'zh-CN',
       'data-loading': 'lazy',
     };
     for (const [key, value] of Object.entries(attributes))
@@ -61,21 +65,35 @@ export function Comments({
       observer.disconnect();
       container.replaceChildren();
     };
-  }, [path]);
+  }, [path, isEn]);
   return (
     <section
       id="comments"
       className="mt-14 border-t-2 border-foreground/20 pt-10"
     >
       <h2 className="mb-3 text-2xl font-black">
-        {guestbook ? '来聊聊吧' : '一起聊聊'}
+        {isEn
+          ? guestbook
+            ? 'Say hello'
+            : 'Discussion'
+          : guestbook
+            ? '来聊聊吧'
+            : '一起聊聊'}
       </h2>
       <p className="mb-7 text-sm leading-7 text-muted-foreground">
-        通过 GitHub 登录后参与讨论，评论保存在本站仓库的 Discussions 中。
+        {isEn
+          ? 'Sign in with GitHub to leave a comment. Comments are stored in this site’s GitHub Discussions.'
+          : '通过 GitHub 登录后参与讨论，评论保存在本站仓库的 Discussions 中。'}
       </p>
-      <section ref={ref} className="min-h-48" aria-label="GitHub 评论区" />
+      <section
+        ref={ref}
+        className="min-h-48"
+        aria-label={isEn ? 'GitHub comments' : 'GitHub 评论区'}
+      />
       <noscript>
-        请启用 JavaScript，或前往 GitHub Discussions 参与讨论。
+        {isEn
+          ? 'Enable JavaScript or join the discussion on GitHub Discussions.'
+          : '请启用 JavaScript，或前往 GitHub Discussions 参与讨论。'}
       </noscript>
       <a
         href={`https://github.com/${commentsConfig.repo}/discussions`}
@@ -83,7 +101,7 @@ export function Comments({
         rel="noreferrer"
         className="mt-4 inline-block text-sm font-bold underline underline-offset-4"
       >
-        在 GitHub 中打开讨论
+        {isEn ? 'Open on GitHub Discussions' : '在 GitHub 中打开讨论'}
       </a>
     </section>
   );

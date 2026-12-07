@@ -4,7 +4,7 @@
 
 ## 文章文件
 
-`content/posts/<slug>.md` 使用标准 Markdown 与 YAML/JSON frontmatter。沿用现有文件中的 JSON 写法即可：
+中文文章放在 `content/posts/<slug>.md`（对应 `/blog/<slug>`），英文文章放在 `content/posts/en/<slug>.md`（对应 `/en/blog/<slug>`）。均使用标准 Markdown 与 YAML/JSON frontmatter，沿用现有文件中的 JSON 写法即可：
 
 ```markdown
 ---
@@ -28,13 +28,13 @@
 正文从这里开始。
 ```
 
-示例日期在创建时替换为实际日期。解析器要求 `title`、`slug`、`description`、`publishedAt` 为字符串；slug 唯一且符合 `[a-zA-Z0-9_-]+`。可选字段：`faq`（`{ question, answer }[]`，页面自动渲染问答区块并注入 `FAQPage` JSON-LD）、`noindex`（布尔值，设为 `true` 时输出 `noindex, follow` 并移出 sitemap 与相关推荐）。新文使用易读的英文小写连字符 slug，已发布地址保持原样。
+示例日期在创建时替换为实际日期。解析器要求 `title`、`slug`、`description`、`publishedAt` 为字符串；同语言内 slug 唯一且符合 `[a-zA-Z0-9_-]+`。可选字段：`faq`（`{ question, answer }[]`，页面自动渲染问答区块并注入 `FAQPage` JSON-LD）、`noindex`（布尔值，设为 `true` 时输出 `noindex, follow` 并移出 sitemap 与相关推荐）、`translationSlug`（跨语言 slug 不同时手动指定；slug 相同时构建器会自动完成中英互链和 `hreflang` 输出）。新文使用易读的英文小写连字符 slug，已发布地址保持原样。
 
 当前 `draft: true` 或未来的 `publishedAt` 会让文章从发布列表中跳过。用户要草稿时用 `draft: true`，校验必填字段；要本地完成的发布稿时按实际时间填写并确认进入生成列表。
 
 正文渲染器使用 marked 和 sanitize-html，会自动为 `##` / `###` 标题生成锚点 ID 和目录（不少于 3 个小标题时显示），并仅为站外链接添加 `rel="noopener noreferrer"`（站内 `/blog/*` 链接保持干净内链）。按标准 Markdown 写代码块、图片、链接与表格。正文标题从 `##` 开始，页面已渲染标题、简介与封面。使用 `cover` 后，正文在确有需要时再引用该图。
 
-更新旧文保留原 `publishedAt`、`slug`、`sanityId` 及其他迁移元信息，只更新本次有关内容与 `updatedAt`。分类优先沿用已有称呼。中文文章直接写一份 Markdown；其他语言按当次需求与已实现路由处理。
+更新旧文保留原 `publishedAt`、`slug`、`sanityId` 及其他迁移元信息，只更新本次有关内容与 `updatedAt`。分类优先沿用已有称呼。高搜索潜力的自托管/Cloudflare/开发工具文章建议同步提供 `content/posts/en/<slug>.md` 英文版（复用现有 WebP 封面图即可），以获取海外英文 Google 自然流量。
 
 ## 资源
 
