@@ -298,6 +298,12 @@ site:sspai.com/post 产品名 入门 / 工作流
   - **U02 `/blog/deploy-umami-with-vercel-and-supabase`**：`umami-software/umami` `v3.5.1`（2026-12-02）README、`running-on-vercel` 与 `running-on-supabase` 文档，核实 Node 20.19+/22 LTS、PostgreSQL 12.14+、`APP_SECRET`（替代 `HASH_SALT`）以及 `v3.2.0+` 双连接串 `DATABASE_URL`（6543）+ `DIRECT_DATABASE_URL`（5432）。
 - 验证与上线：本地 `pnpm check`（35 篇文章、Biome、83 locale keys、10/10 单元测试、TypeScript）、`pnpm build` 与 `pnpm e2e`（11/11 Playwright）全部通过；内容提交 `2ca8a05` 已推送 `origin/main`，`pnpm run deploy` 部署 Worker `oiov-blog` 版本 `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`。2026-12-07 11:03（Asia/Shanghai）核验 6 篇正式文章、`/llms.txt`、`/sitemap.xml`（43 URL，已过滤 3 篇 `noindex` 流量卡/副业旧文）、`/blog/llk` 的 `noindex, follow` 及 WebP/`og.png` 均返回 HTTP 200；通过 OpenSEO `submit_indexnow_urls` 提交 14 个核心 URL。
 
+### P2｜OG 焕新 + 英文双语站上线（`/en/blog/*` + 9 篇核心英文指南）
+
+- 核对日期：2026-12-07（Asia/Shanghai）。完成中英文新版 OG 图（`public/og.png`、`public/og-en.png`，均为 1200×630 优化 RGB PNG，删除旧模板 `public/og.svg`），搭建完整 `/en/blog`、`/en/blog/$slug`、`/en/feed.xml` 双语路由与自动双向 `hreflang`（`en` / `zh-CN` / `x-default`），并同步更新写作技能文档。
+- 首批 9 篇英文指南（复用既有已验证版本与 WebP 封面图，零额外生图开销）：`deploy-openwebui`、`deploy-vmail`、`wr-do-step-by-step-deploy`、`cloudflare-workers-free-tool`、`sink-deploy`、`deploy-umami-with-vercel-and-supabase`、`ffmpeg-video-compress`、`git-worktree-parallel`、`rclone-crypt-restore`。
+- 验证与上线：`pnpm check`（35 篇中文 + 9 篇英文、Biome、83 locale keys、11/11 单元测试、TypeScript）、`pnpm build`、Playwright E2E（13/13 通过）全通过；内容提交 `5094610` 已推送 `origin/main`，`pnpm run deploy` 部署 Worker `oiov-blog` 版本 `86d21b5a-e100-4566-bd9f-55e21ec09af5`。2026-12-07 11:36（Asia/Shanghai）核验 `/og.png`、`/og-en.png`、`/en`、`/en/blog`、9 篇 `/en/blog/*`、`/en/feed.xml`、`/sitemap.xml`（53 URL，含 9 篇英文指南）与 `/llms.txt` 均为 HTTP 200，`/og.svg` 返回 404，中英互链 `hreflang` 与 `og:locale`（`en_US` / `zh_CN`）正确输出；通过 OpenSEO `submit_indexnow_urls` 提交 22 个 URL。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：

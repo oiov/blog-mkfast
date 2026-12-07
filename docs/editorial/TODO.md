@@ -172,5 +172,6 @@
 | 2026-12-06 | P02：跨设备同步开发环境变量与密钥 | https://www.oiov.dev/blog/sync-dev-env-secrets | `cde2682` | 已上线，11:04（北京时间）验证；用户指定加发 |
 | 2026-12-07 | Q38：Workers 免费额度与时间戳小工具 | https://www.oiov.dev/blog/cloudflare-workers-free-tool | `b1412fb` | 已上线，09:41（北京时间）验证 |
 | 2026-12-07 | P1 旧文翻新（U01/U02/U03 + wr.do / vercel-proxy / sink-deploy） | https://www.oiov.dev/blog/deploy-openwebui 等 6 篇 | `2ca8a05` | 已上线，11:03（北京时间）验证；Worker `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`，14 个 URL 已提交 IndexNow |
+| 2026-12-07 | OG 焕新 + P2 英文双语站上线（首批 9 篇核心英文指南） | https://www.oiov.dev/en/blog | `5094610` | 已上线，11:36（北京时间）验证；Worker `86d21b5a-e100-4566-bd9f-55e21ec09af5`，22 个 URL 已提交 IndexNow |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。
