@@ -132,7 +132,7 @@
 - [x] **Q35｜JetBrains 学生优惠申请与续期**：已上线；2026-12-05 按优先排期完成《JetBrains 学生包免费领，续期和毕业后的去处也一起看》。核对官方学生页、申请表、教育协议和毕业折扣，完成封面及桌面/手机预览，`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/jetbrains-student-pack)及封面于北京时间 10:01 验证，内容提交 `2fc6c48`；部署版本与来源见 SOURCES.md 的 Q35 记录。主搜索说法：JetBrains 学生包申请 续期 毕业。
 - [ ] **Q36｜Azure 学生免费资源怎么领，额度用完会怎样**：待核对；核对地区、学校资格、是否绑卡、有效期、升级与费用触发条件，不先写固定金额。
 - [ ] **Q37｜Epic 官方限免怎么领取和确认入库**：待当日活动；只用官方商店活动，记录北京时间截止时间、领取地区和版本，演示素材不涉及登录别人的账号。
-- [ ] **Q38｜Cloudflare Workers 免费额度适合放哪些小工具**：待核对；查当前计费表，区分 Workers、存储、数据库与出网相关服务，给出能核对的使用场景。
+- [x] **Q38｜Cloudflare Workers 免费额度适合放哪些小工具**：已上线；2026-12-07 按优先排期完成《Cloudflare Workers 免费额度，拿来放个自己的小工具》。核对 Static Assets、Workers Free/Paid、KV、D1 与 R2 计费，交付完整时间戳转换页及配置；本地秒/毫秒、零、负数、非法输入与部署 dry-run 通过，完成封面、真实截图及桌面/手机预览。`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/cloudflare-workers-free-tool)及两张图片于北京时间 09:41 验证，内容提交 `b1412fb`；主搜索说法：Cloudflare Workers 免费额度、Workers 静态网站部署。来源、实测范围和部署版本见 SOURCES.md 的 Q38 记录。
 - [x] **Q39｜常用 FFmpeg 命令：裁一段视频、转音频、压缩录屏**：已上线；2026-12-04 作为 Q06 服务不可用时的候补，完成《把视频压小再分享：几条用得上的 FFmpeg 命令》。自制样片验证裁剪、压缩和音轨复制，封面与桌面/手机预览完成，`pnpm check`、`pnpm build` 及 GitHub hosted CI 通过。[正式文章](https://www.oiov.dev/blog/ffmpeg-video-compress)与封面于北京时间 09:56 验证，内容提交 `d0edaf1`、移动端表格调整 `9584e21`；部署版本、来源与实测边界见 SOURCES.md 的 Q39 记录。主搜索说法：FFmpeg 视频压缩。
 - [x] **Q40｜同时改两个功能，用 Git worktree 少切几次分支**：已上线；2026-12-02 完成正文、封面、临时仓库实测和桌面/手机预览，`pnpm check` 与 `pnpm build` 通过。[正式文章](https://www.oiov.dev/blog/git-worktree-parallel)与封面已验证，内容提交 `6578cbc`。主搜索说法：Git worktree 多分支并行开发；部署版本和时间见 SOURCES.md 的 Q40 记录。
 
@@ -170,5 +170,6 @@
 | 2026-12-05 | P01：CCMax AI 小铺订阅商品与购买教程 | https://www.oiov.dev/blog/ccmax-ai-subscription-guide | `67060f7` | 已上线，15:33（北京时间）验证；用户指定加发 |
 | 2026-12-06 | Q14：rclone crypt 加密与恢复 | https://www.oiov.dev/blog/rclone-crypt-restore | `8d5cbf6` | 已上线，10:29（北京时间）验证；Q13 环境未就绪，补位 |
 | 2026-12-06 | P02：跨设备同步开发环境变量与密钥 | https://www.oiov.dev/blog/sync-dev-env-secrets | `cde2682` | 已上线，11:04（北京时间）验证；用户指定加发 |
+| 2026-12-07 | Q38：Workers 免费额度与时间戳小工具 | https://www.oiov.dev/blog/cloudflare-workers-free-tool | `b1412fb` | 已上线，09:41（北京时间）验证 |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。

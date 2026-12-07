@@ -267,6 +267,25 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-06 11:04（Asia/Shanghai），正式标题、正文（DOM 文本 5,399 字符）、七条路线及 canonical `https://www.oiov.dev/blog/sync-dev-env-secrets` 均已核对；封面同源 HEAD 为 HTTP 200、`image/webp`、97,706 bytes，图片已解码加载。正式列表有新文，站内共 34 篇。截图 `/tmp/oiov-dev-secrets-production.png`。
 - 当前状态：已上线；内容提交 `cde26821e77bbca7bf757736494516663f4ac43d` 已推送 `origin/main`；执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `7495fac8-a244-4b6f-94a3-55a3dcc9f68a`。GitHub hosted [CI #47601146994](https://github.com/oiov/blog-mkfast/actions/runs/47601146994) 成功（check/build/e2e）；未启动本地 runner。编辑记录单独提交推送，无需再次部署。
 
+### Q38｜Cloudflare Workers 免费额度，拿来放个自己的小工具
+
+- 核对日期：2026-12-07（Asia/Shanghai），当日尚无已上线文章。按 SELECTION.md 的“免费＋折腾”排期执行 Q38，给希望免费托管开发者小工具的读者一个完整时间戳转换页和最小配置。站内已有 Cloudflare 短链、邮箱、WAF 等文章，没有 Static Assets 额度与轻量工具同题；正文关联已读的 `/blog/sync-dev-env-secrets`，解释外部 API 密钥的存放。
+- 主搜索说法：Cloudflare Workers 免费额度、Workers 静态网站部署。Google 中文查询 `Cloudflare Workers 静态资源 免费 请求`，未设置地区、未限制时间，页面显示 Taiwan / New Taipei City；结果包含免费资源综述、官方计费与工具托管教程。补查 `site:v2ex.com/t/ Workers 静态 请求 免费`，见每日 10 万次预警等讨论标题；打开其中结果时 Google 跳转停在验证页，未取得社区原帖及回复，不把摘要作为事实依据。未取得搜索量、Trends 或 Search Console 数据，没有宣称竞争度或流量增量。
+- 已实际读取的一手资料（保存 Markdown 原文于仓库外 `/tmp/oiov-workers-research/`）：
+  - [Workers 计费](https://developers.cloudflare.com/workers/platform/pricing/)：默认 Free、100,000 请求/天、10ms CPU/次、静态资源请求免费、Paid 账户最低 $5/月及超额计费；还核对当前 Workers Caching 的缓存命中请求计费规则，正文没有把开启该功能后的请求概括成免费静态交付。
+  - [Static Assets 计费与限制](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)及[资产路由](https://developers.cloudflare.com/workers/static-assets/)：默认资源命中不执行 Worker；静态请求免费且不限次数，资产存储无额外费用；`run_worker_first` 会执行 Worker，免费请求用尽时不会自动退回资源交付。
+  - [平台限制](https://developers.cloudflare.com/workers/platform/limits/)：请求上限按账户、UTC 零点重置；免费静态文件 20,000 个/版本、单个 25 MiB；CPU 时间和网络等待时间分开。
+  - [静态网站入门](https://developers.cloudflare.com/workers/static-assets/get-started/)、[Wrangler 配置](https://developers.cloudflare.com/workers/wrangler/configuration/)、[CLI 命令](https://developers.cloudflare.com/workers/wrangler/commands/general/)、[workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)与[兼容日期](https://developers.cloudflare.com/workers/configuration/compatibility-dates/)：核对 assets 目录、无服务端脚本的静态站点、dev/login/deploy 流程和默认子域名。
+  - [Workers 官网](https://workers.cloudflare.com/)：原文明确免费起步无需信用卡。正文限定普通账号的 Workers Free 路线，未声明所有产品开通都免付款信息；没有学生、地区优惠或限时领取活动。域名购买、已有 Paid 账户月费及其他服务另看。
+  - [KV](https://developers.cloudflare.com/kv/platform/pricing/)、[D1](https://developers.cloudflare.com/d1/platform/pricing/)、[R2](https://developers.cloudflare.com/r2/pricing/)：分别核对操作次数、扫描/写入行数、存储量与 A/B 类操作；正文解释计量边界，没有堆叠未经测试的免费全栈套餐。另取 Workers get-started guide 作为账户流程参考。
+- 实测环境与结果：macOS Apple Silicon，Wrangler 4.170.0；仓库外 `/tmp/oiov-workers-demo/`，只有 `public/index.html` 和 `wrangler.jsonc`，配置未添加 `main`、绑定或外部 API。首次把兼容日期设成 2026-12-07，本地 workerd 报只支持到 2026-12-06；改为 2026-12-01 后启动成功，原始错误和修正写入正文。使用本地 Workers 环境与 ego-browser，秒 `1704067200` 和毫秒 `1704067200000` 均输出 UTC `2024-01-01T00:00:00.000Z`、北京时间 08:00；零和负数可转换，非数字及超长整数给出错误提示；390px 视口无横向溢出。静态项目 `wrangler deploy --dry-run` 通过，显示无绑定。
+- 实测范围：本地 Workers 静态资源服务、浏览器转换和部署打包；没有额外创建或部署公开演示 Worker，没有在真实 Free 账户压测配额、启用存储、绑定付款方式或付费升级。文章的云端部署步骤归属官方流程，配额和费用归属当天官方文档；截图明确为本地页面，不写成云端上线实测。
+- 配图：沿用本站脚本及 Nbility `gpt-image-2-5-sunburst`，API quality high，一次生成任务成功。封面 `public/article/cloudflare-workers-free-tool/images/cover.webp`，1536×1024、65,906 bytes；真实本地截图 `demo.png`，1000×700、34,780 bytes，无个人资料。实际解码看图并检查文章页 16:9 裁切；任务状态留在仓库外私有缓存。
+- 本地验证：`pnpm check` 通过（35 篇内容编译、Biome、83 个 locale key、7 项单元测试和 TypeScript）；`pnpm build` 与 `pnpm run deploy` 的最终构建通过。补充无需信用卡来源和精简说明后重新内容编译，最终提交再由 CI 运行 check/build/e2e 全通过。构建只有既有大包与 CSS sourcemap 警告；`git diff --check` 通过。
+- 浏览器验证：ego-browser 完成 1440×1000 桌面和 390×844 手机预览；手机页面 scrollWidth 等于 390，表格与截图显示宽度 350px，长代码在块内滚动。验证文章到密钥同步内链、笔记列表到新文的点击。截图在仓库外 `/tmp/oiov-workers-desktop.png`、`/tmp/oiov-workers-mobile.png`、`/tmp/oiov-workers-mobile-table-final.png`、`/tmp/oiov-workers-mobile-demo-final.png`。
+- 上线验证：2026-12-07 09:41（Asia/Shanghai），正式标题、正文（DOM 文本 5,182 字符）、秒/毫秒示例、无需信用卡说明及 canonical `https://www.oiov.dev/blog/cloudflare-workers-free-tool` 已核对；封面 1536×1024，正文截图自然宽度 1000px，两张图片均已解码加载。同源 HEAD 均为 HTTP 200，分别为 `image/webp`、`image/png`，封面 Content-Length 为 65,906。正式笔记列表已展示新文，站内共 35 篇。截图 `/tmp/oiov-workers-production.png`。
+- 当前状态：已上线；内容提交 `b1412fbd6cc2e97bc99dcc5c9b50168315b74c16` 已推送 `origin/main`；执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `79c75a99-7401-46e1-8c44-fc462b8f7864`。GitHub hosted [CI #47730384476](https://github.com/oiov/blog-mkfast/actions/runs/47730384476) 成功（check/build/e2e）；未启动本地 runner。上线编辑记录单独提交推送，无需再次部署。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
