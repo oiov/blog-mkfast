@@ -286,6 +286,18 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-07 09:41（Asia/Shanghai），正式标题、正文（DOM 文本 5,182 字符）、秒/毫秒示例、无需信用卡说明及 canonical `https://www.oiov.dev/blog/cloudflare-workers-free-tool` 已核对；封面 1536×1024，正文截图自然宽度 1000px，两张图片均已解码加载。同源 HEAD 均为 HTTP 200，分别为 `image/webp`、`image/png`，封面 Content-Length 为 65,906。正式笔记列表已展示新文，站内共 35 篇。截图 `/tmp/oiov-workers-production.png`。
 - 当前状态：已上线；内容提交 `b1412fbd6cc2e97bc99dcc5c9b50168315b74c16` 已推送 `origin/main`；执行 `pnpm run deploy`，Worker `oiov-blog`，版本 `79c75a99-7401-46e1-8c44-fc462b8f7864`。GitHub hosted [CI #47730384476](https://github.com/oiov/blog-mkfast/actions/runs/47730384476) 成功（check/build/e2e）；未启动本地 runner。上线编辑记录单独提交推送，无需再次部署。
 
+### P1｜高 ROI 旧文翻新（U01 / U02 / U03 + wr.do / vercel-proxy / sink-deploy）
+
+- 核对日期：2026-12-07（Asia/Shanghai）。结合 SEO P1 计划，一次性更新 6 篇存量自然流量/近首页核心旧文，并补齐文章目录、结构化 FAQ、`FAQPage` JSON-LD、更新时间展示、双向内链与 WebP 媒体瘦身。
+- 一手资料与版本核对：
+  - **U01 `/blog/deploy-openwebui`**：`open-webui/open-webui` `v0.13.5`（2026-11-25）README、Quick Start、Env Configuration 与 Troubleshooting 文档，核实 `:main`/`:slim`/`:ollama`/`:cuda` 标签与 `uvx --python 3.12 open-webui@latest serve` 启动命令。
+  - **U03 `/blog/deploy-vmail`**：`oiov/vmail` `package.json`（`v3.2.3`）、`README.md`、`CHANGELOG.md`、`docs/UPGRADE.md`、`docs/github-action-tutorial.md`，核实纯 Cloudflare Workers + D1 + SQLite Durable Objects 架构、GitHub Actions Secret/Variable 映射、`ENABLE_OPENAPI` 与发件渠道规则。
+  - **`/blog/wr-do-step-by-step-deploy`**：`oiov/wr.do` `package.json`（`v1.1.8`）、`README.md`、`.env.example`、`docker-compose.yml` 与中文 Quick Start 文档，核实 `BOOTSTRAP_ADMIN_*` 初始化、内置 GeoLite2 公共镜像、`NEXT_PUBLIC_*` 构建期内联限制与 Resend 邮件验证登录在 `v1.1.5` 移除。
+  - **`/blog/vercel-proxy`**：Vercel `rewrites` 配置文档、`oiov/oichat-proxy` `vercel.json` 与 `dig vercel.cdn.yt-blog.top` 当前解析状态，补充 `rewrites` 现代写法、第三方 CNAME 风险提示与 WebSocket/Hobby 边界。
+  - **`/blog/sink-deploy`**：`miantiao-me/Sink` `v0.3.5`（2026-12-06）README 与 `docs.sink.cool/deployment/workers`，核实 Cloudflare Workers（推荐）与 Pages（弃用）、D1 + KV 架构、`DEPLOY_*` 构建期变量与运行时变量区分、首次访问 `Dashboard → Links` 避免 HTTP 423、内置 MCP 与兄弟项目 Slite。
+  - **U02 `/blog/deploy-umami-with-vercel-and-supabase`**：`umami-software/umami` `v3.5.1`（2026-12-02）README、`running-on-vercel` 与 `running-on-supabase` 文档，核实 Node 20.19+/22 LTS、PostgreSQL 12.14+、`APP_SECRET`（替代 `HASH_SALT`）以及 `v3.2.0+` 双连接串 `DATABASE_URL`（6543）+ `DIRECT_DATABASE_URL`（5432）。
+- 验证与上线：本地 `pnpm check`（35 篇文章、Biome、83 locale keys、10/10 单元测试、TypeScript）、`pnpm build` 与 `pnpm e2e`（11/11 Playwright）全部通过；内容提交 `2ca8a05` 已推送 `origin/main`，`pnpm run deploy` 部署 Worker `oiov-blog` 版本 `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`。2026-12-07 11:03（Asia/Shanghai）核验 6 篇正式文章、`/llms.txt`、`/sitemap.xml`（43 URL，已过滤 3 篇 `noindex` 流量卡/副业旧文）、`/blog/llk` 的 `noindex, follow` 及 WebP/`og.png` 均返回 HTTP 200；通过 OpenSEO `submit_indexnow_urls` 提交 14 个核心 URL。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：

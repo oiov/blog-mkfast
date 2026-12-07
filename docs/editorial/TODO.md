@@ -138,9 +138,9 @@
 
 ## 旧文维护
 
-- [ ] **U01｜更新 `/blog/deploy-openwebui`**：核对当前官方部署、持久化、升级与备份，修订旧命令；保留 slug，不重新写一篇相同部署文。
-- [ ] **U02｜更新 `/blog/deploy-umami-with-vercel-and-supabase`**：核对当前版本、数据库要求和平台限制；逐项复查标题中的“免费”是否仍成立。
-- [ ] **U03｜更新 `/blog/deploy-vmail`**：结合当前项目与 Cloudflare Email Service 文档，说明收信/发信能力和现有部署差异；不把模板遗留说明当成当前配置。
+- [x] **U01｜更新 `/blog/deploy-openwebui`**：已上线；2026-12-07 随 SEO P1 核对 `open-webui/open-webui` `v0.13.5` 与官方文档，重写 Docker Compose v2、`:main/:slim/:ollama` 选型、`uvx` 备选、Nginx WebSocket 反代、SQLite 备份重置与平滑更新，补齐结构化 FAQ 与内链。[正式文章](https://www.oiov.dev/blog/deploy-openwebui)于北京时间 11:03 验证，内容提交 `2ca8a05`，Worker 版本 `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`。
+- [x] **U02｜更新 `/blog/deploy-umami-with-vercel-and-supabase`**：已上线；2026-12-07 随 SEO P1 核对 `umami-software/umami` `v3.5.1` 及 Vercel/Supabase 官方部署指南，更新为 `APP_SECRET`、`DATABASE_URL`（6543）+ `DIRECT_DATABASE_URL`（5432）防构建报错方案、同域反代与 Supabase 休眠提醒，补齐 FAQ 与内链。[正式文章](https://www.oiov.dev/blog/deploy-umami-with-vercel-and-supabase)于北京时间 11:03 验证，内容提交 `2ca8a05`，Worker 版本 `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`。
+- [x] **U03｜更新 `/blog/deploy-vmail`**：已上线；2026-12-07 随 SEO P1 核对 `oiov/vmail` `v3.2.3` 仓库、Actions 教程与升级指南，将过时的 Turso + Remix + Vercel 方案完整更新为纯 Cloudflare Workers + D1 + Durable Objects 方案，覆盖 `pnpm setup:check && pnpm deploy`、GitHub Actions、OAuth/发件配置、RESTful API 与选型对比。[正式文章](https://www.oiov.dev/blog/deploy-vmail)于北京时间 11:03 验证，内容提交 `2ca8a05`，Worker 版本 `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`。
 - [ ] **U04｜更新 `/blog/github-tools`**：逐个检查旧工具链接与功能，补入仍可用的官方入口；学生权益独立写 Q11，避免混成大杂烩。
 
 ## 用户指定文章
@@ -171,5 +171,6 @@
 | 2026-12-06 | Q14：rclone crypt 加密与恢复 | https://www.oiov.dev/blog/rclone-crypt-restore | `8d5cbf6` | 已上线，10:29（北京时间）验证；Q13 环境未就绪，补位 |
 | 2026-12-06 | P02：跨设备同步开发环境变量与密钥 | https://www.oiov.dev/blog/sync-dev-env-secrets | `cde2682` | 已上线，11:04（北京时间）验证；用户指定加发 |
 | 2026-12-07 | Q38：Workers 免费额度与时间戳小工具 | https://www.oiov.dev/blog/cloudflare-workers-free-tool | `b1412fb` | 已上线，09:41（北京时间）验证 |
+| 2026-12-07 | P1 旧文翻新（U01/U02/U03 + wr.do / vercel-proxy / sink-deploy） | https://www.oiov.dev/blog/deploy-openwebui 等 6 篇 | `2ca8a05` | 已上线，11:03（北京时间）验证；Worker `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`，14 个 URL 已提交 IndexNow |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。
