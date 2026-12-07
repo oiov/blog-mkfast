@@ -6,7 +6,7 @@
   "publishedAt": "2026-10-17T12:15:38.032Z",
   "updatedAt": "2026-12-07T02:20:00.000Z",
   "categories": ["工具分享"],
-  "cover": "/media/378c9dc1f94a5a24a9df.png",
+  "cover": "/media/378c9dc1f94a5a24a9df.webp",
   "sanityId": "cc8c69b4-f945-4ab3-a7d9-177245468c57"
 }
 ---

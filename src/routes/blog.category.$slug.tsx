@@ -36,7 +36,8 @@ export const Route = createFileRoute('/blog/category/$slug')({
               name: loaderData.category.name,
               path: `/blog/category/${loaderData.category.slug}`,
             },
-          ]
+          ],
+          { noindex: loaderData.posts.every((post) => post.noindex) }
         )
       : {},
   component: CategoryPage,

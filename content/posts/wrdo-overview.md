@@ -9,7 +9,7 @@
     "建站",
     "cloudflare"
   ],
-  "cover": "/media/506ca07284447aefd231.png",
+  "cover": "/media/506ca07284447aefd231.webp",
   "sanityId": "a1245083-db41-49d6-abda-29edfd3107aa"
 }
 ---
@@ -34,3 +34,5 @@ wr.do 上个月经历了百万级短链访客记录，单一链接超10w条访�
 最后家人们，开源且star🫡
 
 https://github.com/oiov/wr.do
+
+想自己部署一套可以看 [手把手部署 WR.DO 教程](/blog/wr-do-step-by-step-deploy)，如果只需要轻量临时邮箱或纯短链也可以对比 [Vmail 部署教程](/blog/deploy-vmail) 与 [Sink 短链部署教程](/blog/sink-deploy)。

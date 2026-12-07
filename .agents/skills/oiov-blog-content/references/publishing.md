@@ -15,18 +15,24 @@
   "publishedAt": "2026-12-01T02:00:00.000Z",
   "updatedAt": "2026-12-01T02:00:00.000Z",
   "categories": ["建站"],
-  "cover": "/article/article-slug/images/cover.webp"
+  "cover": "/article/article-slug/images/cover.webp",
+  "faq": [
+    {
+      "question": "读者常见追问 1",
+      "answer": "直接给出准确、可执行的回答。"
+    }
+  ]
 }
 ---
 
 正文从这里开始。
 ```
 
-示例日期在创建时替换为实际日期。解析器要求 `title`、`slug`、`description`、`publishedAt` 为字符串；slug 唯一且符合 `[a-zA-Z0-9_-]+`。新文使用易读的英文小写连字符 slug，已发布地址保持原样。
+示例日期在创建时替换为实际日期。解析器要求 `title`、`slug`、`description`、`publishedAt` 为字符串；slug 唯一且符合 `[a-zA-Z0-9_-]+`。可选字段：`faq`（`{ question, answer }[]`，页面自动渲染问答区块并注入 `FAQPage` JSON-LD）、`noindex`（布尔值，设为 `true` 时输出 `noindex, follow` 并移出 sitemap 与相关推荐）。新文使用易读的英文小写连字符 slug，已发布地址保持原样。
 
 当前 `draft: true` 或未来的 `publishedAt` 会让文章从发布列表中跳过。用户要草稿时用 `draft: true`，校验必填字段；要本地完成的发布稿时按实际时间填写并确认进入生成列表。
 
-正文渲染器使用 marked 和 sanitize-html。按标准 Markdown 写代码块、图片、链接与表格。正文标题从 `##` 开始，页面已渲染标题、简介与封面。使用 `cover` 后，正文在确有需要时再引用该图。
+正文渲染器使用 marked 和 sanitize-html，会自动为 `##` / `###` 标题生成锚点 ID 和目录（不少于 3 个小标题时显示），并仅为站外链接添加 `rel="noopener noreferrer"`（站内 `/blog/*` 链接保持干净内链）。按标准 Markdown 写代码块、图片、链接与表格。正文标题从 `##` 开始，页面已渲染标题、简介与封面。使用 `cover` 后，正文在确有需要时再引用该图。
 
 更新旧文保留原 `publishedAt`、`slug`、`sanityId` 及其他迁移元信息，只更新本次有关内容与 `updatedAt`。分类优先沿用已有称呼。中文文章直接写一份 Markdown；其他语言按当次需求与已实现路由处理。
 
@@ -52,7 +58,8 @@ API Key、生成任务响应和临时下载地址保存在仓库外的私有目�
 2. 读取远端 main 的最新状态。按普通提交推送到 `origin/main`，不强推、不重置工作区。不在 main 时通过隔离工作树等方式保留用户当前工作；需要合并时保留远端和他人增量。
 3. 加载 `wrangler` 技能，使用现有认证及仓库 `pnpm run deploy`，由项目脚本先构建、再运行 Wrangler。普通 GitHub Actions 保持 hosted，不启动本地 runner；不改域名、账号或凭据配置来完成文章发布。
 4. 打开 `src/config/website.ts` 指定的正式地址，确认新正文、标题、canonical 和封面；资源应成功加载。记录内容提交、Worker 版本与 Asia/Shanghai 上线验证时间。只有这些验证完成后，才在 TODO 勾选并标记已上线。
-5. 回写 TODO、发布表和 SOURCES。上线之后才能知道的提交与部署版本，单独做文档提交并推送 main；只有编辑文档变化时无需再次部署。
+5. 上线验证通过后，调用 OpenSEO `submit_indexnow_urls`（项目 `oiov.dev`）提交本次新发布/大改的文章 URL 及对应分类枢纽页 URL；若属核心增长词，同步记录到 Rank Tracker 或交付说明的 T+14/T+28 复查项。
+6. 回写 TODO、发布表和 SOURCES。上线之后才能知道的提交与部署版本，单独做文档提交并推送 main；只有编辑文档变化时无需再次部署。
 
 推送或部署失败时先查实际状态；结果不明的部署先查询现有部署记录，避免重复操作。远端冲突可在保留他人改动的前提下解决；认证、权限或无法判断归属的改动确实阻塞时报告具体原因，保留实际进度，不标为已上线。
 

@@ -6,7 +6,7 @@
   "publishedAt": "2023-06-30T12:00:00.000Z",
   "updatedAt": "2024-06-30T12:27:44Z",
   "categories": ["人工智能"],
-  "cover": "/media/84f9cb281dd90bc54ccf.png",
+  "cover": "/media/84f9cb281dd90bc54ccf.webp",
   "sanityId": "133fb45d-5686-4b91-8405-afd9dabeca2e"
 }
 ---

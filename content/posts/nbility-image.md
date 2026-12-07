@@ -8,7 +8,7 @@
   "categories": [
     "人工智能"
   ],
-  "cover": "/media/650e6e4ffe297411868e.png",
+  "cover": "/media/650e6e4ffe297411868e.webp",
   "sanityId": "3627060c-5ba9-482b-86c9-65a4eb549f2e"
 }
 ---

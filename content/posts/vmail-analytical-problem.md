@@ -23,3 +23,5 @@
 站长认为这些用户并不属于网站的目标用户，因为跳出率居然高达 76%。
 
 该如何来解决或者溯源到底是哪里来的流量呢？🤔
+
+> 相关记录：[Vmail 临时邮箱部署教程](/blog/deploy-vmail) · [用 Vercel 和 Supabase 免费部署 Umami v3 网站统计](/blog/deploy-umami-with-vercel-and-supabase)

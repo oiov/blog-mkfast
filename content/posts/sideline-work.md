@@ -10,7 +10,8 @@
     "副业"
   ],
   "cover": "/media/5315997c6142bcff874d.jpg",
-  "sanityId": "41f8c096-71a5-4a45-90ed-117f1fd714cf"
+  "sanityId": "41f8c096-71a5-4a45-90ed-117f1fd714cf",
+  "noindex": true
 }
 ---
 
@@ -107,7 +108,7 @@
 
 - 工具：阿里的 motionshop
 
-- ![](/media/99785a1725bc79fe29ad.png)
+- ![](/media/99785a1725bc79fe29ad.webp)
 
 </details>
 
@@ -155,7 +156,7 @@
 
 |  |  |  |
 | --- | --- | --- |
-| ![](/media/cbb2cf5049853de888cc.png) | ![](/media/fc6b11d1ca7568ba4a20.png) | ![](/media/5d95ae7d2a1b5c6471c8.png) |
+| ![](/media/cbb2cf5049853de888cc.webp) | ![](/media/fc6b11d1ca7568ba4a20.webp) | ![](/media/5d95ae7d2a1b5c6471c8.png) |
 
 </details>
 
@@ -262,7 +263,7 @@
 
 - 具体收入不知，但是人家弄了（至少）2个号在发，肯定是盈利的。而且短剧现在是热门，赚钱的概率更大。
 
-- ![](/media/0cb854ad8d2db2545162.png)
+- ![](/media/0cb854ad8d2db2545162.webp)
 
 </details>
 

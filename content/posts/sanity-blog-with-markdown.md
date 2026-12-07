@@ -8,7 +8,7 @@
   "categories": [
     "建站"
   ],
-  "cover": "/media/c6d6c131c838af983787.png",
+  "cover": "/media/c6d6c131c838af983787.webp",
   "sanityId": "224944e6-efac-4cdd-beb9-c2bd5f963229"
 }
 ---

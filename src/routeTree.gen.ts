@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ManifestDotwebmanifestRouteImport } from './routes/manifest[.]webmanifest'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -41,6 +42,11 @@ const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
 const GuestbookRoute = GuestbookRouteImport.update({
   id: '/guestbook',
   path: '/guestbook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManifestDotwebmanifestRoute = ManifestDotwebmanifestRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/en': typeof EnRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/guestbook': typeof GuestbookRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/projects': typeof ProjectsRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/en': typeof EnRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/guestbook': typeof GuestbookRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/projects': typeof ProjectsRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/en': typeof EnRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/guestbook': typeof GuestbookRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/manifest.webmanifest': typeof ManifestDotwebmanifestRoute
   '/projects': typeof ProjectsRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -142,6 +151,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/feed.xml'
     | '/guestbook'
+    | '/llms.txt'
     | '/manifest.webmanifest'
     | '/projects'
     | '/robots.txt'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/feed.xml'
     | '/guestbook'
+    | '/llms.txt'
     | '/manifest.webmanifest'
     | '/projects'
     | '/robots.txt'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/en'
     | '/feed.xml'
     | '/guestbook'
+    | '/llms.txt'
     | '/manifest.webmanifest'
     | '/projects'
     | '/robots.txt'
@@ -188,6 +200,7 @@ export interface RootRouteChildren {
   EnRoute: typeof EnRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   GuestbookRoute: typeof GuestbookRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   ManifestDotwebmanifestRoute: typeof ManifestDotwebmanifestRoute
   ProjectsRoute: typeof ProjectsRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/guestbook'
       fullPath: '/guestbook'
       preLoaderRoute: typeof GuestbookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manifest.webmanifest': {
@@ -300,6 +320,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnRoute: EnRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   GuestbookRoute: GuestbookRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   ManifestDotwebmanifestRoute: ManifestDotwebmanifestRoute,
   ProjectsRoute: ProjectsRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

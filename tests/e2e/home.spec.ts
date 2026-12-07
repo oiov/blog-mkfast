@@ -113,9 +113,17 @@ test('RSS, sitemap, robots and missing article', async ({ request, page }) => {
       '/blog',
       '/projects',
       '/guestbook',
-      ...posts.map((post) => `/blog/${post.slug}`),
+      ...posts
+        .filter((post) => !post.noindex)
+        .map((post) => `/blog/${post.slug}`),
     ])
   );
+  for (const hidden of posts.filter((post) => post.noindex)) {
+    expect(sitemapPaths).not.toContain(`/blog/${hidden.slug}`);
+  }
+  const llms = await request.get('/llms.txt');
+  expect(llms.ok()).toBe(true);
+  expect(await llms.text()).toContain('# Oiov');
   const feed = await request.get('/feed.xml');
   expect(feed.ok()).toBe(true);
   const feedPaths = await page.evaluate(

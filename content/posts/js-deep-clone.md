@@ -8,7 +8,7 @@
   "categories": [
     "javascript"
   ],
-  "cover": "/media/0b9026e029bbfbe90057.png",
+  "cover": "/media/0b9026e029bbfbe90057.webp",
   "sanityId": "f9525c34-9d99-4fc7-b1e5-0aebe8579dbe"
 }
 ---

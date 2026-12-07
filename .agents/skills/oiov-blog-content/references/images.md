@@ -74,3 +74,11 @@ python3 .agents/skills/oiov-blog-content/scripts/generate-article-art.py \
 同一状态目录只运行一个进程。已有图片会被跳过，使用独立目录区分文章。API 生成质量固定 high；CLI `--quality` 调整的是 WebP 编码质量。
 
 生成后解码检查尺寸与文件大小，并实际看图：主题、裁切、文字、关系与正文一致后再引用。状态文件留在私有目录，只交付最终图片、alt 和必要图注。
+
+## 体积与 LCP 预算
+
+图片直接影响移动端 LCP（Largest Contentful Paint）和 Cloudflare Worker 静态资源体积：
+
+- **格式优先 WebP**：封面图和正文截图统一优先 `.webp`（`cwebp -q 82` 或生图脚本默认 WebP 输出）；社交卡片 `/og.png` 保持 1200×630 的优化 PNG。
+- **单图体积上限**：封面图目标 `< 150 KB`，正文高清截图目标 `< 250 KB`；遇到超过 `250 KB` 的 PNG 截图先转 WebP 再入库，不直接提交 1 MB 以上的原始 PNG。
+- **准确 alt**：每张图写具体、描述画面的 `alt` 文本（不要留空或写“图片”），有助于图片搜索和无障碍阅读。

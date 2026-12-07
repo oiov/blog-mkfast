@@ -9,7 +9,7 @@
     "建站",
     "cloudflare"
   ],
-  "cover": "/media/d1a2b118e8e0f946b4e0.png",
+  "cover": "/media/d1a2b118e8e0f946b4e0.webp",
   "sanityId": "37e76621-ef6d-493b-9395-9abb41756f79"
 }
 ---
@@ -61,3 +61,5 @@
 #### 🔒 安全特性
 - **传输加密** - 所有数据传输采用 HTTPS 加密
 - **访问控制** - 支持私有、团队、公开等不同访问权限
+
+完整自托管步骤请参考 [手把手部署 WR.DO 教程](/blog/wr-do-step-by-step-deploy)。

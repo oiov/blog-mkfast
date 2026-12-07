@@ -6,7 +6,7 @@
   "publishedAt": "2026-05-26T02:33:23.053Z",
   "updatedAt": "2026-07-15T07:38:41Z",
   "categories": ["人工智能"],
-  "cover": "/media/7c5c38b560dc55e7f3be.png",
+  "cover": "/media/7c5c38b560dc55e7f3be.webp",
   "sanityId": "6ea6cef8-e0ff-4713-9843-f5f3431c5714"
 }
 ---
@@ -27,7 +27,7 @@
 
 ---
 
-![封面图：niku 在服务器机房里介绍 Hermes Agent，旁边有终端窗口和 API token 面板](/media/636ecb4c01c03f319d0a.png)
+![封面图：niku 在服务器机房里介绍 Hermes Agent，旁边有终端窗口和 API token 面板](/media/636ecb4c01c03f319d0a.webp)
 
 ---
 
@@ -219,7 +219,7 @@ hermes
 
 因为这时候你已经不是在用一个网页聊天机器人了，而是在用一个能接触系统环境的 AI Agent。
 
-![用户在终端里和 Hermes Agent 对话，Agent 正在读取项目文件](/media/1f88a3b0e10394e7b6d8.png)
+![用户在终端里和 Hermes Agent 对话，Agent 正在读取项目文件](/media/1f88a3b0e10394e7b6d8.webp)
 
 ---
 

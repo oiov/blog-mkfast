@@ -100,6 +100,51 @@ describe('blog metadata and feeds', () => {
     if (sample) {
       const related = getRelatedPosts(sample, 3);
       expect(related.every((item) => item.slug !== sample.slug)).toBe(true);
+      expect(related.every((item) => !item.noindex)).toBe(true);
     }
+  });
+
+  it('emits FAQPage JSON-LD, noindex robots meta, and compiled TOC anchors', () => {
+    const head = pageHead(
+      'Open WebUI 部署教程',
+      '自托管部署说明',
+      '/blog/deploy-openwebui',
+      'https://preview.example',
+      {
+        cover: '/media/de302988b19d4f48aa5f.png',
+        publishedAt: '2024-05-29T13:10:00.000Z',
+        updatedAt: '2026-12-07T03:00:00.000Z',
+        faq: [{ question: '如何更新？', answer: '运行 docker compose pull。' }],
+        noindex: true,
+      }
+    );
+    expect(head.meta).toContainEqual({
+      name: 'robots',
+      content: 'noindex, follow',
+    });
+    const schemas = head.scripts.map((item) => JSON.parse(item.children));
+    expect(schemas).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          '@type': 'FAQPage',
+          mainEntity: [
+            expect.objectContaining({
+              '@type': 'Question',
+              name: '如何更新？',
+            }),
+          ],
+        }),
+      ])
+    );
+
+    const compiled = JSON.parse(
+      readFileSync('src/generated/posts/deploy-openwebui.json', 'utf8')
+    );
+    expect(compiled.toc.length).toBeGreaterThanOrEqual(3);
+    expect(compiled.faq.length).toBeGreaterThanOrEqual(3);
+    expect(compiled.html).toContain(`id="${compiled.toc[0].id}"`);
+    expect(compiled.html).not.toMatch(
+      /<a[^>]+href="\/blog\/[^"]+"[^>]+rel="noopener noreferrer"/
+    );
   });
 });

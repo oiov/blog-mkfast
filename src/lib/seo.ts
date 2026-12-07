@@ -1,4 +1,5 @@
 import { websiteConfig } from '@/config/website';
+import type { FaqItem } from '@/lib/content';
 import { type AppLocale, localeMeta, message } from '@/lib/locale';
 
 function withoutTrailingSlash(value: string) {
@@ -57,8 +58,8 @@ export function homeHead(locale: AppLocale, requestOrigin?: string) {
       },
       { property: 'og:image', content: imageUrl },
       { property: 'og:image:type', content: 'image/png' },
-      { property: 'og:image:width', content: '1977' },
-      { property: 'og:image:height', content: '1007' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
       {
         property: 'og:image:alt',
         content: message('social_image_alt', locale),
@@ -117,11 +118,17 @@ export function pageHead(
     publishedAt: string;
     updatedAt: string;
     categories?: string[];
+    faq?: FaqItem[];
+    noindex?: boolean;
   },
-  breadcrumbs?: BreadcrumbItem[]
+  breadcrumbs?: BreadcrumbItem[],
+  options?: {
+    noindex?: boolean;
+  }
 ) {
   const url = absoluteSiteUrl(path, requestOrigin);
   const image = absoluteSiteUrl(post?.cover || '/og.png', requestOrigin);
+  const noindex = Boolean(post?.noindex || options?.noindex);
   const scripts: Array<{ type: string; children: string }> = [];
 
   if (post) {
@@ -152,6 +159,23 @@ export function pageHead(
         inLanguage: 'zh-CN',
       }),
     });
+    if (post.faq?.length) {
+      scripts.push({
+        type: 'application/ld+json',
+        children: serializeJsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: post.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        }),
+      });
+    }
   }
 
   if (breadcrumbs?.length) {
@@ -174,6 +198,7 @@ export function pageHead(
     meta: [
       { title: `${title} | Oiov` },
       { name: 'description', content: description },
+      ...(noindex ? [{ name: 'robots', content: 'noindex, follow' }] : []),
       { property: 'og:type', content: post ? 'article' : 'website' },
       { property: 'og:site_name', content: 'Oiov' },
       { property: 'og:title', content: title },

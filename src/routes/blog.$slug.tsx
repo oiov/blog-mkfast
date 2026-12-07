@@ -49,6 +49,9 @@ export const Route = createFileRoute('/blog/$slug')({
 function PostPage() {
   const post = Route.useLoaderData();
   const primaryCategory = post.categories[0];
+  const publishedLabel = formatDate(post.publishedAt);
+  const updatedLabel = formatDate(post.updatedAt);
+  const showUpdated = updatedLabel !== publishedLabel;
   return (
     <main
       id="main-content"
@@ -97,9 +100,12 @@ function PostPage() {
         </p>
         <p className="mt-5 flex flex-wrap gap-4 text-sm text-muted-foreground">
           <span>Oiov</span>
-          <time dateTime={post.publishedAt}>
-            {formatDate(post.publishedAt)}
-          </time>
+          <time dateTime={post.publishedAt}>{publishedLabel}</time>
+          {showUpdated && (
+            <span>
+              更新于 <time dateTime={post.updatedAt}>{updatedLabel}</time>
+            </span>
+          )}
           <span>{post.readingTime} 分钟阅读</span>
           <ArticleViews
             key={post.slug}
@@ -119,12 +125,64 @@ function PostPage() {
           />
         )}
       </header>
+      {post.toc.length >= 3 && (
+        <details
+          open
+          className="mt-10 rounded-xl border-2 border-ink bg-surface p-5 shadow-brutal-xs"
+        >
+          <summary className="cursor-pointer select-none text-sm font-black tracking-wide">
+            文章目录 ({post.toc.length})
+          </summary>
+          <nav aria-label="文章目录" className="mt-3">
+            <ol className="space-y-1.5 text-sm leading-6">
+              {post.toc.map((item) => (
+                <li
+                  key={item.id}
+                  className={item.level === 3 ? 'pl-4' : 'font-bold'}
+                >
+                  <a
+                    href={`#${item.id}`}
+                    className="text-muted-foreground no-underline hover:text-orange hover:underline"
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      )}
       <article
         className="article-content mt-12"
         aria-label="文章正文"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Content is sanitized at build time.
         dangerouslySetInnerHTML={{ __html: post.html }}
       />
+      {post.faq.length > 0 && (
+        <section
+          aria-labelledby="faq-heading"
+          className="mt-14 rounded-xl border-2 border-ink bg-surface p-6 shadow-brutal-xs sm:p-8"
+        >
+          <h2 id="faq-heading" className="text-2xl font-black">
+            常见问题
+          </h2>
+          <dl className="mt-6 space-y-6">
+            {post.faq.map((item) => (
+              <div
+                key={item.question}
+                className="border-t-2 border-ink/15 pt-5 first:border-t-0 first:pt-0"
+              >
+                <dt className="text-base font-extrabold leading-7">
+                  {item.question}
+                </dt>
+                <dd className="mt-2 text-sm leading-7 text-muted-foreground">
+                  {item.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       {post.relatedPosts.length > 0 && (
         <section
           aria-labelledby="related-posts-heading"

@@ -73,6 +73,17 @@ export function getAllCategories(): CategoryInfo[] {
     .sort((a, b) => b.count - a.count);
 }
 
+export function getIndexableCategories(): CategoryInfo[] {
+  const indexableSet = new Set<string>();
+  for (const post of allPosts) {
+    if (post.noindex) continue;
+    for (const category of post.categories) {
+      indexableSet.add(category);
+    }
+  }
+  return getAllCategories().filter((item) => indexableSet.has(item.name));
+}
+
 export function findCategoryBySlug(slug: string): CategoryInfo | null {
   return getAllCategories().find((item) => item.slug === slug) ?? null;
 }
@@ -84,7 +95,7 @@ export function getPostsByCategory(categoryName: string): Post[] {
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
   const categorySet = new Set(post.categories);
   return allPosts
-    .filter((candidate) => candidate.slug !== post.slug)
+    .filter((candidate) => candidate.slug !== post.slug && !candidate.noindex)
     .map((candidate) => {
       const overlap = candidate.categories.filter((category) =>
         categorySet.has(category)

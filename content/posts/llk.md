@@ -9,7 +9,8 @@
     "流量卡"
   ],
   "cover": "/media/6aa0f4bac263c7e5e0cc.jpg",
-  "sanityId": "def4c098-5d48-4b3f-8237-559f080146dd"
+  "sanityId": "def4c098-5d48-4b3f-8237-559f080146dd",
+  "noindex": true
 }
 ---
 
@@ -76,7 +77,7 @@ https://haokawx.lot-ml.com/h5order/index?pudID=492&userid=475790
 
 自主激活，线上激活链接 [点此处](http://hb.189.cn/pages/webrtcwap/vmalndex.action)
 
-![img](/media/46681b0d47e5bd8dc74e.png)
+![img](/media/46681b0d47e5bd8dc74e.webp)
 
 **运营商禁发地区**：北京市,广西壮族自治区,贵州省,云南省,西藏自治区,新疆维吾尔自治区。**禁发地区不要申请这个套餐，不然不会发出**。
 
