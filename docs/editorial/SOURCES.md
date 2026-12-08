@@ -304,6 +304,23 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 首批 9 篇英文指南（复用既有已验证版本与 WebP 封面图，零额外生图开销）：`deploy-openwebui`、`deploy-vmail`、`wr-do-step-by-step-deploy`、`cloudflare-workers-free-tool`、`sink-deploy`、`deploy-umami-with-vercel-and-supabase`、`ffmpeg-video-compress`、`git-worktree-parallel`、`rclone-crypt-restore`。
 - 验证与上线：`pnpm check`（35 篇中文 + 9 篇英文、Biome、83 locale keys、11/11 单元测试、TypeScript）、`pnpm build`、Playwright E2E（13/13 通过）全通过；内容提交 `5094610` 已推送 `origin/main`，`pnpm run deploy` 部署 Worker `oiov-blog` 版本 `86d21b5a-e100-4566-bd9f-55e21ec09af5`。2026-12-07 11:36（Asia/Shanghai）核验 `/og.png`、`/og-en.png`、`/en`、`/en/blog`、9 篇 `/en/blog/*`、`/en/feed.xml`、`/sitemap.xml`（53 URL，含 9 篇英文指南）与 `/llms.txt` 均为 HTTP 200，`/og.svg` 返回 404，中英互链 `hreflang` 与 `og:locale`（`en_US` / `zh_CN`）正确输出；通过 OpenSEO `submit_indexnow_urls` 提交 22 个 URL。
 
+### Q02｜合并、拆分、压缩 PDF 不用充会员：Stirling PDF 与本地免费方案
+
+- 核对日期：2026-12-08（Asia/Shanghai），按 `SELECTION.md` 12-08「免费工具」槽位完成 Q02（中英双语 `/blog/free-local-pdf-tools` 与 `/en/blog/free-local-pdf-tools`），并同步更新 `/blog/share-tools` 补充反向内链。
+- 主搜索说法与范围：Stirling PDF 本地安装、PDF 合并拆分压缩免费工具；英文对照 `free local pdf merge split compress`、`stirling pdf local`。站内已有 `/blog/share-tools`（提及 AttachReady 浏览器本地预检）与 `/blog/ffmpeg-video-compress`（本地媒体压缩思路），无重叠 PDF 专项教程；正文与内链关联 `/blog/ffmpeg-video-compress`、`/blog/deploy-openwebui`、`/blog/share-tools` 与 `/blog/rclone-crypt-restore`。
+- 一手官方依据（均于 2026-12-08 核验原文且 URL 返回 HTTP 200）：
+  - Stirling PDF (`v3.5.0`, 2026-11-22)：GitHub Releases、官网 Pricing/Docs（Free/Team/Enterprise 全 100+ 手动工具免费、1,000 credits/月仅针对 Automate/Pipelines/AI/REST API/MCP、Free 在 Cloud 限 1 人/自托管最多 5 用户、Open-core 核心 MIT）、Desktop Local Only（`Continue without signing in`，云端工具带云图标禁用）与 Docker Compose / `SECURITY_INITIALLOGIN_*` / `SECURITY_ENABLELOGIN` 环境变量文档。
+  - Poppler（`https://poppler.freedesktop.org/`）与 Ghostscript（`https://ghostscript.com/`、`https://ghostscript.readthedocs.io/en/latest/VectorDevices.html`）：核对 `pdfunite`、`pdfseparate`、`pdftotext`、`pdfimages` 与 `-dPDFSETTINGS=/ebook|/printer|/screen`、`-dColorImageDownsampleThreshold` / `-dGrayImageDownsampleThreshold` 参数含义。
+  - PDF Arranger（`https://github.com/pdfarranger/pdfarranger`，GPL-3.0）与 PDF24 Creator（`https://tools.pdf24.org/en/creator`，官方个人与商业免费离线 Windows 套件）。
+- 实测环境与结果：macOS Apple Silicon，Poppler `24.11.0` + Ghostscript `10.04.0`（实验目录 `/tmp/oiov-pdf-lab/recheck/`，未入仓）。
+  - 混合文档合并/抽页：`merged.pdf`（5 页，2,379,556 B）、`extracted-2-4.pdf`（3 页，1,573,106 B），`pdftotext` 验证文字层完整保留。
+  - `/ebook` 压缩：`merged.pdf` 从 2.27 MiB 降至 `compressed-ebook.pdf` 324,434 B（316.8 KiB，减小 86.4%）。
+  - 200 DPI 扫描件复现与修复：默认 `/ebook` 因 `ColorImageDownsampleThreshold=1.5`（触发门槛 `150 × 1.5 = 225 DPI`）未降采样，体积反而略增；加上 `-dColorImageDownsampleThreshold=1.0 -dGrayImageDownsampleThreshold=1.0` 后，`scan-200dpi-th1.pdf` 降至 275,632 B（压降 63.4%），`pdfimages -list` 确认图像降采样至 `1240×1753`（150 DPI）。
+- 实测边界：本机 Docker daemon 与 Java 25 未运行，Stirling PDF 桌面 Local Only 与 Docker 自托管的环境变量、权限及免费额度均严格归属 2026-12-08 官方文档，不写成实际容器运行观察。
+- 配图：调用 Nbility `gpt-image-2-5-sunburst` 生成 `public/article/free-local-pdf-tools/images/cover.webp`（`1536×1024`，78,516 bytes），实际看图确认无文字、无 Logo、居中安全且适配 16:9 裁切。
+- 本地与浏览器验证：`pnpm content:build`（36 篇中文 + 10 篇英文）、`pnpm check`（Biome、83 locale keys、11/11 单元测试、TypeScript）、`pnpm build` 与 `git diff --check` 全部通过；ego-browser 验证 `1440×1000` 桌面与 `390×844` 手机布局，无横向溢出，TOC/FAQ/`FAQPage` JSON-LD/`hreflang`/内链与封面渲染正常。
+- 上线验证与 IndexNow：2026-12-08 10:06（Asia/Shanghai）。正式页 `https://www.oiov.dev/blog/free-local-pdf-tools`、`https://www.oiov.dev/en/blog/free-local-pdf-tools`、`/blog`、`/blog/share-tools`、`/sitemap.xml` 与封面 `https://www.oiov.dev/article/free-local-pdf-tools/images/cover.webp`（`HTTP 200`、`image/webp`、1536×1024）均已验证。内容提交 `dcf0e0a`，`pnpm run deploy` 部署 Worker `oiov-blog` 版本 `ba911d3c-1185-4133-89c8-82b3f11e4b8e`；已通过 OpenSEO `submit_indexnow_urls` 提交 4 个 URL（`submitted`）。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
