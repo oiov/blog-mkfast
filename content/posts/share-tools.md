@@ -4,7 +4,7 @@
   "slug": "share-tools",
   "description": "分享几个日常顺手的在线与开源效率工具，包含 Keep Video 视频字幕下载、AttachReady 图片与 PDF 附件预检压缩等。",
   "publishedAt": "2026-10-17T12:15:38.032Z",
-  "updatedAt": "2026-12-07T02:20:00.000Z",
+  "updatedAt": "2026-12-08T01:49:00.000Z",
   "categories": ["工具分享"],
   "cover": "/media/378c9dc1f94a5a24a9df.webp",
   "sanityId": "cc8c69b4-f945-4ab3-a7d9-177245468c57"
@@ -31,6 +31,8 @@ AttachReady 围绕在线提交前的附件准备提供图片与 PDF 工具。先
 图片压缩、PDF 工具、文件预检、格式转换、在线工具、API、MCP
 
 Website: https://attachready.com/zh/; Try online: https://attachready.com/zh/tools/compress-image-to-200kb
+
+如果处理的是合同、证件这类敏感 PDF，想全程离线完成合并、拆分与降采样压缩，可以看另一篇整理好的[本地免费 PDF 工具方案](/blog/free-local-pdf-tools)。
 
 ### CCMax
 
