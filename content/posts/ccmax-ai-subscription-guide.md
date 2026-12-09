@@ -4,7 +4,7 @@
   "slug": "ccmax-ai-subscription-guide",
   "description": "介绍我做的 CCMax AI 小铺：ChatGPT Plus、Pro 和 Claude Pro 代充商品怎么选，付款后如何领取卡密、自助激活，以及已有订阅、渠道和质保的区别。",
   "publishedAt": "2026-12-05T07:21:41.693Z",
-  "updatedAt": "2026-12-05T07:21:41.693Z",
+  "updatedAt": "2026-12-09T12:40:27.000Z",
   "categories": ["人工智能", "工具分享"],
   "cover": "/article/ccmax-ai-subscription-guide/images/cover.webp"
 }
@@ -13,6 +13,8 @@
 想给自己的 ChatGPT 开个 Plus，最后花时间研究的却是付款方式、充值渠道和一堆看起来差不多的商品名。尤其是已经用过订阅的账号，再买一张月卡之前，还得确认能不能续上、剩余时间怎么算。
 
 这篇介绍一下我的另一个网站 **[CCMax AI 小铺](https://shop.ccmax.dev/)**。这是我自己的第三方 AI 订阅商店，提供 ChatGPT、Claude 等 AI 会员相关商品，支持自助下单、订单查询；标注自动发货的充值商品，付款后会发放卡密和激活入口。
+
+如果你准备做代理，想用自己的域名开店、设置商品价格，可以接着看[CCMax AI 小铺代理教程](/blog/ccmax-agent-guide)，里面按后台菜单整理了分站配置和售后处理步骤。
 
 如果你已经有常用账号，想继续保留里面的聊天和使用习惯，可以先看给自己账号充值的商品。下面把怎么选、怎么买、买完怎么开通一起讲清楚。
 
