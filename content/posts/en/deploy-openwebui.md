@@ -4,7 +4,7 @@
   "slug": "deploy-openwebui",
   "description": "Self-host Open WebUI v0.13.x using Docker Compose v2, choose between :slim, :main, and :ollama tags, fix Nginx WebSocket streaming hangs, and back up SQLite data safely.",
   "publishedAt": "2026-12-07T02:04:00.000Z",
-  "updatedAt": "2026-12-07T02:04:00.000Z",
+  "updatedAt": "2026-12-09T02:30:00.000Z",
   "categories": ["Self-Hosting", "AI Tools"],
   "cover": "/media/de302988b19d4f48aa5f.png",
   "faq": [
@@ -153,5 +153,6 @@ If you ever lose admin access, back up `webui.db` and follow the [Open WebUI Tro
 
 ## Related Self-Hosting Guides
 
+- Add a public status page and verify down/recovery alerts with [Uptime Kuma setup and an HTTP outage test](/en/blog/uptime-kuma-status-page).
 - Need encrypted off-site backups for `./data`? See [Encrypt Files Before Uploading: Practicing a Full rclone crypt Restore](/en/blog/rclone-crypt-restore).
 - Want to self-host more developer tools on your own domain? Check out [Self-Host Vmail on Cloudflare Workers + D1](/en/blog/deploy-vmail) or [Self-Host WR.DO with Vercel or Docker Compose](/en/blog/wr-do-step-by-step-deploy).

@@ -4,7 +4,7 @@
   "slug": "deploy-openwebui",
   "description": "按 Open WebUI v0.13.x 最新镜像与 Docker Compose v2 从零部署自托管 AI 对话站，涵盖 :main/:slim/:ollama 选型、Nginx WebSocket 反代配置、SQLite 持久化与升级排错。",
   "publishedAt": "2024-05-29T13:10:00.000Z",
-  "updatedAt": "2026-12-07T03:00:00.000Z",
+  "updatedAt": "2026-12-09T02:30:00.000Z",
   "categories": [
     "建站",
     "人工智能"
@@ -166,5 +166,6 @@ docker image prune -f
 
 ## 延伸阅读
 
+- 部署完成后，可以用 [Uptime Kuma 给站点加上状态页和故障通知](/blog/uptime-kuma-status-page)，并做一次故障与恢复演练，确认通知确实送达。
 - 如果你想把 AI 能力再往前推一步，在服务器上直接跑命令行 AI Agent，可以参考 [两小时把 AI Agent 部署到自己的服务器：Hermes Agent 上手教程](/blog/hermes-agent-server)。
 - 如果你的 VPS 直连速度不理想、想给上游服务套一层反代加速，可以看 [使用 Vercel 反代并加速你的站点](/blog/vercel-proxy)。
