@@ -81,8 +81,8 @@
 - [ ] **Q16｜12-18｜用 restic 给文件做快照，并恢复一次**
   - 状态：待核对。主搜索说法：restic 备份 恢复。
   - 切口：初始化、备份、快照、恢复到新目录和保留策略；删除备份的命令单独说明，不在真实目录试验。
-- [ ] **Q17｜12-19｜网站挂了才发现？用 Uptime Kuma 做监控**
-  - 状态：待核对。主搜索说法：Uptime Kuma 部署 通知。
+- [x] **Q17｜12-19｜网站挂了才发现？用 Uptime Kuma 做监控**
+  - 状态：已上线。2026-12-09 按 SELECTION.md 新排期完成《Uptime Kuma 网站监控：状态页搭好，故障和恢复都发通知》（中英双语），补充 Open WebUI 双语回链。Uptime Kuma 2.5.13 本地 HTTP 200→503→200 与 Webhook 故障/恢复投递实测通过；封面、两张真实截图、桌面/手机预览、`pnpm check`、`pnpm build` 及 GitHub hosted CI（11 项单元测试、13 项 e2e）通过。[正式文章](https://www.oiov.dev/blog/uptime-kuma-status-page)及三张图片于北京时间 11:19 验证，内容提交 `035bf66`，Worker `b835a537-1551-4fb3-a429-f27ff026cf1c`；7 个 URL 已提交 IndexNow。主搜索说法：Uptime Kuma 部署、网站监控 状态页 故障通知。来源与实测范围见 SOURCES.md 的 Q17 记录。
   - 切口：HTTP 检查、状态页、一次模拟故障与恢复；通知渠道和部署环境按当日可用条件选择。
 - [ ] **Q18｜12-20｜脚本跑完发个通知，ntfy 怎么接**
   - 状态：待核对。主搜索说法：ntfy 消息推送 自建。
@@ -174,5 +174,6 @@
 | 2026-12-07 | P1 旧文翻新（U01/U02/U03 + wr.do / vercel-proxy / sink-deploy） | https://www.oiov.dev/blog/deploy-openwebui 等 6 篇 | `2ca8a05` | 已上线，11:03（北京时间）验证；Worker `a96952e7-213e-4d8e-8ab1-f109dcfbf0ba`，14 个 URL 已提交 IndexNow |
 | 2026-12-07 | OG 焕新 + P2 英文双语站上线（首批 9 篇核心英文指南） | https://www.oiov.dev/en/blog | `5094610` | 已上线，11:36（北京时间）验证；Worker `86d21b5a-e100-4566-bd9f-55e21ec09af5`，22 个 URL 已提交 IndexNow |
 | 2026-12-08 | Q02：免费本地 PDF 合并、拆分与压缩方案（中英双语 + share-tools 内链） | https://www.oiov.dev/blog/free-local-pdf-tools | `dcf0e0a` | 已上线，10:06（北京时间）验证；Worker `ba911d3c-1185-4133-89c8-82b3f11e4b8e`，4 个 URL 已提交 IndexNow |
+| 2026-12-09 | Q17：Uptime Kuma 网站监控、状态页与故障恢复通知（中英双语 + Open WebUI 回链） | https://www.oiov.dev/blog/uptime-kuma-status-page | `035bf66` | 已上线，11:19（北京时间）验证；Worker `b835a537-1551-4fb3-a429-f27ff026cf1c`，7 个 URL 已提交 IndexNow |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。

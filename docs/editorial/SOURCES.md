@@ -31,7 +31,7 @@
 | Q14 网盘加密 | [Chiphell：CloudDrive2 + OpenList 加密备份](https://www.chiphell.com/thread-2729692-1-1.html) | 读过正文。只取加密、异地备份、迁移恢复的问题；排除原帖关于绕过其他软件会员限制的路线，独立写 rclone 官方 crypt。 |
 | Q15 远程组网 | [V2EX：异地/外网回家方案](https://www.v2ex.com/t/1126083) | 搜索线索。比较使用场景，实际步骤查 Tailscale 当前文档。 |
 | Q16 文件备份 | [V2EX：个人数据备份方案](https://www.v2ex.com/t/1154883)；[restic 脚本审查请求](https://www.v2ex.com/t/1180198) | 搜索线索。优先原生命令与恢复演示，不运行未审查的备份脚本。 |
-| Q17 网站监控 | [LINUX DO：Uptime Kuma 部署线索](https://linux.do/t/topic/31141)；[更新问题](https://linux.do/t/topic/244409) | 搜索线索。旧托管平台可用性不作为前提，部署环境和版本从官方重查。 |
+| Q17 网站监控 | [LINUX DO：Uptime Kuma 部署线索](https://linux.do/t/topic/31141)；[更新问题](https://linux.do/t/topic/244409) | 2026-12-09 两页均停留在验证页，未取得首帖和回复；部署版本、状态页与通知行为从官方资料和本地测试确认，详见 Q17 发布记录。 |
 | Q21 Mac 环境 | [少数派：Homebrew 使用指北](https://sspai.com/post/56009)；[开发环境与 Brewfile](https://go-post.sspai.com/post/106465) | 搜索线索。前者导航加载超时，未完整读文。命令和当前 Bundle 行为用官方文档与测试确认。 |
 | Q23 重装 | [贴吧：电脑重装系统吧](https://tieba.baidu.com/f?kw=电脑重装系统) | 搜索入口，非已筛选的教程。用来找断网、驱动、备份问题；不采用修改镜像、破解激活和不明下载包。 |
 | Q24 启动 U 盘 | [吾爱：Ventoy 原版工具分享](https://www.52pojie.cn/thread-1925981-1-1.html) | 搜索线索。版本和安装包用官方来源，旧帖不用于判断当前兼容性。 |
@@ -320,6 +320,30 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 配图：调用 Nbility `gpt-image-2-5-sunburst` 生成 `public/article/free-local-pdf-tools/images/cover.webp`（`1536×1024`，78,516 bytes），实际看图确认无文字、无 Logo、居中安全且适配 16:9 裁切。
 - 本地与浏览器验证：`pnpm content:build`（36 篇中文 + 10 篇英文）、`pnpm check`（Biome、83 locale keys、11/11 单元测试、TypeScript）、`pnpm build` 与 `git diff --check` 全部通过；ego-browser 验证 `1440×1000` 桌面与 `390×844` 手机布局，无横向溢出，TOC/FAQ/`FAQPage` JSON-LD/`hreflang`/内链与封面渲染正常。
 - 上线验证与 IndexNow：2026-12-08 10:06（Asia/Shanghai）。正式页 `https://www.oiov.dev/blog/free-local-pdf-tools`、`https://www.oiov.dev/en/blog/free-local-pdf-tools`、`/blog`、`/blog/share-tools`、`/sitemap.xml` 与封面 `https://www.oiov.dev/article/free-local-pdf-tools/images/cover.webp`（`HTTP 200`、`image/webp`、1536×1024）均已验证。内容提交 `dcf0e0a`，`pnpm run deploy` 部署 Worker `oiov-blog` 版本 `ba911d3c-1185-4133-89c8-82b3f11e4b8e`；已通过 OpenSEO `submit_indexnow_urls` 提交 4 个 URL（`submitted`）。
+
+### Q17｜Uptime Kuma 网站监控：状态页搭好，故障和恢复都发通知
+
+- 核对日期：2026-12-09（Asia/Shanghai）。按 SELECTION.md 12-09「技术折腾」排期执行，当日此前没有主文上线。面向已有小网站或闲置 VPS 的读者，交付公开状态页、监控与通知配置，以及一次 HTTP 故障和恢复记录。站内无 Uptime Kuma 同题；正文链接 Open WebUI、Workers 小工具与 rclone crypt，并在 Open WebUI 中英文旧文补回链、更新 `updatedAt`。
+- 主搜索说法：Uptime Kuma 部署、网站监控 状态页 故障通知；英文 `uptime kuma`、`uptime kuma docker`、`uptime kuma notifications`。OpenSEO 使用现有 `oiov.dev` 项目 `6aa9e1dd-51aa-4bcf-a1f5-533f16f0a8c7`，未创建重复项目。2026-12-09 查询 GSC 2026-11-09 至 2026-12-06、排名 5–20 且展示至少 30 的查询，未返回行；suggested keywords 为空。机会页返回 deploy-vmail（29 展示、排名 7.24）和 deploy-openwebui（32 展示、排名 7.875），两文已于 12-07 翻新，因此本次只给 Open WebUI 添加相关回链。关键词默认美国地区 2840：`uptime kuma` 返回 informational、难度 45，搜索量为空；Docker 词量和难度为空，notifications 未返回。未取得可用搜索量及新题 GSC 需求证据，选题根据排期、站内内容缺口与可验证成果决定，没有宣称流量收益。
+- 社区：尝试读取 LINUX DO `/t/topic/31141` 和 `/t/topic/244409`，均显示“请稍候”验证页面，未取得原帖及回复；未绕过验证、未将搜索摘要或旧托管平台信息作为步骤依据。
+- 一手资料与版本：
+  - [官方仓库](https://github.com/louislam/uptime-kuma)、[2.5.13 Release](https://github.com/louislam/uptime-kuma/releases/tag/2.5.13)及该版本 `LICENSE`、`package.json`、[compose.yaml](https://github.com/louislam/uptime-kuma/blob/2.5.13/compose.yaml)：核实当前稳定版 2.5.13（2026-12-01 发布）、MIT、`:2` 镜像、`/app/data` 持久化、Node >=20.4、源码 setup 与启动方式、非 Docker 官方平台 Linux/Windows、本地目录/volume 与 NFS 限制。正文 Compose 是官方文件加宿主机 loopback 监听的配置，没有声称本次启动过容器。
+  - [Status Page](https://github.com/louislam/uptime-kuma/wiki/Status-Page)及 2.5.13 `server/routers/status-page-router.js`、`src/pages/StatusPage.vue`：默认自动刷新 300 秒，配置接口缓存 5 分钟、心跳接口 1 分钟；与后台监控间隔分开解释，避免把 Wiki 的概括当作所有接口统一缓存。
+  - [Reverse Proxy](https://github.com/louislam/uptime-kuma/wiki/Reverse-Proxy)：独立域名/子域名、根路径部署、WebSocket Upgrade/Connection；[更新说明](https://github.com/louislam/uptime-kuma/wiki/%F0%9F%86%99-How-to-Update)：拉新镜像、重建、保留数据挂载，正文增加停机完整数据备份，没有照搬强制 checkout。
+  - 2.5.13 `server/notification-providers/webhook.js`、`ntfy.js` 及对应 Vue 表单：核对 POST JSON、`heartbeat.status`、ntfy 服务器根地址和主题独立字段、可选鉴权。
+  - [ntfy 手机订阅](https://docs.ntfy.sh/subscribe/phone/)、[入门](https://docs.ntfy.sh/)与 [ntfy.sh 当前产品/价格页](https://ntfy.sh/#pricing)：Android/iOS、主题订阅、免费匿名入口与付费套餐、公共主题和手机后台投递条件。未引用具体付费价格或固定免费配额；未登录购买服务或向外部渠道发消息。
+- 实测环境：macOS Apple Silicon、Node.js 24.15.0、SQLite；官方 2.5.13 仓库克隆到 `/tmp/oiov-uptime-kuma-20261209`，`npm run setup` 下载对应前端，实例只监听 `127.0.0.1:3301`，数据在 `/tmp/oiov-uptime-kuma-data-20261209`。本机 Docker daemon 未运行，没有启动 Docker、改全局网络或安装后台服务。
+- 实测操作与结果：
+  - 临时 Python HTTP 目标监听 3302，`/health` 正常返回 200/OK、故障返回 503/DEMO-OUTAGE；本地 Webhook 接收器监听 3303，将 POST JSON 写入仓库外文件。监控 20 秒间隔、0 重试、成功码 200–299，通知明确选择 JSON 并绑定到监控项。
+  - 北京时间 10:00:41 初始 Up，10:02:41 检测到 503 Down，10:05:41 检测到 200 Up。Webhook 日志收到故障 `heartbeat.status: 0`、恢复 `heartbeat.status: 1`，`localDateTime` 与后台事件一致；摘要 `/tmp/oiov-kuma-verification.json`，原始临时日志与数据不进仓库。
+  - 建立 `demo-status` 页面，HTTP 无 Cookie 访问 `/status/demo-status`、配置和心跳接口均为 200，UI 显示 300 秒刷新。发现 Webhook 未显式选择 body 类型时测试成功但保存仍要求补全，选 JSON 后成功，作为具体表单问题写入正文。
+- 实测范围：同一台 Mac、loopback HTTP、SQLite、两条本地 Webhook 通知、真实 UI 状态页；未进行 Linux/VPS Docker 启动、公开监控站点部署、Nginx 反代端到端验证、第二台设备或手机推送验收。官方 Compose、反代、ntfy 配置在正文归属官方流程；标题与实测段落没有声称手机消息已送达。短时在线比例包含人为故障，不作为生产 SLA。实验程序和预览服务在完成后停止。
+- 配图：现有 Nbility 脚本、`gpt-image-2-5-sunburst`、API quality high，一次任务成功，无重复生成。`cover.webp` 1536×1024、46,924 bytes，监控心跳和手机铃铛概念插画；`status-page.webp` 1160×636、15,070 bytes，`dashboard.webp` 1270×1164、46,264 bytes，均为本地实际界面并已目视检查。素材在 `public/article/uptime-kuma-status-page/images/`，无凭据，生成状态在仓库外私有缓存。
+- 本地校验：内容编译 37 篇中文 + 11 篇英文；`pnpm check`（Biome、83 locale keys、11 单元测试、TypeScript）通过，`pnpm build` 与最终 `pnpm run deploy` 构建通过，`git diff --check` 通过。构建仅出现既有 chunk 体积和 CSS sourcemap 警告。最终内容提交的 GitHub hosted [CI #48218601979](https://github.com/oiov/blog-mkfast/actions/runs/48218601979) 成功，含 check/build、11 单元测试与 13 e2e；未使用本地 runner。
+- 浏览器校验：ego-browser 检查中英 1440×1000 桌面和 390×844 手机，页面 scrollWidth 与视口一致，中文设置表 350px、长命令在块内滚动。根据手机效果将故障结果改为三条时间记录、英文设置改为列表。完成笔记列表点入、中英切换，TOC、5 条 FAQ、canonical、双向 hreflang、3 张图片加载正常；外链和正文内链 HTTP 200。截图位于仓库外 `/tmp/oiov-kuma-article-*`、`/tmp/oiov-kuma-en-*`。
+- 上线验证：2026-12-09 11:19（Asia/Shanghai）。[中文正式页](https://www.oiov.dev/blog/uptime-kuma-status-page)与[英文正式页](https://www.oiov.dev/en/blog/uptime-kuma-status-page) HTTP 200，标题、正文实测时间（中文 DOM 正文 4,463 字符）、唯一的 BlogPosting/FAQPage/BreadcrumbList、FAQ 5 项、canonical 与 en/zh-CN/x-default 完整。两份 Open WebUI 回链、`/blog`、`/en/blog`、site/tools/ai 分类页、sitemap、双语 feed 与 llms.txt 均为 200 且含新文。三张生产图片全部为 HTTP 200、image/webp，下载解码尺寸及 SHA-256 与本地一致；正式截图 `/tmp/oiov-kuma-production-zh.png`、`/tmp/oiov-kuma-production-en.png`、`/tmp/oiov-kuma-production-mobile.png`。
+- 发布：内容提交 `035bf6671381baca02c73e224092b77dc8fdd3a3` 已推送 `origin/main`；`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `b835a537-1551-4fb3-a429-f27ff026cf1c`。上线编辑记录单独提交推送，文档更新无需再次部署。
+- IndexNow：通过现有 OpenSEO 项目提交 7 个 URL，返回 `submitted`（新中英文文章、Open WebUI 中英文更新、site/tools/ai 分类枢纽），正式根路径的验证文件返回 200 且内容匹配。提交不代表 Google 已收录；记录 T+14（2026-12-23）检查索引/canonical，T+28（2027-01-06）复盘 GSC 展示、CTR 和排名，当前未创建额外定时任务。
 
 ```text
 任务编号 / 暂定标题：
