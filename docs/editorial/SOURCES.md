@@ -345,6 +345,16 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 发布：内容提交 `035bf6671381baca02c73e224092b77dc8fdd3a3` 已推送 `origin/main`；`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `b835a537-1551-4fb3-a429-f27ff026cf1c`。上线编辑记录单独提交推送，文档更新无需再次部署。
 - IndexNow：通过现有 OpenSEO 项目提交 7 个 URL，返回 `submitted`（新中英文文章、Open WebUI 中英文更新、site/tools/ai 分类枢纽），正式根路径的验证文件返回 200 且内容匹配。提交不代表 Google 已收录；记录 T+14（2026-12-23）检查索引/canonical，T+28（2027-01-06）复盘 GSC 展示、CTR 和排名，当前未创建额外定时任务。
 
+### P03｜CCMax AI 小铺代理交付手册：开通分站、绑定域名和商品定价
+
+- 核对日期：2026-12-09（Asia/Shanghai）。用户要求将提供的《ai会员代理简单交付手册【已写完】》17 页 PDF 整理为给自己下级代理阅读的博客，并明确不用改太多。保留三种代理模式、分站开通、域名、商店资料、商品定价、余额、代理等级、售后、留存和引流章节，只修正当前入口、过时费用与不适用措辞；未扩写 API 教程。当天已有 Q17，本文为用户指定加发；与 `/blog/ccmax-ai-subscription-guide` 互链并更新旧文时间。
+- 一手来源：用户本地提供的 PDF，以及已登录的 CCMax [商店设置](https://shop.ccmax.dev/user/business/index)、[域名绑定](https://shop.ccmax.dev/user/business/domain)、[主站商品](https://shop.ccmax.dev/user/business/masterProducts)、[会员等级](https://shop.ccmax.dev/user/businessMemberLevel/index)和[代理管理](https://shop.ccmax.dev/user/group/index)。核对当前域名绑定独立菜单、按域名分配 CNAME 与检测 DNS/证书、店铺模板与公告设置、商品筛选批量操作，以及会员售价等级和商店管理权限的区别。正文所有操作入口使用 `shop.ccmax.dev`，合作联系方式取自当前商店公告。
+- 验证范围：仅阅读后台和公开资料，没有修改店铺设置、调整价格、充值、升级、支付或操作真实订单；没有实际开通下级分站。费用及售后时效以当前页面和商品说明为准，不照抄旧 PDF 的固定金额与承诺。原 PDF、账户信息、余额、成本和域名解析记录未进入公共仓库；公开记录不包含上游地址。
+- 配图：既有 Nbility 脚本调用 `gpt-image-2-5-sunburst`，API quality high，一次任务成功，封面 `cover.webp` 为 1536×1024、94,854 bytes。当前商店设置裁图 `shop-settings.webp` 为 1160×255、13,468 bytes；原 PDF 中两张无上游域名的标注图 `sku-pricing.webp` 为 1280×859、61,752 bytes，`price-notice.webp` 为 1523×893、69,666 bytes。四图均目视检查；省略会露出上游或私人信息的截图，未进行截图域名打码。素材位于 `public/article/ccmax-agent-guide/images/`，生成状态保存在仓库外私有缓存。
+- 本地与浏览器验证：`pnpm check`（38 篇中文 + 11 篇英文、Biome、83 locale keys、11 单元测试、TypeScript）、`pnpm build`、`git diff --check` 通过。ego-browser 检查 1440×1000 桌面与 390×844 手机，手机 scrollWidth 为 390，正文图片约 350px，无页面横向溢出。核对标题、16 项目录、4 条 FAQ、内链、图片及正文无上游地址；生产 SSR 各包含一份 BlogPosting、FAQPage、BreadcrumbList。GitHub hosted [CI #48313175655](https://github.com/oiov/blog-mkfast/actions/runs/48313175655) 的 check/build/e2e 通过，未启动本地 runner。
+- 上线验证：2026-12-09 21:57–22:00（Asia/Shanghai），[正式文章](https://www.oiov.dev/blog/ccmax-agent-guide) HTTP 200，标题、正文（DOM 文本 3,849 字符）和 canonical 正确，购买指南回链生效；`/blog`、ai/site 分类及 sitemap 均返回 200 且包含新文。四张线上图片均为 HTTP 200、image/webp，下载后的尺寸与字节内容和本地一致。正式桌面与手机截图位于仓库外 `/tmp/ccmax-article-production.png`、`/tmp/ccmax-article-production-mobile.png`。
+- 发布：内容提交 `5e8aae2365886e3c8d854e982e5a93d750c0e2f4` 已推送 `origin/main`；`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `d844d6b1-ba81-4b0d-959f-73a00d1180d3`。通过现有 OpenSEO 项目提交新文章、更新的购买指南及 ai/site 分类共 4 个 URL，返回 `submitted`。上线编辑记录另行提交推送，无需再次部署。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：

@@ -147,6 +147,7 @@
 
 - [x] **P01｜CCMax AI 小铺订阅商品介绍与购买教程**：已上线；2026-12-05 按用户要求完成《ChatGPT、Claude 会员怎么充？我的 CCMax AI 小铺使用指南》。核对真实商品、起售价格、渠道与售后说明，加入概念封面和真实规格截图，完成桌面/手机预览；`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/ccmax-ai-subscription-guide)及两张图片于北京时间 15:33 验证，内容提交 `67060f7`。主搜索说法：ChatGPT Plus 代充、Claude Pro 充值、AI 订阅购买教程；资料、验证范围与部署版本见 SOURCES.md 的 P01 记录。
 - [x] **P02｜换台电脑继续开发，.env 和 API Key 怎么同步？**：已上线；2026-12-06 按用户指定场景加发，整理密码管理器、集中式密钥服务、加密 Git、pass、chezmoi、Vercel 和加密文件同步七条路线。用 dotenvx 2.38.2、假变量和两个本地目录验证 Git 克隆后缺私钥失败、补回私钥成功；完成封面、桌面/手机预览及内链检查。`pnpm check`、`pnpm build` 和 GitHub hosted CI（check/build/e2e）通过。[正式文章](https://www.oiov.dev/blog/sync-dev-env-secrets)及封面于北京时间 11:04 验证，内容提交 `cde2682`；主搜索说法：跨设备同步环境变量、.env 密钥同步。来源、实测范围及部署版本见 SOURCES.md 的 P02 记录。
+- [x] **P03｜CCMax AI 小铺代理交付手册**：已上线；2026-12-09 按用户提供的 17 页 PDF 整理，保留代理模式、分站设置、商品定价、售后和运营的原有结构，操作入口替换为 `shop.ccmax.dev`；核对当前后台的域名绑定等菜单，选用不含上游域名和私人信息的教程截图。`pnpm check`、`pnpm build`、桌面/手机预览及 GitHub hosted CI（check/build/e2e）通过。[正式文章](https://www.oiov.dev/blog/ccmax-agent-guide)与四张图片于北京时间 21:57–22:00 验证，内容提交 `5e8aae2`，Worker 版本 `d844d6b1-ba81-4b0d-959f-73a00d1180d3`，4 个相关 URL 已提交 IndexNow。来源与验证范围见 SOURCES.md 的 P03 记录。
 
 ## 每次日更的执行 TODO
 
@@ -175,5 +176,6 @@
 | 2026-12-07 | OG 焕新 + P2 英文双语站上线（首批 9 篇核心英文指南） | https://www.oiov.dev/en/blog | `5094610` | 已上线，11:36（北京时间）验证；Worker `86d21b5a-e100-4566-bd9f-55e21ec09af5`，22 个 URL 已提交 IndexNow |
 | 2026-12-08 | Q02：免费本地 PDF 合并、拆分与压缩方案（中英双语 + share-tools 内链） | https://www.oiov.dev/blog/free-local-pdf-tools | `dcf0e0a` | 已上线，10:06（北京时间）验证；Worker `ba911d3c-1185-4133-89c8-82b3f11e4b8e`，4 个 URL 已提交 IndexNow |
 | 2026-12-09 | Q17：Uptime Kuma 网站监控、状态页与故障恢复通知（中英双语 + Open WebUI 回链） | https://www.oiov.dev/blog/uptime-kuma-status-page | `035bf66` | 已上线，11:19（北京时间）验证；Worker `b835a537-1551-4fb3-a429-f27ff026cf1c`，7 个 URL 已提交 IndexNow |
+| 2026-12-09 | P03：CCMax AI 小铺代理交付手册 | https://www.oiov.dev/blog/ccmax-agent-guide | `5e8aae2` | 已上线，21:57–22:00（北京时间）验证；Worker `d844d6b1-ba81-4b0d-959f-73a00d1180d3`，4 个 URL 已提交 IndexNow |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。
