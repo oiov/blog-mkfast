@@ -4,7 +4,7 @@
   "slug": "github-student-developer-pack",
   "description": "GitHub 学生认证怎么申请，通过后先用哪些权益？从 Copilot Student、Codespaces 到 Azure 学生额度，把用途、免费范围、到期和费用条件一起讲清楚。",
   "publishedAt": "2026-12-03T02:00:00.000Z",
-  "updatedAt": "2026-12-03T02:00:00.000Z",
+  "updatedAt": "2026-12-10T01:38:27.141Z",
   "categories": ["工具分享", "github"],
   "cover": "/article/github-student-developer-pack/images/cover.webp"
 }
@@ -83,7 +83,7 @@ Azure 页面另有学生方案和账户选项。申请时核对名称是 **Azure
 
 官方 FAQ 明确写了：**100 美元用完后，会通知你选择是否转为按量付费；不升级，订阅和产品会被停用。** 准备继续使用时先看价格；准备结束实验时，导出代码和数据，再删除不用的资源。12 个月到期前也检查续验资格和订阅状态。
 
-Azure 学生方案有自己的教育、教学、非商业研究等使用条款。拿它练部署很合适，需要长期运营的项目则先确认用途和后续预算。
+Azure 学生方案有自己的教育、教学、非商业研究等使用条款。拿它练部署很合适，需要长期运营的项目则先确认用途和后续预算。准备申请的话，可以接着看 [Azure 学生账户的领取、余额查询与续期指南](/blog/azure-for-students-credit)，其中也讲了虚拟机关机后仍会计费的情况。
 
 ## 免费一年、学生期间免费、先免费后折扣，分别记
 
