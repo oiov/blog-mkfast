@@ -130,7 +130,7 @@
 - [ ] **Q33｜找英文公版电子书，从 Project Gutenberg 开始**：待取原文；下载格式、作者检索、设备阅读与地区版权差异，不推荐盗版书库。
 - [ ] **Q34｜想学前端，MDN 的免费课程从哪一节开始**：待核对；按实际基础给出 HTML/CSS/JavaScript 学习顺序，做一个小页面验证学习路径。
 - [x] **Q35｜JetBrains 学生优惠申请与续期**：已上线；2026-12-05 按优先排期完成《JetBrains 学生包免费领，续期和毕业后的去处也一起看》。核对官方学生页、申请表、教育协议和毕业折扣，完成封面及桌面/手机预览，`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/jetbrains-student-pack)及封面于北京时间 10:01 验证，内容提交 `2fc6c48`；部署版本与来源见 SOURCES.md 的 Q35 记录。主搜索说法：JetBrains 学生包申请 续期 毕业。
-- [ ] **Q36｜Azure 学生免费资源怎么领，额度用完会怎样**：待核对；核对地区、学校资格、是否绑卡、有效期、升级与费用触发条件，不先写固定金额。
+- [x] **Q36｜Azure 学生免费资源怎么领，额度用完会怎样**：已上线；2026-12-10 按优先排期完成《Azure 学生账户怎么领 100 美元，用完以后怎么办》（中英双语），补充 GitHub 学生礼包回链。核对官方优惠条款、教育 FAQ、余额查询、续期、预算提醒与虚拟机停机计费；封面、桌面/手机预览、`pnpm check`、`pnpm build` 及 GitHub hosted CI（11 项单元测试、13 项 e2e 通过）完成。[正式文章](https://www.oiov.dev/blog/azure-for-students-credit)及封面于北京时间 10:15 验证，内容提交 `5b6b7f7`，Worker `156f92d2-125d-4c0b-945d-4af52819356d`，5 个 URL 已提交 IndexNow。主搜索说法：Azure 学生账户 100 美元、Azure for Students 续期 额度用完。来源与验证范围见 SOURCES.md 的 Q36 记录。
 - [ ] **Q37｜Epic 官方限免怎么领取和确认入库**：待当日活动；只用官方商店活动，记录北京时间截止时间、领取地区和版本，演示素材不涉及登录别人的账号。
 - [x] **Q38｜Cloudflare Workers 免费额度适合放哪些小工具**：已上线；2026-12-07 按优先排期完成《Cloudflare Workers 免费额度，拿来放个自己的小工具》。核对 Static Assets、Workers Free/Paid、KV、D1 与 R2 计费，交付完整时间戳转换页及配置；本地秒/毫秒、零、负数、非法输入与部署 dry-run 通过，完成封面、真实截图及桌面/手机预览。`pnpm check`、`pnpm build` 与 GitHub hosted CI（含 e2e）通过。[正式文章](https://www.oiov.dev/blog/cloudflare-workers-free-tool)及两张图片于北京时间 09:41 验证，内容提交 `b1412fb`；主搜索说法：Cloudflare Workers 免费额度、Workers 静态网站部署。来源、实测范围和部署版本见 SOURCES.md 的 Q38 记录。
 - [x] **Q39｜常用 FFmpeg 命令：裁一段视频、转音频、压缩录屏**：已上线；2026-12-04 作为 Q06 服务不可用时的候补，完成《把视频压小再分享：几条用得上的 FFmpeg 命令》。自制样片验证裁剪、压缩和音轨复制，封面与桌面/手机预览完成，`pnpm check`、`pnpm build` 及 GitHub hosted CI 通过。[正式文章](https://www.oiov.dev/blog/ffmpeg-video-compress)与封面于北京时间 09:56 验证，内容提交 `d0edaf1`、移动端表格调整 `9584e21`；部署版本、来源与实测边界见 SOURCES.md 的 Q39 记录。主搜索说法：FFmpeg 视频压缩。
@@ -177,5 +177,6 @@
 | 2026-12-08 | Q02：免费本地 PDF 合并、拆分与压缩方案（中英双语 + share-tools 内链） | https://www.oiov.dev/blog/free-local-pdf-tools | `dcf0e0a` | 已上线，10:06（北京时间）验证；Worker `ba911d3c-1185-4133-89c8-82b3f11e4b8e`，4 个 URL 已提交 IndexNow |
 | 2026-12-09 | Q17：Uptime Kuma 网站监控、状态页与故障恢复通知（中英双语 + Open WebUI 回链） | https://www.oiov.dev/blog/uptime-kuma-status-page | `035bf66` | 已上线，11:19（北京时间）验证；Worker `b835a537-1551-4fb3-a429-f27ff026cf1c`，7 个 URL 已提交 IndexNow |
 | 2026-12-09 | P03：CCMax AI 小铺代理交付手册 | https://www.oiov.dev/blog/ccmax-agent-guide | `5e8aae2` | 已上线，21:57–22:00（北京时间）验证；Worker `d844d6b1-ba81-4b0d-959f-73a00d1180d3`，4 个 URL 已提交 IndexNow |
+| 2026-12-10 | Q36：Azure 学生账户领取、余额查询与续期（中英双语 + GitHub 学生包回链） | https://www.oiov.dev/blog/azure-for-students-credit | `5b6b7f7` | 已上线，10:15（北京时间）验证；Worker `156f92d2-125d-4c0b-945d-4af52819356d`，5 个 URL 已提交 IndexNow |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。

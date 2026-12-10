@@ -355,6 +355,25 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 上线验证：2026-12-09 21:57–22:00（Asia/Shanghai），[正式文章](https://www.oiov.dev/blog/ccmax-agent-guide) HTTP 200，标题、正文（DOM 文本 3,849 字符）和 canonical 正确，购买指南回链生效；`/blog`、ai/site 分类及 sitemap 均返回 200 且包含新文。四张线上图片均为 HTTP 200、image/webp，下载后的尺寸与字节内容和本地一致。正式桌面与手机截图位于仓库外 `/tmp/ccmax-article-production.png`、`/tmp/ccmax-article-production-mobile.png`。
 - 发布：内容提交 `5e8aae2365886e3c8d854e982e5a93d750c0e2f4` 已推送 `origin/main`；`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `d844d6b1-ba81-4b0d-959f-73a00d1180d3`。通过现有 OpenSEO 项目提交新文章、更新的购买指南及 ai/site 分类共 4 个 URL，返回 `submitted`。上线编辑记录另行提交推送，无需再次部署。
 
+### Q36｜Azure 学生账户怎么领 100 美元，用完以后怎么办
+
+- 核对日期：2026-12-10（Asia/Shanghai）。当日此前无主文发布，按 SELECTION.md 12-10「免费权益」排期执行。面向符合学生资格、想做课程云部署实验的读者，重点补齐领取条件、余额入口、提前耗尽与周年续期的区别，以及虚拟机关机仍计费的问题。站内仅 GitHub 学生礼包有 Azure 概述，没有同题专文；新文连接 GitHub 学生包、JetBrains 学生包及 Workers 小工具，并在 GitHub 学生包原文补回链、更新 `updatedAt`。
+- 主搜索说法：Azure 学生账户 100 美元、Azure for Students 续期、Azure 学生额度用完。OpenSEO 复用项目 `6aa9e1dd-51aa-4bcf-a1f5-533f16f0a8c7`，2026-12-10 查询 GSC/GA4 2026-11-10 至 2026-12-07：GitHub 学生包页面 30 展示、1 点击、平均排名 7，未匹配到该页 GA4 落地数据；按该页筛选的 GSC query 明细没有返回行，suggested keywords 为空。已有 Vmail、Open WebUI 机会页近日已翻新，因此选排期中的新题。关键词指标采用美国 2840、英文：`azure for students` 返回月搜索量 2,400、KD 39、commercial、CPC USD 7.78；中文短语和 `azure for students credit expired` 未返回指标，不将英文美国数据称为中文需求或本站流量预测。
+- 一手资料均读取原文，正文在对应事实附近提供链接：
+  - [Azure for Students 产品页](https://azure.microsoft.com/en-us/free/students/)与其完整 FAQ：100 美元、12 个月、注册免信用卡、部分服务新客户 12 个月免费量和持续月度免费量、Marketplace 排除、主动升级和未升级停用。FAQ 折叠内容通过页面 DOM 原文读取，没有采用搜索摘要。
+  - [优惠条款 MS-AZR-0170P](https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/)：18 岁以上、认可的两年制/四年制授予学位机构全日制学生、学校邮箱、MOOC/营利培训排除、每人一个订阅、额度不可转移、140 多个商业可用国家和地区及独立云排除、激活名额限制；未找到统一活动截止日。核对信用卡、升级和排除产品条目，没有把免费服务描述成无限资源。
+  - [Education Hub FAQ](https://learn.microsoft.com/en-us/azure/education-hub/azure-dev-tools-teaching/program-faq#azure-for-students)：周年续期需重新申请、提前耗尽后的升级路线、到期提醒、学生发票由额度覆盖、教育/非商业研究用途、Starter 独立方案和停用后 90 天升级窗口。正文要求服务可访问时完成数据导出，未将窗口描述成数据备份保证。
+  - [学生订阅停用与余额查询](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/azurestudents-subscription-disabled)：Sponsorships Balance/Usage、到期日、服务单位与美元消耗，区别额度耗尽和过期。
+  - [预算文档](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)：预算阈值只触发通知，不停止资源消耗。
+  - [虚拟机状态与计费](https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing)：Stopped (Allocated) 仍计计算费用，Deallocated 停止实例计算计费，磁盘及部分网络费用另算。
+- 验证范围：本文为官方资料型权益指南，没有代用户申请学生账户、提交学籍材料、创建 Azure 资源或升级付费订阅；没有声称亲测领取成功或 VM 账单。申请地区、学校审核、可用规格与配额需由读者真实账户确认。没有采用第三方社区操作步骤，来源表原 Q36 也没有已筛选的社区正文。
+- 配图：复用现有 Nbility 脚本与 `gpt-image-2-5-sunburst`，API quality high、WebP 编码质量 84；封面 `public/article/azure-for-students-credit/images/cover.webp` 为 1536×1024、74,084 bytes。实际看图确认云朵、学位帽、100 美元票券与日历的概念插画在 16:9 裁切可辨。初次 POST 遇到 SSL EOF 且未取得 task ID；先核对令牌用量记录和服务端全部任务，确认 09:37 的请求未创建任务后，保留原失败状态，才重新提交；第二次任务成功，没有重复提交结果不明的收费任务。生成状态和响应保存在仓库外私有缓存。
+- 本地验证：`pnpm check`（39 篇中文 + 12 篇英文、Biome、83 locale keys、11 单元测试、TypeScript）、`pnpm build`、最终 `pnpm run deploy` 构建和 `git diff --check` 通过；构建保留既有 chunk 体积和 CSS sourcemap 提示。GitHub hosted [CI #48453789491](https://github.com/oiov/dev/actions/runs/48453789491) 的 check/build/e2e 成功，13 项 e2e 通过、1 项桌面重复移动测试按现有配置跳过；没有启动本地 runner。推送时 GitHub 提示仓库现名为 `oiov/dev`，原 origin 地址仍成功推送，本次没有改 remote。
+- 浏览器验证：ego-browser 完成 1440px 桌面和 390×844 手机预览，手机正文表格宽 350px、页面 scrollWidth 为 390；中文目录 6 节、FAQ 5 条、中英切换、canonical、hreflang、BlogPosting/FAQPage/BreadcrumbList 和封面加载正常。截图在仓库外 `/tmp/oiov-azure-desktop.png`、`/tmp/oiov-azure-mobile.png`、`/tmp/oiov-azure-mobile-table-final.png`、`/tmp/oiov-azure-en-desktop.png`。
+- 上线验证：2026-12-10 10:15（Asia/Shanghai），[中文正式文章](https://www.oiov.dev/blog/azure-for-students-credit)、[英文正式文章](https://www.oiov.dev/en/blog/azure-for-students-credit)、GitHub 学生包回链、sitemap、中英文 RSS 与封面均通过。正式标题、正文、两份 canonical、FAQ、双向 hreflang 正确；封面 HTTP 200、`image/webp`、74,084 bytes、自然尺寸 1536×1024，英文正式页手机无横向溢出。正式截图 `/tmp/oiov-azure-production-desktop.png`、`/tmp/oiov-azure-production-en-mobile.png`。
+- 发布：内容提交 `5b6b7f7ab7c967d85f9bc04fc42e85c0c2a4e758` 已推送 `origin/main`，`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `156f92d2-125d-4c0b-945d-4af52819356d`。上线记录另作编辑文档提交并推送，无需再次部署。
+- IndexNow：现有 OpenSEO 项目提交新中英文文章、GitHub 学生包更新及 tools/site 分类共 5 个 URL，返回 `submitted`。提交不代表 Google 已收录；T+14（2026-12-24）抽查索引/canonical，T+28（2027-01-07）复盘 GSC 展示、CTR 和排名，未创建额外定时任务。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
