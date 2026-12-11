@@ -4,6 +4,7 @@
   "slug": "uptime-kuma-status-page",
   "description": "Self-host Uptime Kuma with Docker Compose, publish a status page, and verify down and recovery alerts. Includes a real HTTP 503-to-200 test, Webhook setup, and refresh timing pitfalls.",
   "publishedAt": "2026-12-09T02:30:00.000Z",
+  "updatedAt": "2026-12-11T01:48:00.000Z",
   "categories": ["Self-Hosting", "Developer Tools"],
   "cover": "/article/uptime-kuma-status-page/images/cover.webp",
   "faq": [
@@ -123,6 +124,8 @@ Uptime Kuma includes an ntfy provider. Following the [official mobile subscripti
 [ntfy.sh](https://ntfy.sh/#pricing) offers a free entry point without signup and paid plans. Anonymous topics depend on hard-to-guess names; use access-controlled topics or an authenticated self-hosted server for sensitive alert content. Device permissions and Android power settings affect delivery, so also test with the phone locked.
 
 The results below were verified at the local Webhook receiver. Validate phone delivery on the actual device after configuring its provider.
+
+For alerts from downloads, conversions, or backup scripts, see the [ntfy script notification and private-topic guide](/en/blog/ntfy-script-notifications). It includes a Bash wrapper that preserves the job's exit code, separate publisher and reader permissions, and self-hosted iOS background-delivery settings.
 
 ## Verify an HTTP 503 outage and recovery
 

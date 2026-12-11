@@ -4,6 +4,7 @@
   "slug": "uptime-kuma-status-page",
   "description": "用 Uptime Kuma 给小网站加上监控、状态页和故障通知。附 Docker Compose 配置、故障恢复实测，以及通知绑定、反向代理和状态页刷新时容易踩的坑。",
   "publishedAt": "2026-12-09T02:30:00.000Z",
+  "updatedAt": "2026-12-11T01:48:00.000Z",
   "categories": ["建站", "工具分享"],
   "cover": "/article/uptime-kuma-status-page/images/cover.webp",
   "faq": [
@@ -127,6 +128,8 @@ Uptime Kuma 内置 ntfy 通知类型。按 [ntfy 手机订阅文档](https://doc
 [ntfy.sh](https://ntfy.sh/#pricing)有无需注册的免费入口，也有付费套餐。匿名主题依靠难猜的名字降低被发现的机会；包含内部网址或敏感信息时，选择带访问控制的主题或自建服务。安卓省电、通知权限也会影响送达，配置好后记得锁屏试一次。
 
 下面的实测结果来自本地 Webhook 接收端；手机渠道按上面的官方流程接入后，需要在自己的设备上验收。
+
+想把下载、转码和备份脚本也接进来，可以继续看 [ntfy 脚本通知与私有主题权限配置](/blog/ntfy-script-notifications)，里面有保留原任务退出码的 Bash 包装脚本，以及自建服务的 iPhone 后台推送设置。
 
 ## 让接口返回一次 503，再恢复成 200
 
