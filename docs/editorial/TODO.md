@@ -36,8 +36,8 @@
 - [ ] **Q03｜12-05｜电脑和手机互传文件，用 LocalSend 少绕一步**
   - 状态：待核对。主搜索说法：LocalSend 文件互传 搜不到设备。
   - 切口：同一局域网传文件与文本，补充防火墙、访客网络、设备发现失败的排查。
-- [ ] **Q04｜12-06｜免费商用中文字体去哪里找，怎么预览和管理**
-  - 状态：待核对。主搜索说法：免费商用中文字体 字体管理。
+- [x] **Q04｜12-06｜免费商用中文字体去哪里找，怎么预览和管理**
+  - 状态：已上线。2026-12-12 按优先排期完成中英双语《免费商用中文字体，做网站和封面先收好这三款》。核对思源黑体 2.005R、思源宋体 2.003R、得意黑 v2.0.1 的官方文件与 OFL 1.1，提供真实字体样张及已验证的网页加载示例，补充 `/blog/share-tools` 回链。`pnpm check`、`pnpm build`、桌面/手机预览和 GitHub hosted CI（check/build/e2e）通过。[正式文章](https://www.oiov.dev/blog/free-commercial-chinese-fonts)、英文版及两张图片于北京时间 09:54 验证，内容提交 `4c90fc9`，Worker 版本 `d9a87338-3db4-4cc9-97e0-270516e5ab20`，5 个 URL 已提交 IndexNow。主搜索说法：免费商用中文字体、思源黑体下载、得意黑网页字体；来源和实测范围见 SOURCES.md 的 Q04 记录。
   - 切口：用思源等能核对许可的字体演示预览和安装，分别记录桌面、网页嵌入、再分发的许可要求。
 - [ ] **Q05｜12-07｜从浏览器迁移到专用密码管理器，要检查哪些地方**
   - 状态：待核对。主搜索说法：浏览器密码 导出 导入 密码管理器。
@@ -178,5 +178,6 @@
 | 2026-12-09 | Q17：Uptime Kuma 网站监控、状态页与故障恢复通知（中英双语 + Open WebUI 回链） | https://www.oiov.dev/blog/uptime-kuma-status-page | `035bf66` | 已上线，11:19（北京时间）验证；Worker `b835a537-1551-4fb3-a429-f27ff026cf1c`，7 个 URL 已提交 IndexNow |
 | 2026-12-09 | P03：CCMax AI 小铺代理交付手册 | https://www.oiov.dev/blog/ccmax-agent-guide | `5e8aae2` | 已上线，21:57–22:00（北京时间）验证；Worker `d844d6b1-ba81-4b0d-959f-73a00d1180d3`，4 个 URL 已提交 IndexNow |
 | 2026-12-10 | Q36：Azure 学生账户领取、余额查询与续期（中英双语 + GitHub 学生包回链） | https://www.oiov.dev/blog/azure-for-students-credit | `5b6b7f7` | 已上线，10:15（北京时间）验证；Worker `156f92d2-125d-4c0b-945d-4af52819356d`，5 个 URL 已提交 IndexNow |
+| 2026-12-12 | Q04：免费商用中文字体、真实样张与网页接入（中英双语 + share-tools 回链） | https://www.oiov.dev/blog/free-commercial-chinese-fonts | `4c90fc9` | 已上线，09:54（北京时间）验证；Worker `d9a87338-3db4-4cc9-97e0-270516e5ab20`，5 个 URL 已提交 IndexNow |
 
 后续每次发布追加一行。文档排期本身不触发每日执行；接入可用的调度器后，任务入口是本文件与本站写作技能，不需要再复制一份选题池。

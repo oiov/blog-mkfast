@@ -374,6 +374,23 @@ site:sspai.com/post 产品名 入门 / 工作流
 - 发布：内容提交 `5b6b7f7ab7c967d85f9bc04fc42e85c0c2a4e758` 已推送 `origin/main`，`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `156f92d2-125d-4c0b-945d-4af52819356d`。上线记录另作编辑文档提交并推送，无需再次部署。
 - IndexNow：现有 OpenSEO 项目提交新中英文文章、GitHub 学生包更新及 tools/site 分类共 5 个 URL，返回 `submitted`。提交不代表 Google 已收录；T+14（2026-12-24）抽查索引/canonical，T+28（2027-01-07）复盘 GSC 展示、CTR 和排名，未创建额外定时任务。
 
+### Q04｜免费商用中文字体，做网站和封面先收好这三款
+
+- 核对日期：2026-12-12（Asia/Shanghai）。当日此前无新文，按 SELECTION.md 的 12-12「免费资源」排期选择 Q04。站内没有同题专文；面向做网站、博客封面和视频标题的读者，交付三个官方下载入口、真实字体对比、许可保存方式与网页加载示例。正文连接 Workers 静态小工具及本地 PDF 工具，`share-tools` 补回链并更新 `updatedAt`；同步英文指南，两种语言共用封面和样张。
+- 主搜索说法：免费商用中文字体、思源黑体下载、得意黑网页字体。OpenSEO 使用现有项目 `6aa9e1dd-51aa-4bcf-a1f5-533f16f0a8c7`，2026-12-12 查询 GSC/GA4 的 2026-11-13 至 2026-12-10 机会页，主要返回 Vmail、Open WebUI、Apple ID 等既有主题；以 query contains「字体」筛选的 GSC 返回 0 行，suggested keywords 没有字体主题。增量研究采用美国 2840、英文，`free chinese fonts` 返回月搜索量 260、KD 10、informational；这是美国英文关键词估计，不代表中国搜索量或本站预期流量。中文搜索量未取得。
+- 社区需求：重新读取[字体管理软件帖](https://www.52pojie.cn/thread-2132488-1-1.html)首帖与第一页相关回复，观察批量预览、字体激活、Adobe/PPT/剪辑软件可用性的追问；读取[免费商用字体提问](https://www.52pojie.cn/thread-1025871-1-1.html)首帖及回复，只采用寻找官方资源和核对许可的需求。没有安装帖中工具、下载第三方字体合集，或采用回复里的侵权金额等未经核实数字。
+- 一手资料：
+  - [Source Han Sans release 下载说明](https://github.com/adobe-fonts/source-han-sans/tree/release)、[2.005R](https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R)（GitHub API 验证发布时间 2025-06-18 UTC）及 [LICENSE.txt](https://github.com/adobe-fonts/source-han-sans/blob/release/LICENSE.txt)。核对语言版 SC 与地区子集 CN 的覆盖区别、OTF/Variable/WOFF2 选型、默认推荐地区子集与保留名称 Source。
+  - [Source Han Serif release 下载说明](https://github.com/adobe-fonts/source-han-serif/tree/release)、[2.003R](https://github.com/adobe-fonts/source-han-serif/releases/tag/2.003R)（2024-07-30 UTC）与 [LICENSE.txt](https://github.com/adobe-fonts/source-han-serif/blob/release/LICENSE.txt)。核对地区版本和 OFL 1.1。未通过完整大包获取所有字重，仅下载本文样张需要的 CN Regular。
+  - [得意黑 README](https://github.com/atelier-anchor/smiley-sans)、[v2.0.1](https://github.com/atelier-anchor/smiley-sans/releases/tag/v2.0.1)（2024-02-07 UTC）和 [LICENSE](https://github.com/atelier-anchor/smiley-sans/blob/main/LICENSE)。实际解包确认只有 OTF、TTF 与两个 WOFF2，没有单独许可文件；许可证从仓库另存。核对短标题用途、作者不推荐的正文/代码/手机界面场景、字符覆盖与保留名称 Smiley / 得意黑。
+  - [Google Fonts FAQ](https://developers.google.com/fonts/faq)读取原文，核对免费商用、成品与字体软件的区别、自托管和具体许可条件；[Noto Sans SC](https://fonts.google.com/specimen/Noto+Sans+SC)为扩展入口，字体元信息从 Google Fonts 官方仓库核对。macOS 安装入口为[字体册官方帮助](https://support.apple.com/guide/font-book/install-and-validate-fonts-fntbk1000/mac)。
+- 实测：在 macOS 的 Chromium 中用官方 CN Regular OTF 与得意黑 Oblique WOFF2 渲染相同中文、英文、数字和标点，三个 FontFace 均为 loaded、400 字重，禁用合成样式；思源黑体文件 8,429,224 bytes，思源宋体 11,626,108 bytes，得意黑 `SmileySans-Oblique.ttf.woff2` 1,150,924 bytes（约 1.10 MiB）。从成稿抽取 HTML/CSS，在临时静态页实际请求 `/fonts/` 文件，确认 oblique 400 字体加载与 390px 手机无横向溢出。未将完整字体加入公共仓库，未向系统全局安装字体，也未在 Windows、PPT 或剪辑软件中实测；这些安装和菜单说明不写成个人使用经历。
+- 配图：现有 Nbility 脚本调用 `gpt-image-2-5-sunburst`、API quality high，一次提交成功；`cover.webp` 为 1536×1024、70,200 bytes，是概念插画。真实字体样张通过 ego-browser 截图并编码 WebP，`font-comparison.webp` 为 1120×900、55,364 bytes。两图均已实际查看，手机上可以辨认样张的主标题；图片与原始素材、字体文件、API 私有状态分开保存。
+- 验证：`pnpm check`（41 篇中文 + 14 篇英文、Biome、83 locale keys、11 项单元测试、TypeScript）、`pnpm build`、最后的内容编译、部署构建和 `git diff --check` 通过。ego-browser 检查 1440×1000 桌面与 390×844 手机，页面 scrollWidth 为 390，中文表格为 350px，长代码在块内滚动；中英切换、目录、两条 FAQ、内链、封面及样张正常。GitHub hosted [CI #48915163509](https://github.com/oiov/dev/actions/runs/48915163509) 的 check/build/e2e 全部成功；未启动本地 runner。验证截图与日志保存在仓库外 `/tmp/oiov-fonts-research/` 和 `/tmp/oiov-fonts-*.log`。
+- 上线验证：2026-12-12 09:54（Asia/Shanghai），[中文正式文章](https://www.oiov.dev/blog/free-commercial-chinese-fonts)、[英文正式文章](https://www.oiov.dev/en/blog/free-commercial-chinese-fonts)及工具分享回链 HTTP 200；标题、正文（中文 DOM 正文 3,316 字符）、canonical、双向 hreflang 和 FAQ 正确，SSR 各有一份 BlogPosting / FAQPage / BreadcrumbList。正式中英列表、tools/site 分类、sitemap、双语 RSS 和 llms.txt 都包含新文；两张生产图片均为 HTTP 200、image/webp，解码尺寸与 SHA-256 和本地一致。
+- 发布：内容提交 `4c90fc9f58f40a2023f098c31bd81fbd5f4db225` 已推送 `origin/main`；`pnpm run deploy` 部署 Worker `oiov-blog`，版本 `d9a87338-3db4-4cc9-97e0-270516e5ab20`。上传过程中 Wrangler 自动重试一次后成功，未重复部署。上线记录另作文档提交推送，文档变化无需再次部署；原有写作技能改动不在本次提交中。
+- IndexNow：提交新中英文文章、`share-tools` 更新与 tools/site 分类共 5 个 URL，返回 `submitted`；正式根路径 key 文件 HTTP 200 且内容匹配。提交不代表 Google 已收录。T+14（2026-12-26）检查索引与 canonical，T+28（2027-01-09）复盘 GSC 展示、CTR 和排名，未创建额外定时任务。
+
 ```text
 任务编号 / 暂定标题：
 检索日期 / 搜索说法：
